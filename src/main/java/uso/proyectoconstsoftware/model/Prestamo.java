@@ -1,12 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.model;
 
 /**
- *
- * @author juan
+ * Relaciona a un usuario con un libro prestado y su fecha límite de entrega.
  */
 public class Prestamo {
     private UsuarioBiblioteca usuario;
@@ -14,6 +9,9 @@ public class Prestamo {
     private Boolean estatus;
     private FechaDevolucion fecha;
 
+    /**
+     * Construye un préstamo con su estado y fecha comprometida de devolución.
+     */
     public Prestamo(UsuarioBiblioteca usuario, Libro libro, Boolean estatus, FechaDevolucion fecha) {
         this.usuario = usuario;
         this.libro = libro;
@@ -52,7 +50,4 @@ public class Prestamo {
     public FechaDevolucion getFecha() {
         return fecha;
     }
-    
-    
-    
 }

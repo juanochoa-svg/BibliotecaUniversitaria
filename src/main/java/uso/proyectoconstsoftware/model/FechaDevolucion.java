@@ -1,16 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.model;
 
 /**
- *
- * @author juan
+ * Representa una fecha simple de devolución para un préstamo.
  */
 public class FechaDevolucion {
     private int dia, mes, anio;
 
+    /**
+     * Guarda la fecha de devolución en formato día, mes y año.
+     */
     public FechaDevolucion(int dia, int mes, int anio) {
         this.dia = dia;
         this.mes = mes;
@@ -40,6 +38,4 @@ public class FechaDevolucion {
     public int getAnio() {
         return anio;
     }
-    
-    
 }

@@ -12,6 +12,9 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import uso.proyectoconstsoftware.util.Navegador;
 
+/**
+ * Controla el panel del administrador y el cambio entre sus submódulos.
+ */
 public class AdministradorController {
 
     private static final String VISTA_CATALOGO = "/uso/proyectoconstsoftware/view/VerCatalogo.fxml";
@@ -25,14 +28,23 @@ public class AdministradorController {
     @FXML
     private Button botonCerrarSesion;
 
+    /**
+     * Contenedor donde se van cargando las vistas secundarias del panel.
+     */
     @FXML
     private StackPane contenedorVista;
 
+    /**
+     * Muestra el catálogo por defecto al abrir el panel.
+     */
     @FXML
     public void initialize() {
         cargarVista(VISTA_CATALOGO);
     }
 
+    /**
+     * Solicita confirmación antes de cerrar la sesión.
+     */
     @FXML
     private void cerrarSesion() {
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
@@ -47,6 +59,9 @@ public class AdministradorController {
         }
     }
 
+    /**
+     * Reemplaza el contenido actual del panel con la vista solicitada.
+     */
     private void cargarVista(String rutaFXML) {
         try {
             Parent vista = FXMLLoader.load(getClass().getResource(rutaFXML));
@@ -91,6 +106,9 @@ public class AdministradorController {
         cargarVista(VISTA_REALIZAR_PRESTAMO);
     }
 
+    /**
+     * Regresa a la pantalla de inicio de sesión usando el escenario actual.
+     */
     @FXML
     private void volverIniciarSesion() {
         try {

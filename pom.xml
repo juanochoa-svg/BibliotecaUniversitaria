@@ -4,12 +4,14 @@
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Coordenadas base del proyecto Maven. -->
     <groupId>uso</groupId>
     <artifactId>BibliotecaUniversitaria</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <properties>
+        <!-- Propiedades globales reutilizadas por compilación y ejecución. -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <javafx.version>21.0.2</javafx.version>
@@ -17,12 +19,14 @@
     </properties>
 
     <dependencies>
+        <!-- Controles visuales principales de JavaFX. -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
 
+        <!-- Soporte para cargar las vistas declaradas en FXML. -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
@@ -46,6 +50,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
+                    <!-- Clase principal usada por el plugin para ejecutar la app. -->
                     <mainClass>uso.proyectoconstsoftware.app.BibliotecaUniversitaria</mainClass>
                 </configuration>
             </plugin>

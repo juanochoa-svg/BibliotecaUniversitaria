@@ -1,16 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.model;
 
 /**
- *
- * @author juan
+ * Separa el nombre completo del estudiante en sus componentes principales.
  */
 public class NombreEstudiante {
     private String apellidoPaterno, apellidoMaterno, nombre;
 
+    /**
+     * Guarda las partes del nombre para usarlas en formularios y reportes.
+     */
     public NombreEstudiante(String apellidoPaterno, String apellidoMaterno, String nombre) {
         this.apellidoPaterno = apellidoPaterno;
         this.apellidoMaterno = apellidoMaterno;
@@ -40,6 +38,4 @@ public class NombreEstudiante {
     public String getNombre() {
         return nombre;
     }
-    
-    
 }

@@ -1,23 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.model;
 
 /**
- *
- * @author juan
+ * Describe el periodo de sanción aplicado a un usuario por retrasos.
  */
 public class Sancion {
     private FechaDevolucion fechaDevolucion, fechaFinSancion;
     private int diasSancion;
 
+    /**
+     * Registra cuándo ocurrió el retraso y cuándo termina la penalización.
+     */
     public Sancion(FechaDevolucion fechaDevolucion, FechaDevolucion fechaFinSancion, int diasSancion) {
         this.fechaDevolucion = fechaDevolucion;
         this.fechaFinSancion = fechaFinSancion;
         this.diasSancion = diasSancion;
     }
-
 
     public void setFechaDevolucion(FechaDevolucion fechaDevolucion) {
         this.fechaDevolucion = fechaDevolucion;
@@ -31,7 +28,6 @@ public class Sancion {
         this.diasSancion = diasSancion;
     }
 
-
     public FechaDevolucion getFechaDevolucion() {
         return fechaDevolucion;
     }
@@ -43,6 +39,4 @@ public class Sancion {
     public int getDiasSancion() {
         return diasSancion;
     }
-    
-    
 }

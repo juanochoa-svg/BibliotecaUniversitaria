@@ -1,19 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.model;
 
 /**
- *
- * @author juan
+ * Agrupa la información académica y de contacto de un estudiante.
  */
 public class Estudiante {
     private String matricula, plantel;
     private NombreEstudiante nombre;
     private int materiasInscritas;
     private Correo correo;
-    
+
+    /**
+     * Inicializa al estudiante con los datos mínimos para registrarlo en biblioteca.
+     */
     public Estudiante(NombreEstudiante nombre, String matricula, String plantel, int materiasInscritas, Correo correo) {
         this.nombre = nombre;
         this.matricula = matricula;
@@ -61,5 +59,4 @@ public class Estudiante {
     public Correo getCorreo() {
         return correo;
     }
-    
 }

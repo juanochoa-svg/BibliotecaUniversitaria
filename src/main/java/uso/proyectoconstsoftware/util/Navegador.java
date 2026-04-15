@@ -9,14 +9,23 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * Utilidad central para cambiar entre vistas FXML y aplicar el estilo global.
+ */
 public class Navegador {
 
+    /**
+     * Hoja de estilos compartida por todas las escenas.
+     */
     private static final String CSS = "/uso/proyectoconstsoftware/css/estilos.css";
 
     private Navegador() {
         // Evita instanciar esta clase porque solo tendrá métodos estáticos.
     }
 
+    /**
+     * Cambia la vista usando el escenario asociado al evento disparado desde la UI.
+     */
     public static void cambiarVista(ActionEvent event, String rutaFXML, String titulo) {
         try {
             URL recursoFXML = Navegador.class.getResource(rutaFXML);
@@ -28,7 +37,7 @@ public class Navegador {
             Parent root = FXMLLoader.load(recursoFXML);
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene escena = new Scene(root,1000,700);
+            Scene escena = new Scene(root, 1000, 700);
 
             URL recursoCSS = Navegador.class.getResource(CSS);
             if (recursoCSS != null) {
@@ -44,7 +53,10 @@ public class Navegador {
             e.printStackTrace();
         }
     }
-    
+
+    /**
+     * Variante para cambiar la vista cuando ya se tiene una referencia directa al escenario.
+     */
     public static void cambiarVista(Stage stage, String rutaFXML, String titulo) {
         try {
             URL recursoFXML = Navegador.class.getResource(rutaFXML);
@@ -54,7 +66,7 @@ public class Navegador {
             }
 
             Parent root = FXMLLoader.load(recursoFXML);
-            Scene escena = new Scene(root,1000,700);
+            Scene escena = new Scene(root, 1000, 700);
 
             URL recursoCSS = Navegador.class.getResource(CSS);
             if (recursoCSS != null) {

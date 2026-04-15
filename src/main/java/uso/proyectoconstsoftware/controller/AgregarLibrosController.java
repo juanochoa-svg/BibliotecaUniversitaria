@@ -1,27 +1,19 @@
 package uso.proyectoconstsoftware.controller;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
-
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 
 /**
- * FXML Controller class
- *
- * @author juan-pablo
+ * Controlador base de la vista para registrar nuevos libros.
  */
 public class AgregarLibrosController implements Initializable {
 
     /**
-     * Initializes the controller class.
+     * Punto de inicialización reservado para la futura lógica del formulario.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+        // La vista todavía no tiene lógica de carga inicial.
+    }
 }

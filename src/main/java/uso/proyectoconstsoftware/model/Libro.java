@@ -1,16 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.model;
 
 /**
- *
- * @author juan
+ * Contiene la información bibliográfica básica de un libro.
  */
 public class Libro {
     private String titulo, autor, anio, edicion, lugar;
-    public Libro(String titulo, String autor, String anio, String edicion, String lugar){
+
+    /**
+     * Construye un libro con los metadatos usados por el catálogo.
+     */
+    public Libro(String titulo, String autor, String anio, String edicion, String lugar) {
         this.titulo = titulo;
         this.autor = autor;
         this.anio = anio;
@@ -37,7 +36,7 @@ public class Libro {
     public void setLugar(String lugar) {
         this.lugar = lugar;
     }
-    
+
     public String getTitulo() {
         return titulo;
     }

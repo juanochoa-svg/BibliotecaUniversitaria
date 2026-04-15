@@ -1,13 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.service;
 
 /**
- *
- * @author juan
+ * Servicio reservado para concentrar la lógica de negocio relacionada con libros.
  */
 public class LibroService {
-    
 }
