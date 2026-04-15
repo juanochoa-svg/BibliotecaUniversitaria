@@ -1,34 +1,38 @@
 package uso.proyectoconstsoftware.controller;
 
-import javafx.fxml.FXML;
-import javafx.event.ActionEvent;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.Node;
-import javafx.stage.Stage;
 import java.io.IOException;
+import java.util.Optional;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.StackPane;
-import javafx.scene.control.Alert;
-import java.util.Optional;
-import javafx.scene.control.Button;
+import javafx.stage.Stage;
 import uso.proyectoconstsoftware.util.Navegador;
 
 public class AdministradorController {
 
-   @FXML
+    private static final String VISTA_CATALOGO = "/uso/proyectoconstsoftware/view/VerCatalogo.fxml";
+    private static final String VISTA_AGREGAR_LIBROS = "/uso/proyectoconstsoftware/view/AgregarLibros.fxml";
+    private static final String VISTA_INFO_PRESTAMOS = "/uso/proyectoconstsoftware/view/InformacionPrestamos.fxml";
+    private static final String VISTA_USUARIOS = "/uso/proyectoconstsoftware/view/BaseDatosUsuarios.fxml";
+    private static final String VISTA_EDITAR_USUARIOS = "/uso/proyectoconstsoftware/view/EditarUsuarios.fxml";
+    private static final String VISTA_PRESTAMOS_ACTUALES = "/uso/proyectoconstsoftware/view/PrestamosActuales.fxml";
+    private static final String VISTA_REALIZAR_PRESTAMO = "/uso/proyectoconstsoftware/view/RealizarPrestamo.fxml";
+
+    @FXML
     private Button botonCerrarSesion;
-   
-   @FXML
-   private StackPane contenedorVista;
+
+    @FXML
+    private StackPane contenedorVista;
 
     @FXML
     public void initialize() {
-        
+        cargarVista(VISTA_CATALOGO);
     }
 
-    
     @FXML
     private void cerrarSesion() {
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
@@ -42,7 +46,7 @@ public class AdministradorController {
             volverIniciarSesion();
         }
     }
-    
+
     private void cargarVista(String rutaFXML) {
         try {
             Parent vista = FXMLLoader.load(getClass().getResource(rutaFXML));
@@ -51,13 +55,41 @@ public class AdministradorController {
             e.printStackTrace();
         }
     }
-    
+
     @FXML
-    private void agregarTitulos(){
-        cargarVista("/uso/proyectoconstsoftware/view/AgregarLibros.fxml");
+    private void verCatalogo() {
+        cargarVista(VISTA_CATALOGO);
     }
-    
-  
+
+    @FXML
+    private void agregarTitulos() {
+        cargarVista(VISTA_AGREGAR_LIBROS);
+    }
+
+    @FXML
+    private void verInformacionPrestamos() {
+        cargarVista(VISTA_INFO_PRESTAMOS);
+    }
+
+    @FXML
+    private void consultarUsuarios() {
+        cargarVista(VISTA_USUARIOS);
+    }
+
+    @FXML
+    private void editarUsuarios() {
+        cargarVista(VISTA_EDITAR_USUARIOS);
+    }
+
+    @FXML
+    private void consultarPrestamosActuales() {
+        cargarVista(VISTA_PRESTAMOS_ACTUALES);
+    }
+
+    @FXML
+    private void realizarPrestamo() {
+        cargarVista(VISTA_REALIZAR_PRESTAMO);
+    }
 
     @FXML
     private void volverIniciarSesion() {
@@ -68,12 +100,4 @@ public class AdministradorController {
             e.printStackTrace();
         }
     }
-
-    @FXML
-    private void irAgregarLibro(ActionEvent event) {
-        Navegador.cambiarVista(event, "/uso/proyectoconstsoftware/view/AgregarLibros.fxml", "Agregar libro");
-    }
-    
-        
 }
-

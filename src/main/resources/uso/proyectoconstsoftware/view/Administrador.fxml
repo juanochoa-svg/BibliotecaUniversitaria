@@ -32,9 +32,9 @@
                   <Font name="Arial Bold" size="18.0" />
                </font>
             </Label>
-            <Button alignment="TOP_LEFT" mnemonicParsing="false" prefHeight="26.0" prefWidth="254.0" styleClass="botones-laterales" text="Ver catálogo " textFill="WHITE" />
+            <Button alignment="TOP_LEFT" mnemonicParsing="false" onAction="#verCatalogo" prefHeight="26.0" prefWidth="254.0" styleClass="botones-laterales" text="Ver catálogo " textFill="WHITE" />
             <Button alignment="TOP_LEFT" mnemonicParsing="false" prefHeight="26.0" prefWidth="265.0" styleClass="botones-laterales" text="Agregar títulos" onAction="#agregarTitulos" textFill="WHITE" />
-            <Button alignment="TOP_LEFT" contentDisplay="TOP" mnemonicParsing="false" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Ver información de préstamos" textFill="WHITE">
+            <Button alignment="TOP_LEFT" contentDisplay="TOP" mnemonicParsing="false" onAction="#verInformacionPrestamos" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Ver información de préstamos" textFill="WHITE">
                <font>
                   <Font name="Arial" size="14.0" />
                </font>
@@ -50,12 +50,12 @@
                   <Insets left="5.0" />
                </opaqueInsets>
             </Label>
-            <Button alignment="TOP_LEFT" mnemonicParsing="false" prefHeight="26.0" prefWidth="258.0" styleClass="botones-laterales" text="Consultar base de datos de usuarios" textFill="WHITE">
+            <Button alignment="TOP_LEFT" mnemonicParsing="false" onAction="#consultarUsuarios" prefHeight="26.0" prefWidth="258.0" styleClass="botones-laterales" text="Consultar base de datos de usuarios" textFill="WHITE">
                <font>
                   <Font name="Arial" size="14.0" />
                </font>
             </Button>
-            <Button alignment="TOP_LEFT" mnemonicParsing="false" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Editar información de los usuarios" textFill="WHITE">
+            <Button alignment="TOP_LEFT" mnemonicParsing="false" onAction="#editarUsuarios" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Editar información de los usuarios" textFill="WHITE">
                <font>
                   <Font name="Arial" size="14.0" />
                </font>
@@ -68,12 +68,12 @@
                   <Insets bottom="10.0" left="5.0" top="10.0" />
                </VBox.margin>
             </Label>
-            <Button alignment="TOP_LEFT" mnemonicParsing="false" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Consultar préstamos actuales" textFill="WHITE">
+            <Button alignment="TOP_LEFT" mnemonicParsing="false" onAction="#consultarPrestamosActuales" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Consultar préstamos actuales" textFill="WHITE">
                <font>
                   <Font name="Arial" size="14.0" />
                </font>
             </Button>
-            <Button alignment="TOP_LEFT" mnemonicParsing="false" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Realizar préstamos" textFill="WHITE">
+            <Button alignment="TOP_LEFT" mnemonicParsing="false" onAction="#realizarPrestamo" prefHeight="26.0" prefWidth="257.0" styleClass="botones-laterales" text="Realizar préstamos" textFill="WHITE">
                <font>
                   <Font name="Arial" size="14.0" />
                </font>
