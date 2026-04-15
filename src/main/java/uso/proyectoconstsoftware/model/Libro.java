@@ -1,14 +1,16 @@
 package uso.proyectoconstsoftware.model;
 
-/**
- * Contiene la información bibliográfica básica de un libro.
- */
 public class Libro {
-    private String titulo, autor, anio, edicion, lugar;
+    private int id;
+    private String titulo;
+    private String autor;
+    private String anio;
+    private String edicion;
+    private String lugar;
 
-    /**
-     * Construye un libro con los metadatos usados por el catálogo.
-     */
+    public Libro() {
+    }
+
     public Libro(String titulo, String autor, String anio, String edicion, String lugar) {
         this.titulo = titulo;
         this.autor = autor;
@@ -17,43 +19,60 @@ public class Libro {
         this.lugar = lugar;
     }
 
-    public void setTitulo(String titulo) {
+    public Libro(int id, String titulo, String autor, String anio, String edicion, String lugar) {
+        this.id = id;
         this.titulo = titulo;
-    }
-
-    public void setAutor(String autor) {
         this.autor = autor;
-    }
-
-    public void setAnio(String anio) {
         this.anio = anio;
-    }
-
-    public void setEdicion(String edicion) {
         this.edicion = edicion;
+        this.lugar = lugar;
     }
 
-    public void setLugar(String lugar) {
-        this.lugar = lugar;
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getTitulo() {
         return titulo;
     }
 
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
     public String getAutor() {
         return autor;
+    }
+
+    public void setAutor(String autor) {
+        this.autor = autor;
     }
 
     public String getAnio() {
         return anio;
     }
 
+    public void setAnio(String anio) {
+        this.anio = anio;
+    }
+
     public String getEdicion() {
         return edicion;
     }
 
+    public void setEdicion(String edicion) {
+        this.edicion = edicion;
+    }
+
     public String getLugar() {
         return lugar;
+    }
+
+    public void setLugar(String lugar) {
+        this.lugar = lugar;
     }
 }
