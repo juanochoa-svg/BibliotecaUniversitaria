@@ -133,6 +133,25 @@ La clase fue diseñada solo para ofrecer metodos estaticos. No necesita objetos 
 
 Ubicacion: [ConexionBD.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/ConexionBD.java:20)
 
+public static Connection obtenerConexion() throws SQLException {
+        // La prioridad es: propiedades del sistema, variables de entorno y luego archivo local.
+        String url = obtenerConfiguracion("db.url", "DB_URL", URL_POR_DEFECTO);
+        String usuario = obtenerConfiguracion("db.user", "DB_USER", "");
+        String password = obtenerConfiguracion("db.password", "DB_PASSWORD", "");
+
+        if (usuario.isBlank()) {
+            throw new SQLException("Falta configurar el usuario de la base de datos.");
+        }
+
+        DriverManager.registerDriver(new org.postgresql.Driver());
+
+        Properties propiedadesConexion = new Properties();
+        propiedadesConexion.setProperty("user", usuario);
+        propiedadesConexion.setProperty("password", password);
+
+        return DriverManager.getConnection(url, propiedadesConexion);
+    }
+
 ### Proposito
 
 Construir y devolver una conexion activa a PostgreSQL.
@@ -142,6 +161,160 @@ Construir y devolver una conexion activa a PostgreSQL.
 1. Obtiene la URL usando `obtenerConfiguracion("db.url", "DB_URL", URL_POR_DEFECTO)`.
 2. Obtiene el usuario usando `obtenerConfiguracion("db.user", "DB_USER", "")`.
 3. Obtiene la contrasena usando `obtenerConfiguracion("db.password", "DB_PASSWORD", "")`.
+
+    El segundo parámetro en cada llamada a obtenerConfiguracion(...) es el nombre de la variable de entorno que el programa va a buscar en el sistema operativo.
+    Diferencia entre una variable de entorno y una propiedad del sistema
+        1. Propiedad del sistema
+
+            Una propiedad del sistema es un valor que se le pasa directamente a la JVM cuando ejecutas el programa.
+
+            Se lee con:
+
+                System.getProperty("db.user");
+
+            Ejemplo
+
+                java -Ddb.user=postgres -Ddb.password=1234 -jar miapp.jar
+
+            Aquí:
+
+                -Ddb.user=postgres
+                -Ddb.password=1234
+
+            son propiedades del sistema.
+
+            Características
+                Existen dentro de la ejecución de la JVM.
+                Solo afectan a ese proceso de Java.
+                Se usan mucho para cambiar configuración al arrancar la aplicación.
+                Normalmente tienen nombres como:
+                    db.user
+                    db.password
+                    app.env
+                En tu código
+                    String valorSistema = System.getProperty(clavePropiedad);
+
+            Eso intenta leer cosas como:
+                System.getProperty("db.user");
+                System.getProperty("db.password");
+                System.getProperty("db.url");
+
+        2. Variable de entorno
+
+            Una variable de entorno es un valor definido en el sistema operativo, no en Java directamente.
+
+            Se lee con:
+
+                System.getenv("DB_USER");
+            Ejemplo en Linux
+                export DB_USER=postgres
+                export DB_PASSWORD=1234
+                java -jar miapp.jar
+
+            Aquí DB_USER y DB_PASSWORD ya existen en el entorno de la terminal antes de ejecutar Java.
+
+            Características
+                No pertenecen solo a Java; cualquier programa puede leerlas.
+                Normalmente se usan para credenciales, rutas, puertos y configuraciones del entorno.
+                Son muy comunes en servidores, Docker, CI/CD y despliegues.
+                Suelen escribirse en mayúsculas:
+                    DB_USER
+                    DB_PASSWORD
+                    DB_URL
+                En tu código
+                    String valorEntorno = System.getenv(claveEntorno);
+
+            Eso intenta leer cosas como:
+
+                System.getenv("DB_USER");
+                System.getenv("DB_PASSWORD");
+                System.getenv("DB_URL");
+
+        3. Diferencia central
+
+            La diferencia más importante es esta:
+
+                Propiedad del sistema
+
+                    Se pasa a Java al momento de ejecutar la aplicación.
+
+                Variable de entorno
+
+                    Se define en el sistema operativo y luego Java la consulta.
+
+    La firma del método es esta:
+
+        private static String obtenerConfiguracion(String clavePropiedad, String claveEntorno, String valorPorDefecto)
+
+    Entonces:
+
+        primer parámetro → nombre de la propiedad del sistema
+        segundo parámetro → nombre de la variable de entorno
+        tercer parámetro → valor por defecto si no encuentra nada
+    En las tres llamadas
+        String url = obtenerConfiguracion("db.url", "DB_URL", URL_POR_DEFECTO);
+        String usuario = obtenerConfiguracion("db.user", "DB_USER", "");
+        String password = obtenerConfiguracion("db.password", "DB_PASSWORD", "");
+
+    el segundo parámetro significa esto:
+
+    1. "DB_URL"
+
+        Le dice al método:
+
+        “Si no encuentras db.url como propiedad del sistema, busca una variable de entorno llamada DB_URL”.
+
+    2. "DB_USER"
+
+        Le dice:
+
+        “Busca el usuario en una variable de entorno llamada DB_USER”.
+
+    3. "DB_PASSWORD"
+
+        Le dice:
+
+        “Busca la contraseña en una variable de entorno llamada DB_PASSWORD”.
+
+        Dónde se usa exactamente
+
+    Dentro del método:
+
+        String valorEntorno = System.getenv(claveEntorno);
+
+        Aquí claveEntorno es justamente ese segundo parámetro.
+
+        Por ejemplo, en esta llamada:
+
+            obtenerConfiguracion("db.user", "DB_USER", "")
+
+        el valor de claveEntorno será "DB_USER".
+
+        Entonces Java ejecuta internamente algo equivalente a:
+
+            System.getenv("DB_USER");
+
+        y trata de leer esa variable del sistema operativo.
+
+    Ejemplo práctico
+        Si en Linux haces esto en la terminal:
+            export DB_USER=postgres
+            export DB_PASSWORD=1234
+        entonces estas llamadas:
+            String usuario = obtenerConfiguracion("db.user", "DB_USER", "");
+            String password = obtenerConfiguracion("db.password", "DB_PASSWORD", "");
+        podrán recuperar esos valores desde el entorno.
+
+    Por qué se usa ese segundo parámetro
+
+        Porque permite que el programa tome configuración sin escribirla dentro del código ni depender solo del archivo .properties.
+
+    Eso es útil para:
+        cambiar credenciales según el entorno
+        no dejar contraseñas fijas en el proyecto
+        ejecutar el mismo programa en distintas máquinas
+
+
 4. Verifica que el usuario no venga vacio.
 5. Registra el driver de PostgreSQL con `DriverManager.registerDriver(new org.postgresql.Driver())`.
 6. Construye un objeto `Properties` para la autenticacion.
