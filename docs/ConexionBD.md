@@ -133,8 +133,7 @@ La clase fue diseñada solo para ofrecer metodos estaticos. No necesita objetos 
 
 Ubicacion: [ConexionBD.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/ConexionBD.java:20)
 
-public static Connection obtenerConexion() throws SQLException {
-        // La prioridad es: propiedades del sistema, variables de entorno y luego archivo local.
+    public static Connection obtenerConexion() throws SQLException {
         String url = obtenerConfiguracion("db.url", "DB_URL", URL_POR_DEFECTO);
         String usuario = obtenerConfiguracion("db.user", "DB_USER", "");
         String password = obtenerConfiguracion("db.password", "DB_PASSWORD", "");
@@ -161,7 +160,7 @@ Construir y devolver una conexion activa a PostgreSQL.
 1. Obtiene la URL usando `obtenerConfiguracion("db.url", "DB_URL", URL_POR_DEFECTO)`.
 2. Obtiene el usuario usando `obtenerConfiguracion("db.user", "DB_USER", "")`.
 3. Obtiene la contrasena usando `obtenerConfiguracion("db.password", "DB_PASSWORD", "")`.
-
+####¿Qué significa el segundo parámetro?
     El segundo parámetro en cada llamada a obtenerConfiguracion(...) es el nombre de la variable de entorno que el programa va a buscar en el sistema operativo.
     Diferencia entre una variable de entorno y una propiedad del sistema
         1. Propiedad del sistema
