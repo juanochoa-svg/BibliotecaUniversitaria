@@ -10,7 +10,11 @@ public class LibroService {
     private final LibroRepository libroRepository;
 
     public LibroService() {
-        this.libroRepository = new LibroRepository();
+        this(new LibroRepository());
+    }
+
+    public LibroService(LibroRepository libroRepository) {
+        this.libroRepository = libroRepository;
     }
 
     public boolean registrarLibro(String titulo, String autor, String anio, String edicion, String lugar) {

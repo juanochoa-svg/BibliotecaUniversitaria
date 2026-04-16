@@ -9,6 +9,7 @@ import java.util.Properties;
 
 public class ConexionBD {
 
+    // El archivo en resources permite definir una configuración local por defecto.
     private static final String ARCHIVO_CONFIGURACION = "database.properties";
     private static final String URL_POR_DEFECTO = "jdbc:postgresql://localhost:5432/biblioteca";
     private static final Properties PROPIEDADES = cargarPropiedades();
@@ -17,6 +18,7 @@ public class ConexionBD {
     }
 
     public static Connection obtenerConexion() throws SQLException {
+        // La prioridad es: propiedades del sistema, variables de entorno y luego archivo local.
         String url = obtenerConfiguracion("db.url", "DB_URL", URL_POR_DEFECTO);
         String usuario = obtenerConfiguracion("db.user", "DB_USER", "");
         String password = obtenerConfiguracion("db.password", "DB_PASSWORD", "");
@@ -37,6 +39,7 @@ public class ConexionBD {
     private static Properties cargarPropiedades() {
         Properties propiedades = new Properties();
 
+        // Si el archivo no existe, la clase sigue funcionando con variables de entorno o system properties.
         try (InputStream input = ConexionBD.class.getClassLoader().getResourceAsStream(ARCHIVO_CONFIGURACION)) {
             if (input != null) {
                 propiedades.load(input);
