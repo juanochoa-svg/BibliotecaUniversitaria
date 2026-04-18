@@ -4,7 +4,9 @@ uso/proyectoconstsoftware/repository/SancionRepository.class
 uso/proyectoconstsoftware/controller/IniciarSesionController.class
 uso/proyectoconstsoftware/util/ConexionUniversidadBD.class
 uso/proyectoconstsoftware/util/Navegador.class
+uso/proyectoconstsoftware/model/EstadoLibro.class
 uso/proyectoconstsoftware/controller/AdministradorController.class
+uso/proyectoconstsoftware/model/EjemplarLibro.class
 uso/proyectoconstsoftware/model/biblioteca/UsuarioBiblioteca.class
 uso/proyectoconstsoftware/repository/LibroRepository.class
 uso/proyectoconstsoftware/model/EstadoSancion.class
