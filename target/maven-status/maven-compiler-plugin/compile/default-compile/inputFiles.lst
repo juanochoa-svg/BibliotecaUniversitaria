@@ -1,5 +1,6 @@
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/RegistroUsuarioService.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/IniciarSesionController.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/universidad/EstudianteUniversidad.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/ConexionUniversidadBD.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/Prestamo.java
@@ -11,15 +12,14 @@
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/EstadoSancion.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/PrestamoRepository.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/biblioteca/UsuarioBiblioteca.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/app/BibliotecaUniversitaria.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/EstadoPrestamo.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/ConexionBibliotecaBD.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/AgregarLibrosController.java
-/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/biblioteca/Usuario.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/ConexionBD.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/Sancion.java
-/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/dto/UsuarioConEstadoDTO.java
-/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/universidad/Estudiante.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/VerCatalogoController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/PaginaPrincipalController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java

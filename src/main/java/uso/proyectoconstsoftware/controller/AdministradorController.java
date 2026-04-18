@@ -21,6 +21,7 @@ public class AdministradorController {
     private static final String VISTA_AGREGAR_LIBROS = "/uso/proyectoconstsoftware/view/AgregarLibros.fxml";
     private static final String VISTA_INFO_PRESTAMOS = "/uso/proyectoconstsoftware/view/InformacionPrestamos.fxml";
     private static final String VISTA_USUARIOS = "/uso/proyectoconstsoftware/view/BaseDatosUsuarios.fxml";
+    private static final String VISTA_AGREGAR_USUARIOS = "/uso/proyectoconstsoftware/view/AgregarUsuarios.fxml";
     private static final String VISTA_EDITAR_USUARIOS = "/uso/proyectoconstsoftware/view/EditarUsuarios.fxml";
     private static final String VISTA_PRESTAMOS_ACTUALES = "/uso/proyectoconstsoftware/view/PrestamosActuales.fxml";
     private static final String VISTA_REALIZAR_PRESTAMO = "/uso/proyectoconstsoftware/view/RealizarPrestamo.fxml";
@@ -89,6 +90,11 @@ public class AdministradorController {
     @FXML
     private void consultarUsuarios() {
         cargarVista(VISTA_USUARIOS);
+    }
+
+    @FXML
+    private void agregarUsuarios() {
+        cargarVista(VISTA_AGREGAR_USUARIOS);
     }
 
     @FXML
