@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!-- Portada pública con acceso al catálogo y a la autenticación. -->
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -27,16 +28,18 @@
                     </padding>
                     <children>
                         <Button mnemonicParsing="false" style="-fx-background-color: rgb(157,34,53);" styleClass="boton-cabecera" text="Biblioteca" textFill="#fcfcfc">
-                     <font>
-                        <Font name="Arial" size="18.0" />
-                     </font></Button>
+                            <font>
+                                <Font name="Arial" size="18.0" />
+                            </font>
+                        </Button>
 
                         <Region HBox.hgrow="ALWAYS" />
 
                         <Button mnemonicParsing="false" onAction="#cambiarVentana" style="-fx-background-color: rgb(157,34,53);" styleClass="boton-cabecera" text="Iniciar sesión" textFill="WHITE">
-                     <font>
-                        <Font name="Arial" size="19.0" />
-                     </font></Button>
+                            <font>
+                                <Font name="Arial" size="19.0" />
+                            </font>
+                        </Button>
                     </children>
                 </HBox>
             </children>
@@ -55,6 +58,7 @@
             </children>
         </StackPane>
 
+        <!-- Barra de búsqueda principal con filtros por categoría y sede. -->
         <StackPane maxWidth="1.7976931348623157E308" prefHeight="82.0" style="-fx-background-color: rgb(157,34,53);">
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="10.0">

@@ -1,7 +1,7 @@
 package uso.proyectoconstsoftware.repository;
 
 import uso.proyectoconstsoftware.model.Libro;
-import uso.proyectoconstsoftware.util.ConexionBD;
+import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -12,7 +12,7 @@ public class LibroRepository {
     public boolean guardar(Libro libro) {
         String sql = "INSERT INTO libros (titulo, autor, anio, edicion, lugar) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, libro.getTitulo());
@@ -43,7 +43,7 @@ public class LibroRepository {
     public Libro buscarPorId(int id) {
         String sql = "SELECT id, titulo, autor, anio, edicion, lugar FROM libros WHERE id = ?";
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -72,7 +72,7 @@ public class LibroRepository {
         String sql = "SELECT id, titulo, autor, anio, edicion, lugar FROM libros";
         List<Libro> libros = new ArrayList<>();
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -99,7 +99,7 @@ public class LibroRepository {
     public boolean actualizar(Libro libro) {
         String sql = "UPDATE libros SET titulo = ?, autor = ?, anio = ?, edicion = ?, lugar = ? WHERE id = ?";
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, libro.getTitulo());
@@ -121,7 +121,7 @@ public class LibroRepository {
     public boolean eliminar(int id) {
         String sql = "DELETE FROM libros WHERE id = ?";
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setInt(1, id);

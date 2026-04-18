@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!-- Formulario base para capturar los datos bibliográficos de un libro. -->
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -31,7 +32,7 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </Label>
-                  <TextField prefHeight="26.0" prefWidth="210.0">
+                  <TextField fx:id="campoTitulo" prefHeight="26.0" prefWidth="210.0">
                      <HBox.margin>
                         <Insets left="3.0" />
                      </HBox.margin>
@@ -48,7 +49,7 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </Label>
-                  <TextField prefHeight="26.0" prefWidth="209.0">
+                  <TextField fx:id="campoAutor" prefHeight="26.0" prefWidth="209.0">
                      <HBox.margin>
                         <Insets left="3.0" />
                      </HBox.margin>
@@ -65,7 +66,7 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </Label>
-                  <TextField prefHeight="26.0" prefWidth="202.0">
+                  <TextField fx:id="campoEdicion" prefHeight="26.0" prefWidth="202.0">
                      <HBox.margin>
                         <Insets left="3.0" />
                      </HBox.margin>
@@ -82,7 +83,7 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </Label>
-                  <TextField prefHeight="26.0" prefWidth="210.0">
+                  <TextField fx:id="campoLugar" prefHeight="26.0" prefWidth="210.0">
                      <HBox.margin>
                         <Insets left="3.0" />
                      </HBox.margin>
@@ -99,7 +100,7 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </Label>
-                  <TextField prefHeight="26.0" prefWidth="210.0">
+                  <TextField fx:id="campoAnio" prefHeight="26.0" prefWidth="210.0">
                      <HBox.margin>
                         <Insets left="3.0" />
                      </HBox.margin>
@@ -108,7 +109,7 @@
             </HBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="38.0" prefWidth="283.0">
                <children>
-                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Agregar">
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#agregarLibro" text="Agregar">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>

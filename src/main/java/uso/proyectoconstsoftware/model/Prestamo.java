@@ -1,53 +1,81 @@
 package uso.proyectoconstsoftware.model;
 
+import java.time.LocalDate;
+
 /**
- * Relaciona a un usuario con un libro prestado y su fecha límite de entrega.
+ * Entidad de dominio que representa un prestamo del catalogo.
  */
 public class Prestamo {
-    private UsuarioBiblioteca usuario;
-    private Libro libro;
-    private Boolean estatus;
-    private FechaDevolucion fecha;
+    private final int id;
+    private final int usuarioId;
+    private final int libroId;
+    private final LocalDate fechaPrestamo;
+    private final LocalDate fechaLimite;
+    private LocalDate fechaDevolucionReal;
+    private EstadoPrestamo estado;
 
-    /**
-     * Construye un préstamo con su estado y fecha comprometida de devolución.
-     */
-    public Prestamo(UsuarioBiblioteca usuario, Libro libro, Boolean estatus, FechaDevolucion fecha) {
-        this.usuario = usuario;
-        this.libro = libro;
-        this.estatus = estatus;
-        this.fecha = fecha;
+    public Prestamo(
+            int id,
+            int usuarioId,
+            int libroId,
+            LocalDate fechaPrestamo,
+            LocalDate fechaLimite,
+            LocalDate fechaDevolucionReal,
+            EstadoPrestamo estado
+    ) {
+        this.id = id;
+        this.usuarioId = usuarioId;
+        this.libroId = libroId;
+        this.fechaPrestamo = fechaPrestamo;
+        this.fechaLimite = fechaLimite;
+        this.fechaDevolucionReal = fechaDevolucionReal;
+        this.estado = estado;
     }
 
-    public void setUsuario(UsuarioBiblioteca usuario) {
-        this.usuario = usuario;
+    public int getId() {
+        return id;
     }
 
-    public void setLibro(Libro libro) {
-        this.libro = libro;
+    public int getUsuarioId() {
+        return usuarioId;
     }
 
-    public void setEstatus(Boolean estatus) {
-        this.estatus = estatus;
+    public int getLibroId() {
+        return libroId;
     }
 
-    public void setFecha(FechaDevolucion fecha) {
-        this.fecha = fecha;
+    public LocalDate getFechaPrestamo() {
+        return fechaPrestamo;
     }
 
-    public UsuarioBiblioteca getUsuario() {
-        return usuario;
+    public LocalDate getFechaLimite() {
+        return fechaLimite;
     }
 
-    public Libro getLibro() {
-        return libro;
+    public LocalDate getFechaDevolucionReal() {
+        return fechaDevolucionReal;
     }
 
-    public Boolean getEstatus() {
-        return estatus;
+    public EstadoPrestamo getEstado() {
+        return estado;
     }
 
-    public FechaDevolucion getFecha() {
-        return fecha;
+    public boolean estaVencido(LocalDate hoy) {
+        return estado == EstadoPrestamo.ACTIVO && hoy.isAfter(fechaLimite);
+    }
+
+    public void registrarDevolucion(LocalDate fechaDevolucion) {
+        if (estado != EstadoPrestamo.ACTIVO) {
+            throw new IllegalStateException("El préstamo no está activo.");
+        }
+
+        this.fechaDevolucionReal = fechaDevolucion;
+        this.estado = EstadoPrestamo.DEVUELTO;
+    }
+
+    public void marcarComoVencido(LocalDate hoy) {
+        if (estaVencido(hoy)) {
+            this.estado = EstadoPrestamo.VENCIDO;
+        }
     }
 }

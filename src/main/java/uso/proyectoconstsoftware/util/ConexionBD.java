@@ -18,10 +18,22 @@ public class ConexionBD {
     }
 
     public static Connection obtenerConexion() throws SQLException {
+        return obtenerConexion("db.url", "DB_URL", "db.user", "DB_USER", "db.password", "DB_PASSWORD", URL_POR_DEFECTO);
+    }
+
+    public static Connection obtenerConexion(
+            String claveUrl,
+            String claveEntornoUrl,
+            String claveUsuario,
+            String claveEntornoUsuario,
+            String clavePassword,
+            String claveEntornoPassword,
+            String urlPorDefecto
+    ) throws SQLException {
         // La prioridad es: propiedades del sistema, variables de entorno y luego archivo local.
-        String url = obtenerConfiguracion("db.url", "DB_URL", URL_POR_DEFECTO);
-        String usuario = obtenerConfiguracion("db.user", "DB_USER", "");
-        String password = obtenerConfiguracion("db.password", "DB_PASSWORD", "");
+        String url = obtenerConfiguracion(claveUrl, claveEntornoUrl, urlPorDefecto);
+        String usuario = obtenerConfiguracion(claveUsuario, claveEntornoUsuario, "");
+        String password = obtenerConfiguracion(clavePassword, claveEntornoPassword, "");
 
         if (usuario.isBlank()) {
             throw new SQLException("Falta configurar el usuario de la base de datos.");

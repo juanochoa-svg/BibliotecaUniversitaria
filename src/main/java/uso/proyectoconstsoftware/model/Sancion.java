@@ -1,42 +1,80 @@
 package uso.proyectoconstsoftware.model;
 
+import java.time.LocalDate;
+
 /**
- * Describe el periodo de sanción aplicado a un usuario por retrasos.
+ * Consecuencia de negocio aplicada a un usuario por incumplimientos.
  */
 public class Sancion {
-    private FechaDevolucion fechaDevolucion, fechaFinSancion;
-    private int diasSancion;
+    private final int id;
+    private final int usuarioId;
+    private final int prestamoId;
+    private final LocalDate fechaInicio;
+    private final int dias;
+    private final String motivo;
+    private EstadoSancion estado;
 
-    /**
-     * Registra cuándo ocurrió el retraso y cuándo termina la penalización.
-     */
-    public Sancion(FechaDevolucion fechaDevolucion, FechaDevolucion fechaFinSancion, int diasSancion) {
-        this.fechaDevolucion = fechaDevolucion;
-        this.fechaFinSancion = fechaFinSancion;
-        this.diasSancion = diasSancion;
+    public Sancion(
+            int id,
+            int usuarioId,
+            int prestamoId,
+            LocalDate fechaInicio,
+            int dias,
+            String motivo,
+            EstadoSancion estado
+    ) {
+        if (dias < 0) {
+            throw new IllegalArgumentException("Los dias de sancion no pueden ser negativos.");
+        }
+
+        this.id = id;
+        this.usuarioId = usuarioId;
+        this.prestamoId = prestamoId;
+        this.fechaInicio = fechaInicio;
+        this.dias = dias;
+        this.motivo = motivo;
+        this.estado = estado;
     }
 
-    public void setFechaDevolucion(FechaDevolucion fechaDevolucion) {
-        this.fechaDevolucion = fechaDevolucion;
+    public int getId() {
+        return id;
     }
 
-    public void setFechaFinSancion(FechaDevolucion fechaFinSancion) {
-        this.fechaFinSancion = fechaFinSancion;
+    public int getUsuarioId() {
+        return usuarioId;
     }
 
-    public void setDiasSancion(int diasSancion) {
-        this.diasSancion = diasSancion;
+    public int getPrestamoId() {
+        return prestamoId;
     }
 
-    public FechaDevolucion getFechaDevolucion() {
-        return fechaDevolucion;
+    public LocalDate getFechaInicio() {
+        return fechaInicio;
     }
 
-    public FechaDevolucion getFechaFinSancion() {
-        return fechaFinSancion;
+    public int getDias() {
+        return dias;
     }
 
-    public int getDiasSancion() {
-        return diasSancion;
+    public String getMotivo() {
+        return motivo;
+    }
+
+    public EstadoSancion getEstado() {
+        return estado;
+    }
+
+    public LocalDate getFechaFin() {
+        return fechaInicio.plusDays(dias);
+    }
+
+    public boolean estaActiva(LocalDate hoy) {
+        return estado == EstadoSancion.ACTIVA && !hoy.isAfter(getFechaFin());
+    }
+
+    public void marcarCumplida(LocalDate hoy) {
+        if (hoy.isAfter(getFechaFin())) {
+            this.estado = EstadoSancion.CUMPLIDA;
+        }
     }
 }

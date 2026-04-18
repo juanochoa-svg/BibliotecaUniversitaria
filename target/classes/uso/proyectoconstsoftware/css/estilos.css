@@ -1,3 +1,5 @@
+/* Estilos compartidos entre la portada, el login y el panel administrativo. */
+
 .boton-cabecera {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
@@ -6,6 +8,7 @@
     -fx-font-family: "Arial";
 }
 
+/* Mantiene el contraste al pasar el cursor sobre botones de cabecera. */
 .boton-cabecera:hover {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
@@ -14,6 +17,7 @@
     -fx-font-family: "Arial";
 }
 
+/* Estilo del enlace secundario para recuperación de acceso. */
 .boton-recuperar {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
@@ -30,6 +34,7 @@
     -fx-font-family: "Arial";
 }
 
+/* Botones usados en el menú lateral del administrador. */
 .botones-laterales {
     -fx-background-color: transparent;
     -fx-border-color: transparent;

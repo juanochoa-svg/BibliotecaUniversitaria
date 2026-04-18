@@ -15,8 +15,12 @@ Esta clase no tiene atributos de instancia ni constantes de clase.
 ### Que implica no tener atributos
 
 - No guarda estado interno entre una operacion y otra.
-- Cada metodo abre su propia conexion con `ConexionBD.obtenerConexion()`.
+- Cada metodo abre su propia conexion con `ConexionBibliotecaBD.obtenerConexion()`.
 - La clase funciona como un repositorio sin memoria local: recibe datos, ejecuta SQL y devuelve resultados.
+
+### Observacion de arquitectura
+
+`LibroRepository` pertenece al contexto de biblioteca. No consulta la base de datos institucional de universidad; solo trabaja contra la base local donde se almacenan los datos operativos de biblioteca.
 
 ## Metodos
 
@@ -179,7 +183,7 @@ Elimina un libro de la tabla `libros` por su `id`.
 ## Dependencias usadas por la clase
 
 - `Libro`: modelo de datos que se persiste y reconstruye desde la base.
-- `ConexionBD`: clase utilitaria que entrega conexiones JDBC.
+- `ConexionBibliotecaBD`: clase utilitaria que entrega conexiones JDBC hacia la base de biblioteca.
 - `java.sql.*`: API JDBC para `Connection`, `PreparedStatement`, `ResultSet`, `Statement` y `SQLException`.
 - `ArrayList` y `List`: estructuras para regresar colecciones de libros.
 
@@ -194,3 +198,9 @@ Elimina un libro de la tabla `libros` por su `id`.
 - `eliminar`: borra
 
 La clase ya es funcional, pero su manejo de errores todavia es basico porque solo escribe mensajes en consola.
+
+Ademas, su diseno asume que:
+
+- la tabla `libros` existe en la base de biblioteca
+- la conexion a esa base ya fue configurada correctamente
+- las validaciones de negocio mas fuertes viven fuera del repositorio, por ejemplo en `LibroService`
