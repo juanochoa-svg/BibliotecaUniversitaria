@@ -102,6 +102,10 @@ public UsuarioBiblioteca registrarDesdeEstudiante(EstudianteUniversidad estudian
         throw new IllegalArgumentException("Debes seleccionar un estudiante.");
     }
 
+    if (estudiante.getMateriasInscritas() <= 0) {
+        throw new IllegalArgumentException("El estudiante debe tener al menos una materia inscrita.");
+    }
+
     if (usuarioRepository.existePorMatricula(estudiante.getMatricula())) {
         throw new IllegalStateException("El estudiante ya está registrado en biblioteca.");
     }
@@ -120,7 +124,9 @@ public UsuarioBiblioteca registrarDesdeEstudiante(EstudianteUniversidad estudian
 
 Primero verifica que el objeto `estudiante` no sea `null`. Si lo es, lanza una excepción porque no se puede registrar un estudiante inexistente.
 
-Después valida si el estudiante ya está registrado en la biblioteca mediante el método `existePorMatricula(...)` del `UsuarioRepository`. Si ya existe un registro con esa matrícula, se lanza una `IllegalStateException`.
+Después valida que el estudiante tenga al menos una materia inscrita. Si `getMateriasInscritas()` es menor o igual a cero, se lanza una `IllegalArgumentException`.
+
+Luego valida si el estudiante ya está registrado en la biblioteca mediante el método `existePorMatricula(...)` del `UsuarioRepository`. Si ya existe un registro con esa matrícula, se lanza una `IllegalStateException`.
 
 Si el estudiante es válido y todavía no está registrado, entonces se crea un nuevo objeto `UsuarioBiblioteca` con los datos necesarios:
 

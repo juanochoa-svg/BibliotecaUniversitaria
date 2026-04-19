@@ -1,202 +1,221 @@
-# UsuarioRepository
-
-## Ubicacion
-
-Clase fuente: [src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java:1)
-
-## Proposito general
-
-`UsuarioRepository` es la clase encargada de persistir y consultar objetos `UsuarioBiblioteca` en la base de datos propia de biblioteca. Su responsabilidad principal es ejecutar operaciones sobre la tabla `usuarios_biblioteca`.
+# Clase `UsuarioRepository`
 
 ## Atributos
 
-Esta clase no tiene atributos de instancia ni constantes de clase.
+La clase no tiene atributos propios.
 
-### Que implica no tener atributos
+Cada método obtiene una conexión nueva cuando necesita consultar o modificar la base de datos de biblioteca.
 
-- No conserva estado entre una llamada y otra.
-- Cada metodo abre su propia conexion con `ConexionBibliotecaBD.obtenerConexion()`.
-- La clase funciona como un repositorio JDBC tradicional: recibe datos, ejecuta SQL y devuelve resultados.
+## Ubicación de las clases
 
-### Observacion de arquitectura
+**Clase `UsuarioBiblioteca`:**
 
-`UsuarioRepository` pertenece al contexto de biblioteca. Aunque el usuario de biblioteca se construye a partir de un estudiante institucional, este repositorio no consulta la base de universidad; solo trabaja con la tabla local `usuarios_biblioteca`.
+```text
+uso.proyectoconstsoftware.model.biblioteca
+```
 
-## Metodos
+**Clase `ConexionBibliotecaBD`:**
 
-## `guardar(UsuarioBiblioteca usuario)`
+```text
+uso.proyectoconstsoftware.util
+```
 
-Ubicacion: [UsuarioRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java:18)
+## Constructores
 
-### Proposito
+La clase no declara un constructor propio. Java usa un constructor por defecto:
 
-Insertar un nuevo usuario de biblioteca a partir de un estudiante previamente seleccionado.
+```java
+public UsuarioRepository() {
+}
+```
 
-### Parametros
+Al crear el repositorio no se consultan usuarios inmediatamente. Las operaciones se ejecutan cuando se llama a sus métodos.
 
-- `usuario`: objeto que contiene la referencia al estudiante institucional, la matricula, el estado activo y la fecha de registro.
+## Métodos
 
-### Flujo interno
+### 1. `guardar(UsuarioBiblioteca usuario)`
 
-1. Define un `INSERT` sobre `usuarios_biblioteca`.
-2. Abre una conexion a la base de biblioteca.
-3. Crea un `PreparedStatement` con `Statement.RETURN_GENERATED_KEYS`.
-4. Copia los campos del objeto `usuario` al statement.
-5. Ejecuta `executeUpdate()`.
-6. Si no se inserta ninguna fila, lanza `IllegalStateException`.
-7. Si la insercion fue correcta, intenta recuperar el `id` generado.
-8. Si obtiene la llave, construye y devuelve un nuevo `UsuarioBiblioteca` persistido.
+```java
+public UsuarioBiblioteca guardar(UsuarioBiblioteca usuario) {
+    String sql = """
+            INSERT INTO usuarios_biblioteca (estudiante_id_universidad, matricula, activo, fecha_registro)
+            VALUES (?, ?, ?, ?)
+            """;
 
-### Valor de retorno
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-- Un nuevo `UsuarioBiblioteca` con el `id` asignado por la base.
+        ps.setInt(1, usuario.getIdEstudianteUniversidad());
+        ps.setString(2, usuario.getMatricula());
+        ps.setBoolean(3, usuario.isActivo());
+        ps.setDate(4, Date.valueOf(usuario.getFechaRegistro()));
 
-### Observaciones
+        int filas = ps.executeUpdate();
+        if (filas == 0) {
+            throw new IllegalStateException("No se inserto el usuario de biblioteca.");
+        }
 
-- A diferencia de `LibroRepository`, este metodo no modifica el objeto recibido; crea y devuelve una nueva instancia.
-- Si la base no regresa la llave generada, el metodo falla con excepcion.
+        try (ResultSet rs = ps.getGeneratedKeys()) {
+            if (rs.next()) {
+                return new UsuarioBiblioteca(
+                        rs.getInt(1),
+                        usuario.getIdEstudianteUniversidad(),
+                        usuario.getMatricula(),
+                        usuario.isActivo(),
+                        usuario.getFechaRegistro()
+                );
+            }
+        }
 
-## `buscarPorId(int id)`
+        throw new IllegalStateException("La base de biblioteca no regreso el id del usuario.");
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible guardar el usuario de biblioteca.", e);
+    }
+}
+```
 
-Ubicacion: [UsuarioRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java:52)
+Inserta un usuario en la tabla `usuarios_biblioteca`.
 
-### Proposito
+Primero coloca en el `PreparedStatement` el id del estudiante universitario, la matrícula, el estado activo y la fecha de registro.
 
-Buscar un usuario de biblioteca por su identificador interno.
+Después ejecuta el `INSERT`. Si no se inserta ninguna fila, lanza una excepción.
 
-### Parametros
+Si la inserción funciona, intenta leer el identificador generado por la base de datos y retorna un nuevo objeto `UsuarioBiblioteca` con ese id.
 
-- `id`: identificador del usuario en la tabla `usuarios_biblioteca`.
+### 2. `buscarPorId(int id)`
 
-### Flujo interno
+```java
+public Optional<UsuarioBiblioteca> buscarPorId(int id) {
+    String sql = """
+            SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro
+            FROM usuarios_biblioteca
+            WHERE id = ?
+            """;
 
-1. Define un `SELECT` filtrando por `id`.
-2. Abre una conexion.
-3. Prepara la consulta.
-4. Asigna el `id` al parametro SQL.
-5. Ejecuta la consulta.
-6. Si existe una fila, la convierte a `UsuarioBiblioteca` con `mapear(rs)`.
-7. Devuelve el resultado como `Optional`.
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql)) {
 
-### Valor de retorno
+        ps.setInt(1, id);
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return Optional.of(mapear(rs));
+            }
+        }
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible consultar el usuario por id.", e);
+    }
 
-- `Optional` con el usuario si existe.
-- `Optional.empty()` si no existe.
+    return Optional.empty();
+}
+```
 
-## `buscarPorMatricula(String matricula)`
+Busca un usuario de biblioteca por su identificador.
 
-Ubicacion: [UsuarioRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java:74)
+Si lo encuentra, convierte la fila en un objeto `UsuarioBiblioteca` y lo devuelve dentro de un `Optional`. Si no encuentra nada, retorna `Optional.empty()`.
 
-### Proposito
+### 3. `buscarPorMatricula(String matricula)`
 
-Buscar un usuario de biblioteca a partir de la matricula del estudiante origen.
+```java
+public Optional<UsuarioBiblioteca> buscarPorMatricula(String matricula) {
+    String sql = """
+            SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro
+            FROM usuarios_biblioteca
+            WHERE matricula = ?
+            """;
 
-### Parametros
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql)) {
 
-- `matricula`: matricula asociada al estudiante registrado en biblioteca.
+        ps.setString(1, matricula);
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return Optional.of(mapear(rs));
+            }
+        }
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible consultar el usuario por matricula.", e);
+    }
 
-### Flujo interno
+    return Optional.empty();
+}
+```
 
-1. Define un `SELECT` filtrando por `matricula`.
-2. Abre la conexion.
-3. Prepara la consulta.
-4. Asigna la matricula recibida.
-5. Ejecuta `executeQuery()`.
-6. Si encuentra una fila, la transforma con `mapear(rs)`.
-7. Regresa el resultado como `Optional`.
+Consulta si existe un usuario registrado con una matrícula específica.
 
-### Valor de retorno
+Este método es útil para iniciar procesos que parten de la matrícula, por ejemplo registrar un préstamo.
 
-- `Optional` con el usuario si existe.
-- `Optional.empty()` si no existe coincidencia.
+### 4. `existePorMatricula(String matricula)`
 
-## `existePorMatricula(String matricula)`
+```java
+public boolean existePorMatricula(String matricula) {
+    String sql = "SELECT 1 FROM usuarios_biblioteca WHERE matricula = ?";
 
-Ubicacion: [UsuarioRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java:96)
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql)) {
 
-### Proposito
+        ps.setString(1, matricula);
+        try (ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible validar si el usuario ya existe.", e);
+    }
+}
+```
 
-Validar rapidamente si una matricula ya fue registrada en la base de biblioteca.
+Valida si ya existe un usuario de biblioteca con la matrícula recibida.
 
-### Parametros
+La consulta usa `SELECT 1` porque no necesita traer todos los datos del usuario. Solo necesita saber si hay al menos una fila.
 
-- `matricula`: matricula a comprobar.
+Si `rs.next()` devuelve `true`, significa que sí existe. Si devuelve `false`, no hay registro con esa matrícula.
 
-### Flujo interno
+### 5. `listarTodos()`
 
-1. Ejecuta `SELECT 1 FROM usuarios_biblioteca WHERE matricula = ?`.
-2. Abre la conexion y prepara la consulta.
-3. Asigna la matricula.
-4. Ejecuta la consulta.
-5. Devuelve `true` si existe al menos una fila.
+```java
+public List<UsuarioBiblioteca> listarTodos() {
+    String sql = """
+            SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro
+            FROM usuarios_biblioteca
+            ORDER BY fecha_registro DESC, id DESC
+            """;
 
-### Valor de retorno
+    List<UsuarioBiblioteca> usuarios = new ArrayList<>();
 
-- `true`: si ya existe un usuario con esa matricula.
-- `false`: si no existe.
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
 
-### Observaciones
+        while (rs.next()) {
+            usuarios.add(mapear(rs));
+        }
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible listar los usuarios de biblioteca.", e);
+    }
 
-- Es un metodo util para evitar altas duplicadas antes de intentar insertar.
+    return usuarios;
+}
+```
 
-## `listarTodos()`
+Consulta todos los usuarios registrados en biblioteca.
 
-Ubicacion: [UsuarioRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java:111)
+Los ordena por fecha de registro descendente y después por id descendente. Así, los registros más recientes aparecen primero.
 
-### Proposito
+Cada fila se convierte en `UsuarioBiblioteca` mediante `mapear(...)` y se agrega a la lista de retorno.
 
-Recuperar todos los usuarios registrados en biblioteca.
+### 6. `mapear(ResultSet rs)`
 
-### Flujo interno
+```java
+private UsuarioBiblioteca mapear(ResultSet rs) throws SQLException {
+    return new UsuarioBiblioteca(
+            rs.getInt("id"),
+            rs.getInt("estudiante_id_universidad"),
+            rs.getString("matricula"),
+            rs.getBoolean("activo"),
+            rs.getDate("fecha_registro").toLocalDate()
+    );
+}
+```
 
-1. Define un `SELECT` sobre `usuarios_biblioteca`.
-2. Ordena por `fecha_registro` descendente y despues por `id`.
-3. Abre conexion, prepara consulta y ejecuta `executeQuery()`.
-4. Recorre cada fila.
-5. Convierte cada fila en `UsuarioBiblioteca`.
-6. Devuelve una lista con los resultados.
+Convierte una fila de la tabla `usuarios_biblioteca` en un objeto `UsuarioBiblioteca`.
 
-### Valor de retorno
-
-- Lista con cero o mas usuarios de biblioteca.
-
-### Observaciones
-
-- Nunca devuelve `null`.
-- El orden ya viene definido por el SQL.
-
-## `mapear(ResultSet rs)`
-
-Ubicacion: [UsuarioRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java:132)
-
-### Proposito
-
-Construir un `UsuarioBiblioteca` a partir de la fila actual del `ResultSet`.
-
-### Valor de retorno
-
-- Objeto `UsuarioBiblioteca` con los datos ya mapeados.
-
-### Observaciones
-
-- Centraliza el mapeo y evita repetir conversiones en varios metodos.
-
-## Dependencias usadas por la clase
-
-- `UsuarioBiblioteca`: modelo de biblioteca que representa a un estudiante ya registrado localmente.
-- `ConexionBibliotecaBD`: clase utilitaria que entrega conexiones JDBC hacia la base de biblioteca.
-- `java.sql.*`: API JDBC para conexiones, statements, `ResultSet` y `SQLException`.
-- `Optional`: tipo de retorno para busquedas unicas.
-- `ArrayList` y `List`: estructuras para resultados multiples.
-
-## Resumen tecnico
-
-`UsuarioRepository` representa la capa de acceso a datos para usuarios de biblioteca. Sus metodos actuales cubren operaciones esenciales:
-
-- `guardar`: crea el registro local en biblioteca
-- `buscarPorId`: consulta por identificador interno
-- `buscarPorMatricula`: consulta por matricula
-- `existePorMatricula`: valida duplicados
-- `listarTodos`: recupera todos los registros
-
-La clase ya esta orientada a produccion porque trabaja con JDBC real y separa claramente la base de biblioteca del resto del sistema.
+También transforma la fecha SQL en `LocalDate` mediante `toLocalDate()`.

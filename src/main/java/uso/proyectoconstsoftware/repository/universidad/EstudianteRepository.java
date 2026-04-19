@@ -15,6 +15,29 @@ import uso.proyectoconstsoftware.util.ConexionUniversidadBD;
  */
 public class EstudianteRepository {
 
+    public List<EstudianteUniversidad> listarTodos() {
+        String sql = """
+                SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
+                FROM estudiantes
+                ORDER BY apellido_paterno, apellido_materno, nombre
+                """;
+
+        List<EstudianteUniversidad> estudiantes = new ArrayList<>();
+
+        try (Connection conexion = ConexionUniversidadBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                estudiantes.add(mapear(rs));
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("No fue posible listar estudiantes.", e);
+        }
+
+        return estudiantes;
+    }
+
     public Optional<EstudianteUniversidad> buscarPorId(int idUniversidad) {
         String sql = """
                 SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo

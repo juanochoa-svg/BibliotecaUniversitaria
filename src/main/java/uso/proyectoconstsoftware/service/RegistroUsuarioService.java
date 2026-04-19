@@ -47,6 +47,10 @@ public class RegistroUsuarioService {
             throw new IllegalArgumentException("Debes seleccionar un estudiante.");
         }
 
+        if (estudiante.getMateriasInscritas() <= 0) {
+            throw new IllegalArgumentException("El estudiante debe tener al menos una materia inscrita.");
+        }
+
         if (usuarioRepository.existePorMatricula(estudiante.getMatricula())) {
             throw new IllegalStateException("El estudiante ya esta registrado en biblioteca.");
         }

@@ -1,160 +1,165 @@
-# EstudianteRepository
-
-## Ubicacion
-
-Clase fuente: [src/main/java/uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.java:1)
-
-## Proposito general
-
-`EstudianteRepository` es la clase encargada de consultar la base de datos institucional de la universidad para recuperar objetos `EstudianteUniversidad`. Su responsabilidad principal es ejecutar consultas de solo lectura sobre la tabla `estudiantes`.
+# Clase `EstudianteRepository`
 
 ## Atributos
 
-Esta clase no tiene atributos de instancia ni constantes de clase.
+La clase no tiene atributos propios.
 
-### Que implica no tener atributos
+Cada método abre una conexión cuando necesita consultar la base de datos institucional.
 
-- No guarda estado interno entre una operacion y otra.
-- Cada metodo abre su propia conexion con `ConexionUniversidadBD.obtenerConexion()`.
-- La clase funciona como un repositorio de consulta: recibe criterios de busqueda, ejecuta SQL y devuelve resultados.
+## Ubicación de las clases
 
-### Observacion de arquitectura
+**Clase `EstudianteUniversidad`:**
 
-`EstudianteRepository` pertenece al contexto de universidad. No registra usuarios de biblioteca ni consulta prestamos, sanciones o libros; solo accede a la base institucional de estudiantes.
+```text
+uso.proyectoconstsoftware.model.universidad
+```
 
-## Metodos
+**Clase `ConexionUniversidadBD`:**
 
-## `buscarPorId(int idUniversidad)`
+```text
+uso.proyectoconstsoftware.util
+```
 
-Ubicacion: [EstudianteRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.java:16)
+## Constructores
 
-### Proposito
+La clase no declara un constructor propio. Java usa un constructor por defecto:
 
-Buscar un estudiante especifico usando su identificador interno de la base universitaria.
+```java
+public EstudianteRepository() {
+}
+```
 
-### Parametros
+Al crear un objeto de esta clase no se carga ningún estudiante todavía. Las consultas se ejecutan hasta que se llama alguno de sus métodos.
 
-- `idUniversidad`: identificador numerico del estudiante en la base institucional.
+## Métodos
 
-### Flujo interno
+### 1. `buscarPorId(int idUniversidad)`
 
-1. Define un `SELECT` que recupera las columnas principales de la tabla `estudiantes`.
-2. Abre una conexion a la base institucional.
-3. Prepara la consulta.
-4. Coloca el valor de `idUniversidad` en el parametro `?`.
-5. Ejecuta `executeQuery()`.
-6. Si existe una fila, construye un objeto `EstudianteUniversidad` mediante `mapear(rs)`.
-7. Devuelve el resultado envuelto en `Optional`.
+```java
+public Optional<EstudianteUniversidad> buscarPorId(int idUniversidad) {
+    String sql = """
+            SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
+            FROM estudiantes
+            WHERE id = ?
+            """;
 
-### Valor de retorno
+    try (Connection conexion = ConexionUniversidadBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql)) {
 
-- `Optional` con un `EstudianteUniversidad` si existe el registro.
-- `Optional.empty()` si no existe.
+        ps.setInt(1, idUniversidad);
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return Optional.of(mapear(rs));
+            }
+        }
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible consultar el estudiante por id.", e);
+    }
 
-### Observaciones
+    return Optional.empty();
+}
+```
 
-- Si ocurre un error SQL, no devuelve vacio silenciosamente; lanza `IllegalStateException`.
-- El repositorio no valida si el `id` es positivo; esa responsabilidad puede recaer en la capa de servicio.
+Construye una consulta SQL para buscar un estudiante por el campo `id`.
 
-## `buscarPorMatricula(String matricula)`
+Después abre una conexión a la base universitaria, coloca el identificador en el `PreparedStatement` y ejecuta la consulta.
 
-Ubicacion: [EstudianteRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.java:38)
+Si encuentra una fila, la convierte en un objeto `EstudianteUniversidad` mediante `mapear(...)` y la envuelve en un `Optional`. Si no encuentra nada, retorna `Optional.empty()`.
 
-### Proposito
+Si ocurre un error SQL, lanza una `IllegalStateException`.
 
-Buscar un estudiante a partir de su matricula institucional.
+### 2. `buscarPorMatricula(String matricula)`
 
-### Parametros
+```java
+public Optional<EstudianteUniversidad> buscarPorMatricula(String matricula) {
+    String sql = """
+            SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
+            FROM estudiantes
+            WHERE matricula = ?
+            """;
 
-- `matricula`: clave academica del estudiante.
+    try (Connection conexion = ConexionUniversidadBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql)) {
 
-### Flujo interno
+        ps.setString(1, matricula);
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return Optional.of(mapear(rs));
+            }
+        }
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible consultar el estudiante por matricula.", e);
+    }
 
-1. Define un `SELECT` filtrando por `matricula`.
-2. Abre una conexion.
-3. Prepara la consulta.
-4. Asigna la matricula al parametro SQL.
-5. Ejecuta la consulta.
-6. Si hay coincidencia, convierte la fila a `EstudianteUniversidad`.
-7. Regresa el resultado como `Optional`.
+    return Optional.empty();
+}
+```
 
-### Valor de retorno
+Busca un estudiante usando su matrícula.
 
-- `Optional` con el estudiante si existe.
-- `Optional.empty()` si no existe coincidencia.
+El método retorna un `Optional<EstudianteUniversidad>`. Si existe un estudiante con esa matrícula, el `Optional` contiene el objeto. Si no existe, se retorna vacío.
 
-### Observaciones
+Este método es usado por servicios como `RegistroUsuarioService` para verificar que un alumno exista en la base universitaria antes de registrarlo en biblioteca.
 
-- El metodo asume que la matricula identifica de forma suficiente al estudiante.
-- Si la base falla, se lanza `IllegalStateException` con la causa original.
+### 3. `buscarPorNombre(String texto)`
 
-## `buscarPorNombre(String texto)`
+```java
+public List<EstudianteUniversidad> buscarPorNombre(String texto) {
+    String sql = """
+            SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
+            FROM estudiantes
+            WHERE nombre ILIKE ? OR apellido_paterno ILIKE ? OR apellido_materno ILIKE ?
+            ORDER BY apellido_paterno, apellido_materno, nombre
+            """;
 
-Ubicacion: [EstudianteRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.java:60)
+    List<EstudianteUniversidad> estudiantes = new ArrayList<>();
+    String patron = "%" + texto + "%";
 
-### Proposito
+    try (Connection conexion = ConexionUniversidadBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql)) {
 
-Buscar estudiantes por coincidencia parcial en nombre o apellidos.
+        ps.setString(1, patron);
+        ps.setString(2, patron);
+        ps.setString(3, patron);
 
-### Parametros
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                estudiantes.add(mapear(rs));
+            }
+        }
+    } catch (SQLException e) {
+        throw new IllegalStateException("No fue posible buscar estudiantes por nombre.", e);
+    }
 
-- `texto`: cadena que se buscara dentro de `nombre`, `apellido_paterno` o `apellido_materno`.
+    return estudiantes;
+}
+```
 
-### Flujo interno
+Busca estudiantes por coincidencias en nombre, apellido paterno o apellido materno.
 
-1. Define un `SELECT` con `ILIKE` para busqueda parcial sin distinguir mayusculas.
-2. Construye el patron `%texto%`.
-3. Abre la conexion y prepara la consulta.
-4. Asigna el mismo patron a los tres campos consultados.
-5. Ejecuta la consulta.
-6. Recorre el `ResultSet`.
-7. Convierte cada fila en `EstudianteUniversidad`.
-8. Devuelve una lista con cero o mas resultados.
+La variable `patron` agrega `%` al inicio y al final del texto recibido. Eso permite encontrar coincidencias parciales.
 
-### Valor de retorno
+La consulta usa `ILIKE`, por lo que la búsqueda no depende de mayúsculas o minúsculas en PostgreSQL.
 
-- Lista de `EstudianteUniversidad` encontrados.
-- Lista vacia si no hay coincidencias.
+Cada fila encontrada se convierte en `EstudianteUniversidad` y se agrega a la lista que se retorna al final.
 
-### Observaciones
+### 4. `mapear(ResultSet rs)`
 
-- El orden esta fijado por apellido paterno, apellido materno y nombre.
-- El metodo no pagina resultados; si la base contiene muchos estudiantes, puede devolver listas grandes.
+```java
+private EstudianteUniversidad mapear(ResultSet rs) throws SQLException {
+    return new EstudianteUniversidad(
+            rs.getInt("id"),
+            rs.getString("matricula"),
+            rs.getString("nombre"),
+            rs.getString("apellido_paterno"),
+            rs.getString("apellido_materno"),
+            rs.getString("plantel"),
+            rs.getInt("materias_inscritas"),
+            rs.getString("correo")
+    );
+}
+```
 
-## `mapear(ResultSet rs)`
+Este método privado convierte una fila del `ResultSet` en un objeto `EstudianteUniversidad`.
 
-Ubicacion: [EstudianteRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.java:86)
-
-### Proposito
-
-Construir un `EstudianteUniversidad` a partir de la fila actual del `ResultSet`.
-
-### Parametros
-
-- `rs`: cursor JDBC posicionado en una fila valida.
-
-### Valor de retorno
-
-- Un objeto `EstudianteUniversidad` con los datos leidos de la base.
-
-### Observaciones
-
-- Es un metodo privado de apoyo para evitar duplicar el mapeo en varias consultas.
-
-## Dependencias usadas por la clase
-
-- `EstudianteUniversidad`: modelo que representa al estudiante proveniente de la base institucional.
-- `ConexionUniversidadBD`: clase utilitaria que entrega conexiones JDBC hacia la base de universidad.
-- `java.sql.*`: API JDBC para `Connection`, `PreparedStatement`, `ResultSet` y `SQLException`.
-- `Optional`: contenedor para resultados unicos que pueden no existir.
-- `ArrayList` y `List`: estructuras para regresar multiples estudiantes.
-
-## Resumen tecnico
-
-`EstudianteRepository` es la puerta de acceso a la base de datos institucional de estudiantes. Sus metodos actuales son exclusivamente de lectura:
-
-- `buscarPorId`: consulta por identificador institucional
-- `buscarPorMatricula`: consulta por matricula
-- `buscarPorNombre`: consulta por coincidencia textual
-
-La clase ya cumple bien el rol de consulta, y su manejo de errores es mas fuerte que el de otros repositorios porque convierte errores SQL en excepciones de estado.
+Toma de la base de datos los datos institucionales del alumno: identificador, matrícula, nombre, apellidos, plantel, materias inscritas y correo.

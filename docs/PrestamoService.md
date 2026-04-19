@@ -1,211 +1,169 @@
-# PrestamoService
-
-## Ubicacion
-
-Clase fuente: [src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:1)
-
-## Proposito general
-
-`PrestamoService` concentra la logica principal del flujo de prestamos. Su trabajo es coordinar usuarios de biblioteca, catalogo de libros, prestamos y sanciones para decidir si un prestamo puede registrarse o si una devolucion debe generar sancion.
+# Clase `PrestamoService`
 
 ## Atributos
 
-## `usuarioRepository`
+```java
+private final UsuarioRepository usuarioRepository;
+private final LibroRepository libroRepository;
+private final PrestamoRepository prestamoRepository;
+private final SancionRepository sancionRepository;
+```
 
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:17)
+## Ubicación de las clases
 
-### Tipo
+**Clase `UsuarioRepository`:**
 
-- `private final UsuarioRepository`
+```text
+uso.proyectoconstsoftware.repository.biblioteca
+```
 
-### Funcion
+**Clase `LibroRepository`:**
 
-Consultar usuarios ya registrados en biblioteca.
+```text
+uso.proyectoconstsoftware.repository
+```
 
-## `libroRepository`
+**Clase `PrestamoRepository`:**
 
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:18)
+```text
+uso.proyectoconstsoftware.repository
+```
 
-### Tipo
+**Clase `SancionRepository`:**
 
-- `private final LibroRepository`
-
-### Funcion
-
-Consultar libros del catalogo local.
-
-## `prestamoRepository`
-
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:19)
-
-### Tipo
-
-- `private final PrestamoRepository`
-
-### Funcion
-
-Guardar y actualizar prestamos.
-
-## `sancionRepository`
-
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:20)
-
-### Tipo
-
-- `private final SancionRepository`
-
-### Funcion
-
-Consultar y guardar sanciones relacionadas con prestamos vencidos.
+```text
+uso.proyectoconstsoftware.repository
+```
 
 ## Constructores
 
-## `PrestamoService()`
+```java
+public PrestamoService() {
+    this(
+            new UsuarioRepository(),
+            new LibroRepository(),
+            new PrestamoRepository(),
+            new SancionRepository()
+    );
+}
+```
 
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:22)
+El constructor sin parámetros crea las dependencias necesarias y llama al constructor principal de la misma clase:
 
-### Proposito
+```java
+public PrestamoService(
+        UsuarioRepository usuarioRepository,
+        LibroRepository libroRepository,
+        PrestamoRepository prestamoRepository,
+        SancionRepository sancionRepository
+) {
+    this.usuarioRepository = usuarioRepository;
+    this.libroRepository = libroRepository;
+    this.prestamoRepository = prestamoRepository;
+    this.sancionRepository = sancionRepository;
+}
+```
 
-Crear el servicio con implementaciones reales o temporales por defecto.
+Entonces, el constructor principal recibe los repositorios desde afuera y los asigna a los atributos. Esto permite usar repositorios reales o repositorios simulados en pruebas.
 
-### Flujo interno
+## Métodos
 
-1. Construye `UsuarioRepository`.
-2. Construye `LibroRepository`.
-3. Construye `PrestamoRepository`.
-4. Construye `SancionRepository`.
-5. Delega en el constructor principal.
+### 1. `registrarPrestamo(String matricula, int libroId)`
 
-### Observaciones
+```java
+public Prestamo registrarPrestamo(String matricula, int libroId) {
+    UsuarioBiblioteca usuario = usuarioRepository.buscarPorMatricula(matricula)
+            .orElseThrow(() -> new IllegalArgumentException("No existe un usuario con esa matricula."));
 
-- Hoy mezcla repositorios JDBC reales con repositorios temporales en memoria.
+    if (usuarioTieneSancionActiva(usuario.getIdUsuarioBiblioteca())) {
+        throw new IllegalStateException("El usuario tiene una sancion activa.");
+    }
 
-## `PrestamoService(UsuarioRepository usuarioRepository, LibroRepository libroRepository, PrestamoRepository prestamoRepository, SancionRepository sancionRepository)`
+    Libro libro = libroRepository.buscarPorId(libroId);
+    if (libro == null) {
+        throw new IllegalArgumentException("No existe un libro con ese id.");
+    }
 
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:30)
+    LocalDate hoy = LocalDate.now();
+    Prestamo prestamo = new Prestamo(
+            0,
+            usuario.getIdUsuarioBiblioteca(),
+            libro.getId(),
+            hoy,
+            hoy.plusDays(7),
+            null,
+            EstadoPrestamo.ACTIVO
+    );
 
-### Proposito
+    return prestamoRepository.guardar(prestamo);
+}
+```
 
-Permitir inyectar dependencias especificas.
+Primero busca al usuario de biblioteca por matrícula. El método `buscarPorMatricula(...)` devuelve un `Optional<UsuarioBiblioteca>`.
 
-### Utilidad
+Si el usuario no existe, se lanza una `IllegalArgumentException`.
 
-- Facilita pruebas.
-- Permite sustituir implementaciones temporales por persistencia real sin cambiar la logica central.
+Después valida si el usuario tiene una sanción activa usando el método `usuarioTieneSancionActiva(...)`. Si tiene una sanción activa, se lanza una `IllegalStateException` y el préstamo no continúa.
 
-## Metodos
+Luego busca el libro por su identificador. Si el repositorio retorna `null`, significa que no existe un libro con ese id y se lanza una excepción.
 
-## `registrarPrestamo(String matricula, int libroId)`
+Si el usuario y el libro son válidos, se crea un objeto `Prestamo`:
 
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:41)
+- `0` como id inicial,
+- el id del usuario de biblioteca,
+- el id del libro,
+- la fecha actual como fecha de préstamo,
+- siete días después como fecha límite,
+- `null` como fecha de devolución real,
+- estado `ACTIVO`.
 
-### Proposito
+Finalmente, el préstamo se guarda mediante `prestamoRepository.guardar(prestamo)` y se retorna el objeto persistido.
 
-Crear un nuevo prestamo para un usuario de biblioteca identificado por matricula.
+### 2. `devolverLibro(int prestamoId)`
 
-### Parametros
+```java
+public Prestamo devolverLibro(int prestamoId) {
+    Prestamo prestamo = prestamoRepository.buscarPorId(prestamoId)
+            .orElseThrow(() -> new IllegalArgumentException("No existe un prestamo con ese id."));
 
-- `matricula`: matricula del usuario de biblioteca.
-- `libroId`: identificador del libro a prestar.
+    LocalDate hoy = LocalDate.now();
+    prestamo.registrarDevolucion(hoy);
+    prestamoRepository.actualizar(prestamo);
 
-### Flujo interno
+    if (hoy.isAfter(prestamo.getFechaLimite())) {
+        List<Sancion> sanciones = sancionRepository.buscarSancionesActivasPorUsuario(prestamo.getUsuarioId());
+        if (sanciones.isEmpty()) {
+            sancionRepository.guardar(SancionRepository.crearPorRetraso(prestamo, 3, hoy));
+        }
+    }
 
-1. Busca al usuario en `UsuarioRepository`.
-2. Si no existe, lanza `IllegalArgumentException`.
-3. Verifica si el usuario tiene sancion activa.
-4. Si tiene sancion, lanza `IllegalStateException`.
-5. Busca el libro por `id`.
-6. Si no existe, lanza `IllegalArgumentException`.
-7. Toma la fecha actual.
-8. Construye un nuevo `Prestamo` con estado `ACTIVO` y fecha limite a siete dias.
-9. Guarda el prestamo en `PrestamoRepository`.
-10. Devuelve el prestamo persistido.
+    return prestamo;
+}
+```
 
-### Valor de retorno
+Primero busca el préstamo por su identificador. Si no existe, lanza una `IllegalArgumentException`.
 
-- Un `Prestamo` registrado.
+Después obtiene la fecha actual y llama a `registrarDevolucion(hoy)` sobre el objeto `Prestamo`. Ese método cambia el estado del préstamo y registra la fecha de devolución real.
 
-### Observaciones
+Luego actualiza el préstamo en el repositorio.
 
-- El metodo aun no valida disponibilidad fisica de ejemplares.
-- La duracion del prestamo esta codificada a siete dias.
+Si la fecha actual es posterior a la fecha límite, significa que el libro se devolvió tarde. En ese caso consulta si el usuario ya tiene sanciones activas.
 
-## `devolverLibro(int prestamoId)`
+Si no tiene sanciones activas, crea y guarda una nueva sanción por retraso usando `SancionRepository.crearPorRetraso(prestamo, 3, hoy)`.
 
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:65)
+Finalmente, retorna el préstamo actualizado.
 
-### Proposito
+### 3. `usuarioTieneSancionActiva(int usuarioId)`
 
-Registrar la devolucion de un prestamo y generar sancion si hubo retraso.
+```java
+public boolean usuarioTieneSancionActiva(int usuarioId) {
+    return sancionRepository.buscarSancionesActivasPorUsuario(usuarioId).stream()
+            .anyMatch(sancion -> sancion.estaActiva(LocalDate.now()));
+}
+```
 
-### Parametros
+Consulta las sanciones activas del usuario en `SancionRepository`.
 
-- `prestamoId`: identificador del prestamo a devolver.
+Después usa `stream()` y `anyMatch(...)` para verificar si al menos una sanción está activa en la fecha actual.
 
-### Flujo interno
-
-1. Busca el prestamo por `id`.
-2. Si no existe, lanza `IllegalArgumentException`.
-3. Obtiene la fecha actual.
-4. Marca la devolucion en el objeto `Prestamo`.
-5. Actualiza el prestamo en el repositorio.
-6. Si la devolucion ocurre despues de la fecha limite:
-7. Consulta sanciones activas del usuario.
-8. Si no hay sanciones activas, crea una por retraso de tres dias y la guarda.
-9. Devuelve el prestamo actualizado.
-
-### Valor de retorno
-
-- El `Prestamo` ya devuelto.
-
-### Observaciones
-
-- La duracion de la sancion tambien esta codificada a tres dias.
-- El metodo evita duplicar sanciones activas para el mismo usuario en este flujo puntual.
-
-## `usuarioTieneSancionActiva(int usuarioId)`
-
-Ubicacion: [PrestamoService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java:83)
-
-### Proposito
-
-Comprobar si un usuario tiene sanciones activas vigentes.
-
-### Parametros
-
-- `usuarioId`: identificador del usuario de biblioteca.
-
-### Flujo interno
-
-1. Pide al repositorio las sanciones activas del usuario.
-2. Recorre el resultado.
-3. Confirma nuevamente con `estaActiva(LocalDate.now())`.
-4. Devuelve `true` si alguna sancion sigue activa.
-
-### Valor de retorno
-
-- `true`: si existe al menos una sancion activa.
-- `false`: si no existe ninguna.
-
-## Dependencias usadas por la clase
-
-- `UsuarioRepository`: consulta usuarios de biblioteca.
-- `LibroRepository`: consulta el catalogo de libros.
-- `PrestamoRepository`: registra y actualiza prestamos.
-- `SancionRepository`: consulta y guarda sanciones.
-- `Prestamo`, `Sancion`, `Libro`, `UsuarioBiblioteca`: modelos implicados en el flujo.
-- `EstadoPrestamo`: enum para inicializar el estado del prestamo.
-- `LocalDate`: fecha actual para prestamos, devoluciones y sanciones.
-
-## Resumen tecnico
-
-`PrestamoService` actua como orquestador del caso de uso de prestamos. Sus responsabilidades actuales son:
-
-- validar que el usuario exista en biblioteca
-- impedir prestamos a usuarios sancionados
-- validar que el libro exista
-- registrar prestamos con una fecha limite fija
-- registrar devoluciones
-- generar sanciones por retraso
-
-La logica principal ya esta bien separada del controlador, aunque todavia depende de reglas fijas y de repositorios temporales para prestamos y sanciones.
+El método retorna `true` si encuentra una sanción activa y `false` si no encuentra ninguna.

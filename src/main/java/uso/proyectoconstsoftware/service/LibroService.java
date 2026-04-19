@@ -18,6 +18,18 @@ public class LibroService {
     }
 
     public boolean registrarLibro(String titulo, String autor, String anio, String edicion, String lugar) {
+        return registrarLibro(titulo, autor, anio, edicion, lugar, 1, 0, 1);
+    }
+
+    public boolean registrarLibro(
+            String titulo,
+            String autor,
+            String anio,
+            String edicion,
+            String lugar,
+            int ejemplaresTotales,
+            int prestados,
+            int disponibles) {
         if (titulo == null || titulo.isBlank()) {
             return false;
         }
@@ -26,7 +38,11 @@ public class LibroService {
             return false;
         }
 
-        Libro libro = new Libro(titulo, autor, anio, edicion, lugar);
+        if (!conteosValidos(ejemplaresTotales, prestados, disponibles)) {
+            return false;
+        }
+
+        Libro libro = new Libro(titulo, autor, anio, edicion, lugar, ejemplaresTotales, prestados, disponibles);
         return libroRepository.guardar(libro);
     }
 
@@ -43,6 +59,19 @@ public class LibroService {
     }
 
     public boolean actualizarLibro(int id, String titulo, String autor, String anio, String edicion, String lugar) {
+        return actualizarLibro(id, titulo, autor, anio, edicion, lugar, 1, 0, 1);
+    }
+
+    public boolean actualizarLibro(
+            int id,
+            String titulo,
+            String autor,
+            String anio,
+            String edicion,
+            String lugar,
+            int ejemplaresTotales,
+            int prestados,
+            int disponibles) {
         if (id <= 0) {
             return false;
         }
@@ -55,7 +84,11 @@ public class LibroService {
             return false;
         }
 
-        Libro libro = new Libro(id, titulo, autor, anio, edicion, lugar);
+        if (!conteosValidos(ejemplaresTotales, prestados, disponibles)) {
+            return false;
+        }
+
+        Libro libro = new Libro(id, titulo, autor, anio, edicion, lugar, ejemplaresTotales, prestados, disponibles);
         return libroRepository.actualizar(libro);
     }
 
@@ -65,5 +98,13 @@ public class LibroService {
         }
 
         return libroRepository.eliminar(id);
+    }
+
+    private boolean conteosValidos(int ejemplaresTotales, int prestados, int disponibles) {
+        if (ejemplaresTotales < 0 || prestados < 0 || disponibles < 0) {
+            return false;
+        }
+
+        return prestados + disponibles == ejemplaresTotales;
     }
 }

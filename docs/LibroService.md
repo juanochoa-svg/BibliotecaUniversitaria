@@ -1,226 +1,202 @@
-# LibroService
-
-## Ubicacion
-
-Clase fuente: [src/main/java/uso/proyectoconstsoftware/service/LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:1)
-
-## Proposito general
-
-`LibroService` concentra reglas de negocio sencillas antes de delegar operaciones al repositorio. Su papel es validar entradas basicas y decidir si una operacion debe continuar o no.
+# Clase `LibroService`
 
 ## Atributos
 
-## `libroRepository`
+```java
+private final LibroRepository libroRepository;
+```
 
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:10)
+## Ubicación de las clases
 
-### Tipo
+**Clase `LibroRepository`:**
 
-- `private final LibroRepository`
+```text
+uso.proyectoconstsoftware.repository
+```
 
-### Funcion
+**Clase `Libro`:**
 
-Es la dependencia que realmente ejecuta las operaciones de persistencia en la base de datos.
-
-### Por que es `final`
-
-- Se asigna una sola vez en el constructor.
-- Garantiza que el servicio siempre tenga un repositorio valido durante su ciclo de vida.
+```text
+uso.proyectoconstsoftware.model
+```
 
 ## Constructores
 
-## `LibroService()`
+```java
+public LibroService() {
+    this(new LibroRepository());
+}
+```
 
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:12)
+Llama al otro constructor que se encuentra en la misma clase:
 
-### Proposito
+```java
+public LibroService(LibroRepository libroRepository) {
+    this.libroRepository = libroRepository;
+}
+```
 
-Crea el servicio con un repositorio real de produccion.
+Entonces, el constructor sin parámetros crea un `LibroRepository` y delega la inicialización de la dependencia al constructor principal.
 
-### Flujo interno
+## Métodos
 
-1. Llama al otro constructor.
-2. Le pasa `new LibroRepository()`.
+### 1. `registrarLibro(String titulo, String autor, String anio, String edicion, String lugar)`
 
-### Uso tipico
+```java
+public boolean registrarLibro(String titulo, String autor, String anio, String edicion, String lugar) {
+    return registrarLibro(titulo, autor, anio, edicion, lugar, 1, 0, 1);
+}
+```
 
-Se usa cuando la aplicacion normal necesita trabajar con la base real.
+Este método recibe los datos básicos de un libro. No realiza directamente el registro, sino que llama al método sobrecargado de la misma clase y le agrega valores por defecto para el catálogo:
 
-## `LibroService(LibroRepository libroRepository)`
+- `1` ejemplar total,
+- `0` prestados,
+- `1` disponible.
 
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:16)
+El resultado será el mismo valor `boolean` que devuelva el método sobrecargado.
 
-### Proposito
+### 2. `registrarLibro(...)` con datos de catálogo
 
-Permite inyectar un repositorio especifico.
+```java
+public boolean registrarLibro(
+        String titulo,
+        String autor,
+        String anio,
+        String edicion,
+        String lugar,
+        int ejemplaresTotales,
+        int prestados,
+        int disponibles) {
+    if (titulo == null || titulo.isBlank()) {
+        return false;
+    }
 
-### Utilidad
+    if (autor == null || autor.isBlank()) {
+        return false;
+    }
 
-- Facilita pruebas unitarias con mocks.
-- Permite cambiar la implementacion del repositorio sin tocar la logica del servicio.
+    if (!conteosValidos(ejemplaresTotales, prestados, disponibles)) {
+        return false;
+    }
 
-## Metodos
+    Libro libro = new Libro(titulo, autor, anio, edicion, lugar, ejemplaresTotales, prestados, disponibles);
+    return libroRepository.guardar(libro);
+}
+```
 
-## `registrarLibro(String titulo, String autor, String anio, String edicion, String lugar)`
+Primero valida que `titulo` y `autor` no sean nulos ni estén en blanco. Si alguno de esos valores no es válido, retorna `false`.
 
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:20)
+Después valida los datos numéricos del catálogo mediante `conteosValidos(...)`. Esto evita registrar cantidades negativas o inconsistentes.
 
-### Proposito
+Si todo es correcto, crea un objeto `Libro` con la información recibida y llama al método `guardar(...)` del `LibroRepository`. El método retorna `true` si el repositorio pudo guardar el libro y `false` si no fue posible.
 
-Valida datos minimos y registra un nuevo libro.
+### 3. `obtenerLibroPorId(int id)`
 
-### Parametros
+```java
+public Libro obtenerLibroPorId(int id) {
+    if (id <= 0) {
+        return null;
+    }
 
-- `titulo`: nombre del libro.
-- `autor`: autor del libro.
-- `anio`: anio de publicacion.
-- `edicion`: numero o descripcion de la edicion.
-- `lugar`: lugar de publicacion o referencia equivalente.
+    return libroRepository.buscarPorId(id);
+}
+```
 
-### Flujo interno
+Verifica que el `id` sea mayor que cero. Si no lo es, retorna `null` porque no tiene sentido buscar un libro con un identificador inválido.
 
-1. Verifica que `titulo` no sea `null` ni una cadena vacia.
-2. Verifica que `autor` no sea `null` ni vacio.
-3. Si alguna validacion falla, devuelve `false`.
-4. Si todo es valido, crea un nuevo `Libro`.
-5. Llama a `libroRepository.guardar(libro)`.
-6. Devuelve exactamente lo que responda el repositorio.
+Si el `id` es válido, llama al método `buscarPorId(...)` de `LibroRepository` y retorna el libro encontrado. Si el repositorio no encuentra coincidencias, también se retornará `null`.
 
-### Valor de retorno
+### 4. `obtenerTodosLosLibros()`
 
-- `true`: si el libro fue guardado.
-- `false`: si faltan datos obligatorios o si el repositorio no pudo guardar.
+```java
+public List<Libro> obtenerTodosLosLibros() {
+    return libroRepository.listarTodos();
+}
+```
 
-### Observaciones
+Este método no recibe parámetros. Su responsabilidad es pedir al repositorio todos los libros registrados.
 
-- Solo valida `titulo` y `autor`.
-- `anio`, `edicion` y `lugar` pueden llegar vacios.
-- No transforma ni limpia espacios mas alla de `isBlank()`.
+El valor de retorno es una lista de objetos `Libro`. Si no hay libros registrados, lo normal es que se devuelva una lista vacía.
 
-## `obtenerLibroPorId(int id)`
+### 5. `actualizarLibro(...)` con datos básicos
 
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:33)
+```java
+public boolean actualizarLibro(int id, String titulo, String autor, String anio, String edicion, String lugar) {
+    return actualizarLibro(id, titulo, autor, anio, edicion, lugar, 1, 0, 1);
+}
+```
 
-### Proposito
+Este método funciona como una versión corta para actualizar un libro. Recibe los datos bibliográficos básicos y llama al método sobrecargado agregando los valores por defecto del catálogo.
 
-Recupera un libro por identificador, aplicando una validacion basica previa.
+### 6. `actualizarLibro(...)` con datos de catálogo
 
-### Parametros
+```java
+public boolean actualizarLibro(
+        int id,
+        String titulo,
+        String autor,
+        String anio,
+        String edicion,
+        String lugar,
+        int ejemplaresTotales,
+        int prestados,
+        int disponibles) {
+    if (id <= 0) {
+        return false;
+    }
 
-- `id`: identificador del libro.
+    if (titulo == null || titulo.isBlank()) {
+        return false;
+    }
 
-### Flujo interno
+    if (autor == null || autor.isBlank()) {
+        return false;
+    }
 
-1. Revisa si `id <= 0`.
-2. Si no es valido, devuelve `null`.
-3. Si es valido, delega en `libroRepository.buscarPorId(id)`.
+    if (!conteosValidos(ejemplaresTotales, prestados, disponibles)) {
+        return false;
+    }
 
-### Valor de retorno
+    Libro libro = new Libro(id, titulo, autor, anio, edicion, lugar, ejemplaresTotales, prestados, disponibles);
+    return libroRepository.actualizar(libro);
+}
+```
 
-- Un `Libro` si existe y el `id` es valido.
-- `null` si el `id` no es valido o si el repositorio no encuentra nada.
+Primero valida el identificador. Si `id` es menor o igual a cero, retorna `false`.
 
-### Observaciones
+Luego valida que `titulo` y `autor` tengan contenido. Después revisa que los conteos del catálogo sean correctos.
 
-- La validacion del servicio evita llamadas innecesarias a la base para ids imposibles.
+Si todas las validaciones pasan, crea un objeto `Libro` con el `id` recibido y delega la actualización al repositorio.
 
-## `obtenerTodosLosLibros()`
+### 7. `eliminarLibro(int id)`
 
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:41)
+```java
+public boolean eliminarLibro(int id) {
+    if (id <= 0) {
+        return false;
+    }
 
-### Proposito
+    return libroRepository.eliminar(id);
+}
+```
 
-Pedir al repositorio la lista completa de libros.
+Verifica que el `id` sea válido. Si no lo es, retorna `false`.
 
-### Flujo interno
+Si el `id` es correcto, llama al método `eliminar(...)` del repositorio y devuelve el resultado de esa operación.
 
-1. Llama a `libroRepository.listarTodos()`.
-2. Devuelve el resultado sin transformarlo.
+### 8. `conteosValidos(int ejemplaresTotales, int prestados, int disponibles)`
 
-### Valor de retorno
+```java
+private boolean conteosValidos(int ejemplaresTotales, int prestados, int disponibles) {
+    if (ejemplaresTotales < 0 || prestados < 0 || disponibles < 0) {
+        return false;
+    }
 
-- `List<Libro>` con cero o mas elementos.
+    return prestados + disponibles == ejemplaresTotales;
+}
+```
 
-### Observaciones
+Este método privado valida las cantidades usadas en el catálogo.
 
-- Este metodo no agrega reglas de negocio adicionales; solo expone la capacidad del repositorio.
-
-## `actualizarLibro(int id, String titulo, String autor, String anio, String edicion, String lugar)`
-
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:45)
-
-### Proposito
-
-Validar datos minimos y actualizar un libro existente.
-
-### Parametros
-
-- `id`: identificador del libro que se quiere modificar.
-- `titulo`: nuevo titulo.
-- `autor`: nuevo autor.
-- `anio`: nuevo anio.
-- `edicion`: nueva edicion.
-- `lugar`: nuevo lugar.
-
-### Flujo interno
-
-1. Valida que `id` sea mayor a cero.
-2. Valida que `titulo` no sea `null` ni blanco.
-3. Valida que `autor` no sea `null` ni blanco.
-4. Si alguna validacion falla, devuelve `false`.
-5. Construye un objeto `Libro` con `id` y nuevos valores.
-6. Llama a `libroRepository.actualizar(libro)`.
-7. Devuelve el resultado del repositorio.
-
-### Valor de retorno
-
-- `true`: si la actualizacion se hizo.
-- `false`: si los datos son invalidos o el repositorio no actualizo nada.
-
-### Observaciones
-
-- El servicio no confirma si el libro existe antes de actualizar; eso lo resuelve la base al afectar o no filas.
-
-## `eliminarLibro(int id)`
-
-Ubicacion: [LibroService.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java:62)
-
-### Proposito
-
-Eliminar un libro por `id`, aplicando una validacion previa.
-
-### Parametros
-
-- `id`: identificador del libro a eliminar.
-
-### Flujo interno
-
-1. Revisa si `id <= 0`.
-2. Si es invalido, devuelve `false`.
-3. Si es valido, llama a `libroRepository.eliminar(id)`.
-
-### Valor de retorno
-
-- `true`: si se elimino el registro.
-- `false`: si el `id` es invalido o si no hubo eliminacion real.
-
-### Observaciones
-
-- Este metodo solo protege contra ids invalidos; no contiene reglas extras de autorizacion ni confirmacion.
-
-## Dependencias usadas por la clase
-
-- `Libro`: se usa para construir objetos antes de enviarlos al repositorio.
-- `LibroRepository`: dependencia principal para acceder a persistencia.
-- `List`: tipo de retorno para colecciones de libros.
-
-## Resumen tecnico
-
-`LibroService` es una capa intermedia entre la interfaz y el repositorio. Su valor actual esta en:
-
-- aplicar validaciones basicas
-- evitar llamadas inutiles con ids invalidos
-- construir objetos `Libro`
-- centralizar el acceso al repositorio
-
-Hoy su logica de negocio es ligera, pero ya marca una separacion correcta de responsabilidades.
+Primero revisa que ninguno de los valores sea negativo. Después verifica que la suma de libros prestados y disponibles sea igual al total de ejemplares.

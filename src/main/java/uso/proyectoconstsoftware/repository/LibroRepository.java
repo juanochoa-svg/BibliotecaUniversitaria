@@ -9,17 +9,13 @@ import java.util.List;
 
 public class LibroRepository {
 
+    private static final String COLUMNA_EJEMPLARES_TOTALES = "ejemplares_totales";
+    private static final String COLUMNA_PRESTADOS = "prestados";
+    private static final String COLUMNA_DISPONIBLES = "disponibles";
+
     public boolean guardar(Libro libro) {
-        String sql = "INSERT INTO libros (titulo, autor, anio, edicion, lugar) VALUES (?, ?, ?, ?, ?)";
-
         try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            ps.setString(1, libro.getTitulo());
-            ps.setString(2, libro.getAutor());
-            ps.setString(3, libro.getAnio());
-            ps.setString(4, libro.getEdicion());
-            ps.setString(5, libro.getLugar());
+             PreparedStatement ps = prepararInsert(conexion, libro)) {
 
             int filasAfectadas = ps.executeUpdate();
 
@@ -40,24 +36,37 @@ public class LibroRepository {
         }
     }
 
-    public Libro buscarPorId(int id) {
-        String sql = "SELECT id, titulo, autor, anio, edicion, lugar FROM libros WHERE id = ?";
+    private PreparedStatement prepararInsert(Connection conexion, Libro libro) throws SQLException {
+        boolean tieneColumnasCatalogo = tieneColumnasCatalogo(conexion);
+        String sql = tieneColumnasCatalogo
+                ? "INSERT INTO libros (titulo, autor, anio, edicion, lugar, ejemplares_totales, prestados, disponibles) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                : "INSERT INTO libros (titulo, autor, anio, edicion, lugar) VALUES (?, ?, ?, ?, ?)";
 
+        PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+        ps.setString(1, libro.getTitulo());
+        ps.setString(2, libro.getAutor());
+        ps.setString(3, libro.getAnio());
+        ps.setString(4, libro.getEdicion());
+        ps.setString(5, libro.getLugar());
+
+        if (tieneColumnasCatalogo) {
+            ps.setInt(6, libro.getEjemplaresTotales());
+            ps.setInt(7, libro.getPrestados());
+            ps.setInt(8, libro.getDisponibles());
+        }
+
+        return ps;
+    }
+
+    public Libro buscarPorId(int id) {
         try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
+             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE id = ?")) {
 
             ps.setInt(1, id);
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return new Libro(
-                            rs.getInt("id"),
-                            rs.getString("titulo"),
-                            rs.getString("autor"),
-                            rs.getString("anio"),
-                            rs.getString("edicion"),
-                            rs.getString("lugar")
-                    );
+                    return mapearLibro(rs);
                 }
             }
 
@@ -69,24 +78,14 @@ public class LibroRepository {
     }
 
     public List<Libro> listarTodos() {
-        String sql = "SELECT id, titulo, autor, anio, edicion, lugar FROM libros";
         List<Libro> libros = new ArrayList<>();
 
         try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql);
+             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion));
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                Libro libro = new Libro(
-                        rs.getInt("id"),
-                        rs.getString("titulo"),
-                        rs.getString("autor"),
-                        rs.getString("anio"),
-                        rs.getString("edicion"),
-                        rs.getString("lugar")
-                );
-
-                libros.add(libro);
+                libros.add(mapearLibro(rs));
             }
 
         } catch (SQLException e) {
@@ -97,17 +96,8 @@ public class LibroRepository {
     }
 
     public boolean actualizar(Libro libro) {
-        String sql = "UPDATE libros SET titulo = ?, autor = ?, anio = ?, edicion = ?, lugar = ? WHERE id = ?";
-
         try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
-
-            ps.setString(1, libro.getTitulo());
-            ps.setString(2, libro.getAutor());
-            ps.setString(3, libro.getAnio());
-            ps.setString(4, libro.getEdicion());
-            ps.setString(5, libro.getLugar());
-            ps.setInt(6, libro.getId());
+             PreparedStatement ps = prepararUpdate(conexion, libro)) {
 
             int filasAfectadas = ps.executeUpdate();
             return filasAfectadas > 0;
@@ -116,6 +106,31 @@ public class LibroRepository {
             System.out.println("Error al actualizar libro: " + e.getMessage());
             return false;
         }
+    }
+
+    private PreparedStatement prepararUpdate(Connection conexion, Libro libro) throws SQLException {
+        boolean tieneColumnasCatalogo = tieneColumnasCatalogo(conexion);
+        String sql = tieneColumnasCatalogo
+                ? "UPDATE libros SET titulo = ?, autor = ?, anio = ?, edicion = ?, lugar = ?, ejemplares_totales = ?, prestados = ?, disponibles = ? WHERE id = ?"
+                : "UPDATE libros SET titulo = ?, autor = ?, anio = ?, edicion = ?, lugar = ? WHERE id = ?";
+
+        PreparedStatement ps = conexion.prepareStatement(sql);
+        ps.setString(1, libro.getTitulo());
+        ps.setString(2, libro.getAutor());
+        ps.setString(3, libro.getAnio());
+        ps.setString(4, libro.getEdicion());
+        ps.setString(5, libro.getLugar());
+
+        if (tieneColumnasCatalogo) {
+            ps.setInt(6, libro.getEjemplaresTotales());
+            ps.setInt(7, libro.getPrestados());
+            ps.setInt(8, libro.getDisponibles());
+            ps.setInt(9, libro.getId());
+        } else {
+            ps.setInt(6, libro.getId());
+        }
+
+        return ps;
     }
 
     public boolean eliminar(int id) {
@@ -132,6 +147,46 @@ public class LibroRepository {
         } catch (SQLException e) {
             System.out.println("Error al eliminar libro: " + e.getMessage());
             return false;
+        }
+    }
+
+    private String sqlSelectLibros(Connection conexion) throws SQLException {
+        if (tieneColumnasCatalogo(conexion)) {
+            return "SELECT id, titulo, autor, anio, edicion, lugar, ejemplares_totales, prestados, disponibles FROM libros";
+        }
+
+        return "SELECT id, titulo, autor, anio, edicion, lugar, 1 AS ejemplares_totales, 0 AS prestados, 1 AS disponibles FROM libros";
+    }
+
+    private Libro mapearLibro(ResultSet rs) throws SQLException {
+        return new Libro(
+                rs.getInt("id"),
+                rs.getString("titulo"),
+                rs.getString("autor"),
+                rs.getString("anio"),
+                rs.getString("edicion"),
+                rs.getString("lugar"),
+                rs.getInt(COLUMNA_EJEMPLARES_TOTALES),
+                rs.getInt(COLUMNA_PRESTADOS),
+                rs.getInt(COLUMNA_DISPONIBLES)
+        );
+    }
+
+    private boolean tieneColumnasCatalogo(Connection conexion) throws SQLException {
+        return existeColumna(conexion, COLUMNA_EJEMPLARES_TOTALES)
+                && existeColumna(conexion, COLUMNA_PRESTADOS)
+                && existeColumna(conexion, COLUMNA_DISPONIBLES);
+    }
+
+    private boolean existeColumna(Connection conexion, String columna) throws SQLException {
+        try (ResultSet columnas = conexion.getMetaData().getColumns(null, null, "libros", columna)) {
+            if (columnas.next()) {
+                return true;
+            }
+        }
+
+        try (ResultSet columnas = conexion.getMetaData().getColumns(null, null, "LIBROS", columna.toUpperCase())) {
+            return columnas.next();
         }
     }
 }

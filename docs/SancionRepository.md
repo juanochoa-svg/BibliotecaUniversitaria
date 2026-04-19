@@ -1,146 +1,104 @@
-# SancionRepository
-
-## Ubicacion
-
-Clase fuente: [src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java:1)
-
-## Proposito general
-
-`SancionRepository` es una implementacion temporal en memoria para almacenar y consultar objetos `Sancion`. Su objetivo principal es sostener la logica del modulo de prestamos mientras todavia no existe una persistencia JDBC real para sanciones.
+# Clase `SancionRepository`
 
 ## Atributos
 
-## `sancionesPorId`
+```java
+private final Map<Integer, Sancion> sancionesPorId = new LinkedHashMap<>();
+private int siguienteId = 1;
+```
 
-Ubicacion: [SancionRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java:14)
+## Ubicación de las clases
 
-### Tipo
+**Clase `Sancion`:**
 
-- `private final Map<Integer, Sancion>`
+```text
+uso.proyectoconstsoftware.model
+```
 
-### Funcion
+**Clase `Prestamo`:**
 
-Guardar en memoria las sanciones usando su `id` como clave.
+```text
+uso.proyectoconstsoftware.model
+```
 
-## `siguienteId`
+**Enum `EstadoSancion`:**
 
-Ubicacion: [SancionRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java:15)
+```text
+uso.proyectoconstsoftware.model
+```
 
-### Tipo
+## Constructores
 
-- `private int`
+La clase no declara un constructor propio. Java utiliza un constructor por defecto:
 
-### Funcion
+```java
+public SancionRepository() {
+}
+```
 
-Asignar ids secuenciales a nuevas sanciones.
+Al crear un objeto, se inicializa el mapa `sancionesPorId` y el contador `siguienteId` comienza en `1`.
 
-### Observacion de arquitectura
+## Métodos
 
-Al igual que `PrestamoRepository`, este repositorio no usa base de datos. Todos los datos viven en memoria y se pierden al terminar el proceso.
+### 1. `guardar(Sancion sancion)`
 
-## Metodos
+```java
+public Sancion guardar(Sancion sancion) {
+    int id = sancion.getId() > 0 ? sancion.getId() : siguienteId++;
+    Sancion persistida = new Sancion(
+            id,
+            sancion.getUsuarioId(),
+            sancion.getPrestamoId(),
+            sancion.getFechaInicio(),
+            sancion.getDias(),
+            sancion.getMotivo(),
+            sancion.getEstado()
+    );
+    sancionesPorId.put(id, persistida);
+    return persistida;
+}
+```
 
-## `guardar(Sancion sancion)`
+Primero decide qué identificador usará la sanción. Si el objeto ya tiene un `id` mayor que cero, usa ese valor. Si no, usa el contador `siguienteId` y lo incrementa.
 
-Ubicacion: [SancionRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java:17)
+Después crea una nueva sanción con los mismos datos, pero con el identificador correcto.
 
-### Proposito
+Finalmente, guarda la sanción en el mapa `sancionesPorId` y retorna el objeto guardado.
 
-Registrar una sancion dentro del almacenamiento temporal en memoria.
+### 2. `buscarSancionesActivasPorUsuario(int usuarioId)`
 
-### Parametros
+```java
+public java.util.List<Sancion> buscarSancionesActivasPorUsuario(int usuarioId) {
+    LocalDate hoy = LocalDate.now();
+    return sancionesPorId.values().stream()
+            .filter(sancion -> sancion.getUsuarioId() == usuarioId)
+            .filter(sancion -> sancion.estaActiva(hoy))
+            .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+}
+```
 
-- `sancion`: objeto a guardar.
+Primero obtiene la fecha actual mediante `LocalDate.now()`.
 
-### Flujo interno
+Después recorre todas las sanciones guardadas y aplica dos filtros. El primer filtro conserva solo las sanciones del usuario indicado. El segundo filtro conserva solo las sanciones que siguen activas en la fecha actual.
 
-1. Revisa si la sancion ya tiene `id`.
-2. Si no tiene, asigna el siguiente identificador disponible.
-3. Construye una copia de la sancion con los mismos datos.
-4. La almacena dentro del mapa.
-5. Devuelve la copia persistida.
+El método retorna una lista de sanciones activas. Si el usuario no tiene sanciones activas, se devuelve una lista vacía.
 
-### Valor de retorno
+### 3. `crearPorRetraso(Prestamo prestamo, int dias, LocalDate fechaInicio)`
 
-- Una nueva instancia `Sancion` con `id` valido dentro del repositorio.
+```java
+public static Sancion crearPorRetraso(Prestamo prestamo, int dias, LocalDate fechaInicio) {
+    return new Sancion(
+            0,
+            prestamo.getUsuarioId(),
+            prestamo.getId(),
+            fechaInicio,
+            dias,
+            "Retraso en la devolucion del libro",
+            EstadoSancion.ACTIVA
+    );
+}
+```
 
-## `buscarSancionesActivasPorUsuario(int usuarioId)`
+Este método es estático, por lo que puede llamarse sin crear un objeto `SancionRepository`.
 
-Ubicacion: [SancionRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java:32)
-
-### Proposito
-
-Recuperar las sanciones activas asociadas a un usuario especifico.
-
-### Parametros
-
-- `usuarioId`: identificador del usuario de biblioteca.
-
-### Flujo interno
-
-1. Obtiene la fecha actual con `LocalDate.now()`.
-2. Recorre las sanciones guardadas.
-3. Filtra por `usuarioId`.
-4. Conserva solo las sanciones para las que `estaActiva(hoy)` devuelve `true`.
-5. Devuelve una lista nueva con el resultado.
-
-### Valor de retorno
-
-- Lista de sanciones activas del usuario.
-
-### Observaciones
-
-- El metodo depende de la fecha actual del sistema.
-- No devuelve sanciones ya vencidas o cumplidas.
-
-## `crearPorRetraso(Prestamo prestamo, int dias, LocalDate fechaInicio)`
-
-Ubicacion: [SancionRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java:40)
-
-### Tipo
-
-- Metodo `static`
-
-### Proposito
-
-Construir una sancion estandar a partir de un prestamo retrasado.
-
-### Parametros
-
-- `prestamo`: prestamo que origino la sancion.
-- `dias`: numero de dias de sancion.
-- `fechaInicio`: fecha desde la que se empieza a contar la sancion.
-
-### Flujo interno
-
-1. Crea un nuevo objeto `Sancion`.
-2. Usa el `usuarioId` del prestamo.
-3. Usa el `id` del prestamo como referencia.
-4. Coloca el motivo fijo `"Retraso en la devolucion del libro"`.
-5. Marca la sancion con estado `EstadoSancion.ACTIVA`.
-
-### Valor de retorno
-
-- Una nueva `Sancion` aun no guardada.
-
-### Observaciones
-
-- Este metodo encapsula una regla de creacion basica para retrasos.
-- No persiste nada por si mismo; solo construye el objeto.
-
-## Dependencias usadas por la clase
-
-- `Sancion`: entidad principal almacenada.
-- `Prestamo`: fuente de datos para construir sanciones por retraso.
-- `EstadoSancion`: enum usado al crear sanciones activas.
-- `LocalDate`: usado para evaluar actividad segun la fecha actual.
-- `Map`, `LinkedHashMap`, `ArrayList`: estructuras en memoria.
-
-## Resumen tecnico
-
-`SancionRepository` es un repositorio temporal en memoria que hoy cubre dos necesidades principales:
-
-- `guardar`: registrar sanciones
-- `buscarSancionesActivasPorUsuario`: consultar sanciones activas de un usuario
-
-Ademas ofrece `crearPorRetraso` como ayuda para construir una sancion estandar a partir de un prestamo vencido. Es util para pruebas y para sostener la logica de servicio, pero todavia no resuelve persistencia real.
+Crea una sanción nueva a partir de un préstamo retrasado. Usa `0` como identificador inicial, toma el usuario y el préstamo desde el objeto `Prestamo`, recibe los días de sanción y la fecha de inicio, coloca el motivo de retraso y marca la sanción como `ACTIVA`.

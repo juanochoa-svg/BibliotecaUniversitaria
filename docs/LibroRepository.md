@@ -1,206 +1,307 @@
-# LibroRepository
-
-## Ubicacion
-
-Clase fuente: [src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java:1)
-
-## Proposito general
-
-`LibroRepository` es la clase encargada de hablar directamente con la base de datos para persistir y consultar objetos `Libro`. Su responsabilidad principal es ejecutar sentencias SQL sobre la tabla `libros`.
+# Clase `LibroRepository`
 
 ## Atributos
 
-Esta clase no tiene atributos de instancia ni constantes de clase.
+```java
+private static final String COLUMNA_EJEMPLARES_TOTALES = "ejemplares_totales";
+private static final String COLUMNA_PRESTADOS = "prestados";
+private static final String COLUMNA_DISPONIBLES = "disponibles";
+```
 
-### Que implica no tener atributos
+## Ubicación de las clases
 
-- No guarda estado interno entre una operacion y otra.
-- Cada metodo abre su propia conexion con `ConexionBibliotecaBD.obtenerConexion()`.
-- La clase funciona como un repositorio sin memoria local: recibe datos, ejecuta SQL y devuelve resultados.
+**Clase `Libro`:**
 
-### Observacion de arquitectura
+```text
+uso.proyectoconstsoftware.model
+```
 
-`LibroRepository` pertenece al contexto de biblioteca. No consulta la base de datos institucional de universidad; solo trabaja contra la base local donde se almacenan los datos operativos de biblioteca.
+**Clase `ConexionBibliotecaBD`:**
 
-## Metodos
+```text
+uso.proyectoconstsoftware.util
+```
 
-## `guardar(Libro libro)`
+## Constructores
 
-Ubicacion: [LibroRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java:12)
+La clase no declara un constructor propio. Java usa un constructor por defecto:
 
-### Proposito
+```java
+public LibroRepository() {
+}
+```
 
-Inserta un nuevo libro en la tabla `libros`.
+Al crear un objeto de esta clase no se abre una conexión inmediatamente. Cada método abre su propia conexión cuando necesita consultar o modificar la base de datos.
 
-### Parametros
+## Métodos
 
-- `libro`: objeto que contiene `titulo`, `autor`, `anio`, `edicion` y `lugar`.
+### 1. `guardar(Libro libro)`
 
-### Flujo interno
+```java
+public boolean guardar(Libro libro) {
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = prepararInsert(conexion, libro)) {
 
-1. Define el SQL `INSERT INTO libros (titulo, autor, anio, edicion, lugar) VALUES (?, ?, ?, ?, ?)`.
-2. Abre una conexion a la base de datos.
-3. Crea un `PreparedStatement` con `Statement.RETURN_GENERATED_KEYS`.
-4. Copia los valores del objeto `Libro` al statement mediante `setString(...)`.
-5. Ejecuta `executeUpdate()` para insertar el registro.
-6. Si se afecto al menos una fila, intenta leer la llave generada.
-7. Si encuentra la llave, asigna ese `id` al objeto `libro` recibido.
-8. Devuelve `true` si el guardado fue exitoso; de lo contrario devuelve `false`.
+        int filasAfectadas = ps.executeUpdate();
 
-### Valor de retorno
+        if (filasAfectadas > 0) {
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    libro.setId(rs.getInt(1));
+                }
+            }
+            return true;
+        }
 
-- `true`: cuando la insercion se realiza y afecta filas.
-- `false`: cuando no se inserta ninguna fila o ocurre un `SQLException`.
+        return false;
 
-### Observaciones
+    } catch (SQLException e) {
+        System.out.println("Error al guardar libro: " + e.getMessage());
+        return false;
+    }
+}
+```
 
-- El metodo modifica el objeto recibido, porque le asigna el `id` generado por la base.
-- Usa `PreparedStatement`, lo cual evita interpolar valores manualmente en el SQL.
-- En caso de error solo imprime un mensaje en consola.
+Obtiene una conexión a la base de datos de biblioteca y prepara una sentencia `INSERT` usando el método privado `prepararInsert(...)`.
 
-## `buscarPorId(int id)`
+Después ejecuta la sentencia. Si se insertó al menos una fila, intenta recuperar el identificador generado por la base de datos y lo coloca dentro del objeto `libro`.
 
-Ubicacion: [LibroRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java:43)
+Si todo sale bien, retorna `true`. Si no se insertó ninguna fila o ocurre un error SQL, retorna `false`.
 
-### Proposito
+### 2. `prepararInsert(Connection conexion, Libro libro)`
 
-Busca un libro especifico en la base usando su identificador.
+```java
+private PreparedStatement prepararInsert(Connection conexion, Libro libro) throws SQLException {
+    boolean tieneColumnasCatalogo = tieneColumnasCatalogo(conexion);
+    String sql = tieneColumnasCatalogo
+            ? "INSERT INTO libros (titulo, autor, anio, edicion, lugar, ejemplares_totales, prestados, disponibles) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+            : "INSERT INTO libros (titulo, autor, anio, edicion, lugar) VALUES (?, ?, ?, ?, ?)";
 
-### Parametros
+    PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+    ps.setString(1, libro.getTitulo());
+    ps.setString(2, libro.getAutor());
+    ps.setString(3, libro.getAnio());
+    ps.setString(4, libro.getEdicion());
+    ps.setString(5, libro.getLugar());
 
-- `id`: identificador numerico del libro a consultar.
+    if (tieneColumnasCatalogo) {
+        ps.setInt(6, libro.getEjemplaresTotales());
+        ps.setInt(7, libro.getPrestados());
+        ps.setInt(8, libro.getDisponibles());
+    }
 
-### Flujo interno
+    return ps;
+}
+```
 
-1. Construye un `SELECT` filtrando por `id`.
-2. Abre una conexion.
-3. Prepara la consulta.
-4. Coloca el valor de `id` en el parametro `?`.
-5. Ejecuta `executeQuery()`.
-6. Si existe una fila, crea un nuevo objeto `Libro` con los datos leidos del `ResultSet`.
-7. Si no encuentra registros, devuelve `null`.
+Primero revisa si la tabla `libros` tiene las columnas completas del catálogo: `ejemplares_totales`, `prestados` y `disponibles`.
 
-### Valor de retorno
+Si esas columnas existen, prepara un `INSERT` con los nueve datos que usa la tabla de catálogo. Si no existen, prepara un `INSERT` compatible con la estructura anterior de la tabla.
 
-- Un objeto `Libro` si el registro existe.
-- `null` si no existe o si ocurre una excepcion SQL.
+Finalmente, coloca los valores del objeto `Libro` dentro del `PreparedStatement` y lo retorna.
 
-### Observaciones
+### 3. `buscarPorId(int id)`
 
-- Este metodo no valida si el `id` es positivo; esa validacion se deja a capas superiores como `LibroService`.
-- Si la consulta falla, el error se reduce a un `System.out.println`.
+```java
+public Libro buscarPorId(int id) {
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE id = ?")) {
 
-## `listarTodos()`
+        ps.setInt(1, id);
 
-Ubicacion: [LibroRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java:71)
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return mapearLibro(rs);
+            }
+        }
 
-### Proposito
+    } catch (SQLException e) {
+        System.out.println("Error al buscar libro por ID: " + e.getMessage());
+    }
 
-Recupera todos los libros registrados en la tabla `libros`.
+    return null;
+}
+```
 
-### Flujo interno
+Busca un libro por su identificador. Para construir la consulta usa `sqlSelectLibros(...)`, porque esa consulta depende de si la tabla tiene o no las columnas del catálogo.
 
-1. Define el SQL `SELECT id, titulo, autor, anio, edicion, lugar FROM libros`.
-2. Crea una lista vacia de tipo `List<Libro>`.
-3. Abre conexion, prepara consulta y ejecuta `executeQuery()`.
-4. Recorre cada fila del `ResultSet`.
-5. Por cada fila construye un nuevo `Libro`.
-6. Agrega cada libro a la lista.
-7. Devuelve la lista, incluso si esta vacia.
+Si encuentra un registro, lo convierte en un objeto `Libro` mediante `mapearLibro(...)`. Si no encuentra nada o ocurre un error, retorna `null`.
 
-### Valor de retorno
+### 4. `listarTodos()`
 
-- Lista con todos los libros encontrados.
-- Lista vacia si no hay registros o si ocurre un error.
+```java
+public List<Libro> listarTodos() {
+    List<Libro> libros = new ArrayList<>();
 
-### Observaciones
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion));
+         ResultSet rs = ps.executeQuery()) {
 
-- Nunca devuelve `null`, lo cual simplifica el uso desde el servicio o la interfaz.
-- El orden de los registros depende de la base porque el `SELECT` no tiene `ORDER BY`.
+        while (rs.next()) {
+            libros.add(mapearLibro(rs));
+        }
 
-## `actualizar(Libro libro)`
+    } catch (SQLException e) {
+        System.out.println("Error al listar libros: " + e.getMessage());
+    }
 
-Ubicacion: [LibroRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java:99)
+    return libros;
+}
+```
 
-### Proposito
+Crea una lista vacía de libros y consulta todos los registros de la tabla `libros`.
 
-Actualiza un libro existente en la base de datos.
+Por cada fila encontrada, llama a `mapearLibro(...)` para construir un objeto `Libro` y agregarlo a la lista.
 
-### Parametros
+Al final retorna la lista. Si ocurre un error, imprime el mensaje y retorna la lista con lo que se haya podido cargar, normalmente vacía.
 
-- `libro`: objeto que debe incluir un `id` valido y los nuevos datos a guardar.
+### 5. `actualizar(Libro libro)`
 
-### Flujo interno
+```java
+public boolean actualizar(Libro libro) {
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = prepararUpdate(conexion, libro)) {
 
-1. Define un `UPDATE` con los campos editables y una condicion `WHERE id = ?`.
-2. Abre conexion y crea el `PreparedStatement`.
-3. Asigna al statement los campos del libro.
-4. Usa el `id` del libro como ultimo parametro.
-5. Ejecuta `executeUpdate()`.
-6. Devuelve `true` si se actualizo al menos una fila.
+        int filasAfectadas = ps.executeUpdate();
+        return filasAfectadas > 0;
 
-### Valor de retorno
+    } catch (SQLException e) {
+        System.out.println("Error al actualizar libro: " + e.getMessage());
+        return false;
+    }
+}
+```
 
-- `true`: si la actualizacion afecto registros.
-- `false`: si no hubo filas afectadas o si ocurrio una excepcion.
+Obtiene una conexión y prepara una sentencia `UPDATE` usando el método privado `prepararUpdate(...)`.
 
-### Observaciones
+Después ejecuta la actualización. Si la base de datos reporta que se modificó al menos una fila, retorna `true`. Si no se modificó ninguna fila o ocurre un error, retorna `false`.
 
-- Si el `id` no existe en la base, el metodo no lanza error; solo devolvera `false`.
-- Tampoco valida contenido del objeto; espera recibir datos ya revisados.
+### 6. `prepararUpdate(Connection conexion, Libro libro)`
 
-## `eliminar(int id)`
+```java
+private PreparedStatement prepararUpdate(Connection conexion, Libro libro) throws SQLException {
+    boolean tieneColumnasCatalogo = tieneColumnasCatalogo(conexion);
+    String sql = tieneColumnasCatalogo
+            ? "UPDATE libros SET titulo = ?, autor = ?, anio = ?, edicion = ?, lugar = ?, ejemplares_totales = ?, prestados = ?, disponibles = ? WHERE id = ?"
+            : "UPDATE libros SET titulo = ?, autor = ?, anio = ?, edicion = ?, lugar = ? WHERE id = ?";
 
-Ubicacion: [LibroRepository.java](/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/LibroRepository.java:121)
+    PreparedStatement ps = conexion.prepareStatement(sql);
+    ps.setString(1, libro.getTitulo());
+    ps.setString(2, libro.getAutor());
+    ps.setString(3, libro.getAnio());
+    ps.setString(4, libro.getEdicion());
+    ps.setString(5, libro.getLugar());
 
-### Proposito
+    if (tieneColumnasCatalogo) {
+        ps.setInt(6, libro.getEjemplaresTotales());
+        ps.setInt(7, libro.getPrestados());
+        ps.setInt(8, libro.getDisponibles());
+        ps.setInt(9, libro.getId());
+    } else {
+        ps.setInt(6, libro.getId());
+    }
 
-Elimina un libro de la tabla `libros` por su `id`.
+    return ps;
+}
+```
 
-### Parametros
+Construye la sentencia de actualización según la estructura real de la tabla.
 
-- `id`: identificador del registro que se quiere borrar.
+Si la tabla tiene los campos del catálogo, actualiza también `ejemplares_totales`, `prestados` y `disponibles`. Si no los tiene, actualiza solo los datos bibliográficos básicos.
 
-### Flujo interno
+### 7. `eliminar(int id)`
 
-1. Define un `DELETE FROM libros WHERE id = ?`.
-2. Abre conexion.
-3. Prepara el statement.
-4. Coloca el `id` recibido.
-5. Ejecuta `executeUpdate()`.
-6. Devuelve `true` si la base elimino alguna fila.
+```java
+public boolean eliminar(int id) {
+    String sql = "DELETE FROM libros WHERE id = ?";
 
-### Valor de retorno
+    try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+         PreparedStatement ps = conexion.prepareStatement(sql)) {
 
-- `true`: si el libro fue eliminado.
-- `false`: si no existia o si hubo un error SQL.
+        ps.setInt(1, id);
 
-### Observaciones
+        int filasAfectadas = ps.executeUpdate();
+        return filasAfectadas > 0;
 
-- El repositorio no pregunta antes de eliminar; solo ejecuta la instruccion.
-- La responsabilidad de confirmar la accion deberia vivir en la interfaz o el servicio.
+    } catch (SQLException e) {
+        System.out.println("Error al eliminar libro: " + e.getMessage());
+        return false;
+    }
+}
+```
 
-## Dependencias usadas por la clase
+Elimina un libro por su identificador.
 
-- `Libro`: modelo de datos que se persiste y reconstruye desde la base.
-- `ConexionBibliotecaBD`: clase utilitaria que entrega conexiones JDBC hacia la base de biblioteca.
-- `java.sql.*`: API JDBC para `Connection`, `PreparedStatement`, `ResultSet`, `Statement` y `SQLException`.
-- `ArrayList` y `List`: estructuras para regresar colecciones de libros.
+Si la sentencia `DELETE` afecta al menos una fila, retorna `true`. Si no encuentra el libro o ocurre un error SQL, retorna `false`.
 
-## Resumen tecnico
+### 8. `sqlSelectLibros(Connection conexion)`
 
-`LibroRepository` representa la capa de acceso a datos del modulo de libros. Cada metodo hace una operacion CRUD concreta:
+```java
+private String sqlSelectLibros(Connection conexion) throws SQLException {
+    if (tieneColumnasCatalogo(conexion)) {
+        return "SELECT id, titulo, autor, anio, edicion, lugar, ejemplares_totales, prestados, disponibles FROM libros";
+    }
 
-- `guardar`: crea
-- `buscarPorId`: lee un registro
-- `listarTodos`: lee varios registros
-- `actualizar`: modifica
-- `eliminar`: borra
+    return "SELECT id, titulo, autor, anio, edicion, lugar, 1 AS ejemplares_totales, 0 AS prestados, 1 AS disponibles FROM libros";
+}
+```
 
-La clase ya es funcional, pero su manejo de errores todavia es basico porque solo escribe mensajes en consola.
+Devuelve la consulta `SELECT` que se usará para leer libros.
 
-Ademas, su diseno asume que:
+Si la tabla tiene las columnas del catálogo, las consulta directamente. Si no las tiene, crea valores por defecto usando alias: `1` para ejemplares totales, `0` para prestados y `1` para disponibles.
 
-- la tabla `libros` existe en la base de biblioteca
-- la conexion a esa base ya fue configurada correctamente
-- las validaciones de negocio mas fuertes viven fuera del repositorio, por ejemplo en `LibroService`
+### 9. `mapearLibro(ResultSet rs)`
+
+```java
+private Libro mapearLibro(ResultSet rs) throws SQLException {
+    return new Libro(
+            rs.getInt("id"),
+            rs.getString("titulo"),
+            rs.getString("autor"),
+            rs.getString("anio"),
+            rs.getString("edicion"),
+            rs.getString("lugar"),
+            rs.getInt(COLUMNA_EJEMPLARES_TOTALES),
+            rs.getInt(COLUMNA_PRESTADOS),
+            rs.getInt(COLUMNA_DISPONIBLES)
+    );
+}
+```
+
+Convierte una fila de la base de datos en un objeto `Libro`.
+
+Toma los datos bibliográficos y también los conteos del catálogo. Por eso este método entrega objetos listos para mostrarse en la tabla de “Ver catálogo”.
+
+### 10. `tieneColumnasCatalogo(Connection conexion)`
+
+```java
+private boolean tieneColumnasCatalogo(Connection conexion) throws SQLException {
+    return existeColumna(conexion, COLUMNA_EJEMPLARES_TOTALES)
+            && existeColumna(conexion, COLUMNA_PRESTADOS)
+            && existeColumna(conexion, COLUMNA_DISPONIBLES);
+}
+```
+
+Verifica si la tabla `libros` tiene las tres columnas necesarias para guardar la información completa del catálogo.
+
+Solo retorna `true` si existen las tres columnas.
+
+### 11. `existeColumna(Connection conexion, String columna)`
+
+```java
+private boolean existeColumna(Connection conexion, String columna) throws SQLException {
+    try (ResultSet columnas = conexion.getMetaData().getColumns(null, null, "libros", columna)) {
+        if (columnas.next()) {
+            return true;
+        }
+    }
+
+    try (ResultSet columnas = conexion.getMetaData().getColumns(null, null, "LIBROS", columna.toUpperCase())) {
+        return columnas.next();
+    }
+}
+```
+
+Consulta los metadatos de la base de datos para saber si existe una columna.
+
+Primero busca usando el nombre de la tabla y columna en minúsculas. Si no encuentra coincidencias, intenta con mayúsculas. Esto ayuda a trabajar con bases que reportan nombres de forma distinta.
