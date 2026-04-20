@@ -8,6 +8,8 @@ private static final String URL_POR_DEFECTO = "jdbc:postgresql://localhost:5432/
 private static final Properties PROPIEDADES = cargarPropiedades();
 ```
 
+`URL_POR_DEFECTO` funciona como respaldo cuando `db.url`, `DB_URL` y el archivo `database.properties` no proporcionan una URL. En cambio, el usuario de base de datos sigue siendo obligatorio y se valida antes de abrir la conexión.
+
 ## Ubicación de las clases
 
 **Clase `Properties`:**
