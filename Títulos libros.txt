@@ -1,0 +1,121 @@
+﻿Título; Autor; Año, Edición; Lugar
+Thomas' Calculus; George B. Thomas Jr., Maurice D. Weir, Joel Hass; 2018; 14.ª; Boston
+Calculus: Early Transcendentals; James Stewart; 2015; 8.ª; Boston
+Calculus, Volume 1; Tom M. Apostol; 1967; 2.ª; Waltham
+Calculus, Volume 2; Tom M. Apostol; 1969; 2.ª; Waltham
+Calculus; Michael Spivak; 2008; 4.ª; Houston
+Vector Calculus; Jerrold E. Marsden, Anthony J. Tromba; 2011; 6.ª; New York
+Div, Grad, Curl, and All That; H. M. Schey; 2005; 4.ª; New York
+Linear Algebra and Its Applications; David C. Lay, Steven R. Lay, Judi J. McDonald; 2016; 5.ª; Boston
+Introduction to Linear Algebra; Gilbert Strang; 2016; 5.ª; Wellesley
+Linear Algebra Done Right; Sheldon Axler; 2015; 3.ª; Cham
+Elementary Linear Algebra; Howard Anton, Chris Rorres; 2013; 11.ª; Hoboken
+Linear Algebra; Kenneth Hoffman, Ray Kunze; 1971; 2.ª; Englewood Cliffs
+Schaum's Outline of Analytic Geometry; Gordon Fuller, Dalton Tarwater; 1990; 2.ª; New York
+Classical Mechanics; John R. Taylor; 2004; 1.ª; Sausalito
+Classical Mechanics; Herbert Goldstein, Charles P. Poole Jr., John L. Safko; 2002; 3.ª; San Francisco
+An Introduction to Mechanics; Daniel Kleppner, Robert Kolenkow; 2014; 2.ª; Cambridge
+Engineering Mechanics: Statics; R. C. Hibbeler; 2016; 14.ª; Boston
+Engineering Mechanics: Dynamics; R. C. Hibbeler; 2016; 14.ª; Boston
+The C Programming Language; Brian W. Kernighan, Dennis M. Ritchie; 1988; 2.ª; Englewood Cliffs
+Java: How to Program; Paul Deitel, Harvey Deitel; 2018; 11.ª; Boston
+Thinking in Java; Bruce Eckel; 2006; 4.ª; Upper Saddle River
+Effective Java; Joshua Bloch; 2018; 3.ª; Boston
+Head First Java; Kathy Sierra, Bert Bates, Trisha Gee; 2022; 3.ª; Sebastopol
+Programming: Principles and Practice Using C++; Bjarne Stroustrup; 2014; 2.ª; Boston
+C++ Primer; Stanley B. Lippman, Josée Lajoie, Barbara E. Moo; 2012; 5.ª; Boston
+Data Structures and Algorithm Analysis in Java; Mark Allen Weiss; 2011; 3.ª; Boston
+Data Structures and Algorithms in Java; Michael T. Goodrich, Roberto Tamassia, Michael H. Goldwasser; 2014; 6.ª; Hoboken
+Algorithms; Robert Sedgewick, Kevin Wayne; 2011; 4.ª; Boston
+Introduction to Algorithms; Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein; 2022; 4.ª; Cambridge
+The Algorithm Design Manual; Steven S. Skiena; 2020; 3.ª; Cham
+Discrete Mathematics and Its Applications; Kenneth H. Rosen; 2018; 8.ª; New York
+Discrete and Combinatorial Mathematics; Ralph P. Grimaldi; 2003; 5.ª; Boston
+Concrete Mathematics; Ronald L. Graham, Donald E. Knuth, Oren Patashnik; 1994; 2.ª; Reading
+Introductory Combinatorics; Richard A. Brualdi; 2010; 5.ª; Upper Saddle River
+How to Prove It; Daniel J. Velleman; 2019; 3.ª; Cambridge
+Applied Combinatorics; Alan Tucker; 2012; 6.ª; Hoboken
+Software Engineering; Ian Sommerville; 2015; 10.ª; Boston
+Software Engineering: A Practitioner's Approach; Roger S. Pressman, Bruce R. Maxim; 2019; 9.ª; New York
+Object-Oriented Analysis and Design with Applications; Grady Booch, Robert A. Maksimchuk, Michael W. Engle, Bobbi J. Young, Jim Conallen, Kelli A. Houston; 2007; 3.ª; Boston
+Design Patterns: Elements of Reusable Object-Oriented Software; Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides; 1994; 1.ª; Reading
+Refactoring: Improving the Design of Existing Code; Martin Fowler; 2018; 2.ª; Boston
+Clean Code: A Handbook of Agile Software Craftsmanship; Robert C. Martin; 2008; 1.ª; Upper Saddle River
+Elementary Differential Equations and Boundary Value Problems; William E. Boyce, Richard C. DiPrima, Douglas B. Meade; 2020; 12.ª; Hoboken
+Differential Equations with Boundary-Value Problems; Dennis G. Zill, Warren S. Wright; 2018; 9.ª; Boston
+Ordinary Differential Equations; Morris Tenenbaum, Harry Pollard; 1963; 1.ª; New York
+A First Course in Differential Equations with Modeling Applications; Dennis G. Zill; 2018; 11.ª; Boston
+Fundamentals of Thermodynamics; Claus Borgnakke, Richard E. Sonntag; 2017; 9.ª; Hoboken
+Thermodynamics: An Engineering Approach; Yunus A. Çengel, Michael A. Boles; 2019; 9.ª; New York
+Fluid Mechanics; Frank M. White; 2016; 8.ª; New York
+Fox and McDonald's Introduction to Fluid Mechanics; Robert W. Fox, Alan T. McDonald, Philip J. Pritchard, John W. Mitchell; 2016; 9.ª; Hoboken
+Probability and Statistics for Engineering and the Sciences; Jay L. Devore; 2016; 9.ª; Boston
+Introduction to Probability; Joseph K. Blitzstein, Jessica Hwang; 2019; 2.ª; Boca Raton
+A First Course in Probability; Sheldon Ross; 2020; 10.ª; Boston
+Probability and Statistics for Engineers and Scientists; Ronald E. Walpole, Raymond H. Myers, Sharon L. Myers, Keying Ye; 2011; 9.ª; Boston
+Numerical Analysis; Richard L. Burden, J. Douglas Faires, Annette M. Burden; 2015; 10.ª; Boston
+Numerical Methods for Engineers; Steven C. Chapra, Raymond P. Canale; 2015; 7.ª; New York
+Scientific Computing: An Introductory Survey; Michael T. Heath; 2018; 2.ª; Philadelphia
+Introduction to Electrodynamics; David J. Griffiths; 2013; 4.ª; Boston
+Electricity and Magnetism; Edward M. Purcell, David J. Morin; 2013; 3.ª; Cambridge
+Engineering Electromagnetics; William H. Hayt Jr., John A. Buck; 2018; 9.ª; New York
+Database System Concepts; Abraham Silberschatz, Henry F. Korth, S. Sudarshan; 2019; 7.ª; New York
+Fundamentals of Database Systems; Ramez Elmasri, Shamkant B. Navathe; 2016; 7.ª; Boston
+Database Management Systems; Raghu Ramakrishnan, Johannes Gehrke; 2003; 3.ª; Boston
+Designing Data-Intensive Applications; Martin Kleppmann; 2017; 1.ª; Sebastopol
+Principles of Distributed Database Systems; M. Tamer Özsu, Patrick Valduriez; 2020; 4.ª; Cham
+The Data Warehouse Toolkit; Ralph Kimball, Margy Ross; 2013; 3.ª; Indianapolis
+Building the Data Warehouse; W. H. Inmon; 2005; 4.ª; Indianapolis
+Business Intelligence and Analytics: Systems for Decision Support; Efraim Turban, Ramesh Sharda, Dursun Delen, David King; 2015; 10.ª; Boston
+XML in a Nutshell; Elliotte Rusty Harold, W. Scott Means; 2004; 3.ª; Sebastopol
+Java Persistence with Hibernate; Christian Bauer, Gavin King, Gary Gregory; 2015; 2.ª; Shelter Island
+Introduction to the Theory of Computation; Michael Sipser; 2012; 3.ª; Boston
+Introduction to Automata Theory, Languages, and Computation; John E. Hopcroft, Rajeev Motwani, Jeffrey D. Ullman; 2006; 3.ª; Boston
+Automata and Computability; Dexter C. Kozen; 1997; 1.ª; New York
+Introduction to Algorithms; Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein; 2022; 4.ª; Cambridge
+Algorithm Design; Jon Kleinberg, Éva Tardos; 2005; 1.ª; Boston
+The Algorithm Design Manual; Steven S. Skiena; 2020; 3.ª; Cham
+Concepts of Programming Languages; Robert W. Sebesta; 2018; 12.ª; Boston
+Types and Programming Languages; Benjamin C. Pierce; 2002; 1.ª; Cambridge
+Software Engineering; Ian Sommerville; 2015; 10.ª; Boston
+Software Engineering: A Practitioner's Approach; Roger S. Pressman, Bruce R. Maxim; 2019; 9.ª; New York
+Software Requirements; Karl Wiegers, Joy Beatty; 2013; 3.ª; Redmond
+Mastering the Requirements Process; Suzanne Robertson, James Robertson; 2012; 3.ª; Upper Saddle River
+Applying UML and Patterns; Craig Larman; 2004; 3.ª; Upper Saddle River
+Object-Oriented Analysis and Design with Applications; Grady Booch, Robert A. Maksimchuk, Michael W. Engle, Bobbi J. Young, Jim Conallen, Kelli A. Houston; 2007; 3.ª; Boston
+Design Patterns: Elements of Reusable Object-Oriented Software; Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides; 1994; 1.ª; Reading
+Refactoring: Improving the Design of Existing Code; Martin Fowler; 2018; 2.ª; Boston
+Clean Architecture; Robert C. Martin; 2017; 1.ª; Boston
+Domain-Driven Design; Eric Evans; 2003; 1.ª; Boston
+Implementing Domain-Driven Design; Vaughn Vernon; 2013; 1.ª; Boston
+Working Effectively with Legacy Code; Michael Feathers; 2004; 1.ª; Upper Saddle River
+Software Architecture in Practice; Len Bass, Paul Clements, Rick Kazman; 2021; 4.ª; Boston
+Fundamentals of Software Architecture; Mark Richards, Neal Ford; 2020; 1.ª; Sebastopol
+Building Evolutionary Architectures; Neal Ford, Rebecca Parsons, Patrick Kua; 2017; 1.ª; Sebastopol
+The Art of Software Testing; Glenford J. Myers, Corey Sandler, Tom Badgett; 2011; 3.ª; Hoboken
+Introduction to Software Testing; Paul Ammann, Jeff Offutt; 2016; 2.ª; Cambridge
+Software Testing and Analysis; Mauro Pezzè, Michal Young; 2007; 1.ª; Hoboken
+xUnit Test Patterns: Refactoring Test Code; Gerard Meszaros; 2007; 1.ª; Boston
+Software Metrics: A Rigorous and Practical Approach; Norman Fenton, James Bieman; 2014; 3.ª; Boca Raton
+Metrics and Models in Software Quality Engineering; Stephen H. Kan; 2002; 2.ª; Boston
+Advanced Programming in the UNIX Environment; W. Richard Stevens, Stephen A. Rago; 2013; 3.ª; Upper Saddle River
+The Linux Programming Interface; Michael Kerrisk; 2010; 1.ª; San Francisco
+Operating System Concepts; Abraham Silberschatz, Peter B. Galvin, Greg Gagne; 2018; 10.ª; Hoboken
+Modern Operating Systems; Andrew S. Tanenbaum, Herbert Bos; 2014; 4.ª; Boston
+Computer Organization and Design: The Hardware/Software Interface; David A. Patterson, John L. Hennessy; 2020; 6.ª; Cambridge
+Computer Networking: A Top-Down Approach; James F. Kurose, Keith W. Ross; 2020; 8.ª; Boston
+Distributed Systems: Principles and Paradigms; Andrew S. Tanenbaum, Maarten van Steen; 2007; 2.ª; Upper Saddle River
+Web Development and Design Foundations with HTML5; Terry Felke-Morris; 2018; 8.ª; Boston
+The Craft of Research; Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, William T. FitzGerald; 2016; 4.ª; Chicago
+Design and Analysis of Experiments; Douglas C. Montgomery; 2017; 9.ª; Hoboken
+Experimentation in Software Engineering; Claes Wohlin, Per Runeson, Martin Höst, Magnus C. Ohlsson, Björn Regnell, Anders Wesslén; 2012; 1.ª; Berlin
+Information Technology Project Management; Kathy Schwalbe; 2018; 9.ª; Boston
+Managing Innovation: Integrating Technological, Market and Organizational Change; Joe Tidd, John Bessant; 2020; 7.ª; Hoboken
+Information Technology Law; Andrew Murray; 2019; 4.ª; Oxford
+Artificial Intelligence: A Modern Approach; Stuart Russell, Peter Norvig; 2010; 3.ª; Upper Saddle River
+Neural Networks and Learning Machines; Simon Haykin; 2009; 3.ª; Upper Saddle River
+Deep Learning; Ian Goodfellow, Yoshua Bengio, Aaron Courville; 2016; 1.ª; Cambridge
+Practical Genetic Algorithms; Randy L. Haupt, Sue Ellen Haupt; 2004; 2.ª; Hoboken
+Professional Android; Reto Meier, Ian Lake; 2018; 4.ª; Indianapolis
+Embedded Systems Architecture; Tammy Noergaard; 2012; 2.ª; Waltham
+Real-Time Systems; Jane W. S. Liu; 2000; 1.ª; Upper Saddle River

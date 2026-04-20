@@ -11,7 +11,7 @@ public class ConexionBD {
 
     // El archivo en resources permite definir una configuración local por defecto.
     private static final String ARCHIVO_CONFIGURACION = "database.properties";
-    private static final String URL_POR_DEFECTO = "jdbc:postgresql://localhost:5432/biblioteca";
+    private static final String URL_POR_DEFECTO = "jdbc:postgresql://localhost:5432/libros";
     private static final Properties PROPIEDADES = cargarPropiedades();
 
     private ConexionBD() {

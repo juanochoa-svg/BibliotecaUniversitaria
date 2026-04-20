@@ -23,32 +23,35 @@ public class UsuarioRepository {
                 VALUES (?, ?, ?, ?)
                 """;
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            asegurarTablaUsuarios(conexion);
 
-            ps.setInt(1, usuario.getIdEstudianteUniversidad());
-            ps.setString(2, usuario.getMatricula());
-            ps.setBoolean(3, usuario.isActivo());
-            ps.setDate(4, Date.valueOf(usuario.getFechaRegistro()));
+            try (PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            int filas = ps.executeUpdate();
-            if (filas == 0) {
-                throw new IllegalStateException("No se inserto el usuario de biblioteca.");
-            }
+                ps.setInt(1, usuario.getIdEstudianteUniversidad());
+                ps.setString(2, usuario.getMatricula());
+                ps.setBoolean(3, usuario.isActivo());
+                ps.setDate(4, Date.valueOf(usuario.getFechaRegistro()));
 
-            try (ResultSet rs = ps.getGeneratedKeys()) {
-                if (rs.next()) {
-                    return new UsuarioBiblioteca(
-                            rs.getInt(1),
-                            usuario.getIdEstudianteUniversidad(),
-                            usuario.getMatricula(),
-                            usuario.isActivo(),
-                            usuario.getFechaRegistro()
-                    );
+                int filas = ps.executeUpdate();
+                if (filas == 0) {
+                    throw new IllegalStateException("No se inserto el usuario de biblioteca.");
                 }
-            }
 
-            throw new IllegalStateException("La base de biblioteca no regreso el id del usuario.");
+                try (ResultSet rs = ps.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        return new UsuarioBiblioteca(
+                                rs.getInt(1),
+                                usuario.getIdEstudianteUniversidad(),
+                                usuario.getMatricula(),
+                                usuario.isActivo(),
+                                usuario.getFechaRegistro()
+                        );
+                    }
+                }
+
+                throw new IllegalStateException("La base de biblioteca no regreso el id del usuario.");
+            }
         } catch (SQLException e) {
             throw new IllegalStateException("No fue posible guardar el usuario de biblioteca.", e);
         }
@@ -61,13 +64,16 @@ public class UsuarioRepository {
                 WHERE id = ?
                 """;
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            asegurarTablaUsuarios(conexion);
 
-            ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return Optional.of(mapear(rs));
+            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+                ps.setInt(1, id);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return Optional.of(mapear(rs));
+                    }
                 }
             }
         } catch (SQLException e) {
@@ -84,13 +90,16 @@ public class UsuarioRepository {
                 WHERE matricula = ?
                 """;
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            asegurarTablaUsuarios(conexion);
 
-            ps.setString(1, matricula);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return Optional.of(mapear(rs));
+            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+                ps.setString(1, matricula);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return Optional.of(mapear(rs));
+                    }
                 }
             }
         } catch (SQLException e) {
@@ -103,12 +112,14 @@ public class UsuarioRepository {
     public boolean existePorMatricula(String matricula) {
         String sql = "SELECT 1 FROM usuarios_biblioteca WHERE matricula = ?";
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            asegurarTablaUsuarios(conexion);
 
-            ps.setString(1, matricula);
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next();
+            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                ps.setString(1, matricula);
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next();
+                }
             }
         } catch (SQLException e) {
             throw new IllegalStateException("No fue posible validar si el usuario ya existe.", e);
@@ -124,18 +135,43 @@ public class UsuarioRepository {
 
         List<UsuarioBiblioteca> usuarios = new ArrayList<>();
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            asegurarTablaUsuarios(conexion);
 
-            while (rs.next()) {
-                usuarios.add(mapear(rs));
+            try (PreparedStatement ps = conexion.prepareStatement(sql);
+                 ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    usuarios.add(mapear(rs));
+                }
             }
         } catch (SQLException e) {
             throw new IllegalStateException("No fue posible listar los usuarios de biblioteca.", e);
         }
 
         return usuarios;
+    }
+
+    private void asegurarTablaUsuarios(Connection conexion) throws SQLException {
+        try (Statement statement = conexion.createStatement()) {
+            statement.execute("""
+                    CREATE TABLE IF NOT EXISTS usuarios_biblioteca (
+                        id SERIAL PRIMARY KEY,
+                        estudiante_id_universidad INTEGER NOT NULL,
+                        matricula VARCHAR(20) NOT NULL UNIQUE,
+                        activo BOOLEAN NOT NULL DEFAULT TRUE,
+                        fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE
+                    )
+                    """);
+            statement.execute("""
+                    CREATE INDEX IF NOT EXISTS idx_usuarios_biblioteca_matricula
+                    ON usuarios_biblioteca (matricula)
+                    """);
+            statement.execute("""
+                    CREATE INDEX IF NOT EXISTS idx_usuarios_biblioteca_estudiante
+                    ON usuarios_biblioteca (estudiante_id_universidad)
+                    """);
+        }
     }
 
     private UsuarioBiblioteca mapear(ResultSet rs) throws SQLException {

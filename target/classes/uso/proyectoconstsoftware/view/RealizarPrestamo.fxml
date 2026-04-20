@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- Formulario de captura para registrar un nuevo préstamo. -->
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -11,22 +11,131 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="505.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox layoutX="14.0" layoutY="14.0" prefHeight="372.0" prefWidth="340.0" spacing="8.0" style="-fx-background-color: rgb(157,34,53);">
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="472.0" prefWidth="452.0" spacing="8.0" style="-fx-background-color: rgb(157,34,53);">
          <children>
             <Label text="Realizar préstamo" textFill="WHITE">
                <font>
                   <Font name="Arial" size="18.0" />
                </font>
             </Label>
-            <TextField promptText="Matrícula del usuario" />
-            <TextField promptText="Título del libro" />
-            <TextField promptText="Autor" />
-            <DatePicker promptText="Fecha de devolución" />
+            <HBox prefHeight="41.0" prefWidth="316.0" spacing="8.0">
+               <children>
+                  <TextField maxWidth="-Infinity" prefHeight="26.0" prefWidth="228.0" promptText="Matrícula del usuario" />
+                  <Button mnemonicParsing="false" text="Buscar" />
+               </children>
+            </HBox>
+            <HBox prefHeight="51.0" prefWidth="316.0" spacing="8.0">
+               <children>
+                  <TextField prefHeight="26.0" prefWidth="129.0" promptText="ID libro" />
+                  <TextField prefHeight="26.0" prefWidth="86.0" promptText="Ejemplar" />
+                  <Button mnemonicParsing="false" text="Buscar" />
+               </children>
+            </HBox>
             <HBox alignment="CENTER_RIGHT">
                <children>
-                  <Button mnemonicParsing="false" text="Registrar préstamo" />
+                  <Button mnemonicParsing="false" text="Registrar préstamo">
+                     <HBox.margin>
+                        <Insets right="20.0" />
+                     </HBox.margin></Button>
+               </children>
+            </HBox>
+            <HBox prefHeight="256.0" prefWidth="428.0">
+               <children>
+                  <VBox prefHeight="216.0" prefWidth="216.0" spacing="10.0">
+                     <children>
+                        <Label text="Datos del usuario" textFill="WHITE">
+                           <font>
+                              <Font name="Arial" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label text="ID:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Nombre(s) :" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Apellido Paterno: " textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Apellido Materno:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Matrícula:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Estado:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Préstamos Activos: " textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Sanción:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="86.0" prefWidth="222.0" spacing="10.0">
+                     <children>
+                        <Label text="Datos del libro" textFill="WHITE">
+                           <font>
+                              <Font name="Arial" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label text="ID:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Título:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Autor: " textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Edición:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Año:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Lugar:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Ejemplar:" textFill="WHITE">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
                </children>
             </HBox>
          </children>

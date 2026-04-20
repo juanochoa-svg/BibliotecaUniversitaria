@@ -82,8 +82,8 @@
          </children>
       </VBox>
    </left>
-   <right>
+   <center>
       <!-- Aquí se inyectan dinámicamente las vistas secundarias del administrador. -->
-      <StackPane fx:id="contenedorVista" prefHeight="418.0" prefWidth="557.0" BorderPane.alignment="CENTER" />
-   </right>
+      <StackPane fx:id="contenedorVista" alignment="TOP_LEFT" centerShape="false" prefHeight="418.0" prefWidth="557.0" BorderPane.alignment="TOP_LEFT" />
+   </center>
 </BorderPane>

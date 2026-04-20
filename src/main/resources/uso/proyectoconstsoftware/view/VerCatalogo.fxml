@@ -27,23 +27,23 @@
             <HBox alignment="CENTER_LEFT" spacing="8.0">
                <children>
                   <ComboBox fx:id="comboCategoria" prefWidth="150.0" promptText="Categoría" />
-                  <TextField prefWidth="220.0" promptText="Buscar titulos por categoria" />
-                  <Button mnemonicParsing="false" text="Buscar" />
+                  <TextField fx:id="campoBusqueda" onAction="#buscar" prefWidth="220.0" promptText="Buscar titulos por categoria" />
+                  <Button fx:id="botonBuscar" mnemonicParsing="false" onAction="#buscar" text="Buscar" />
                </children>
             </HBox>
             <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" prefHeight="261.0" prefWidth="548.0" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                <content>
-                  <TableView minWidth="995.0" prefHeight="261.0" prefWidth="995.0">
+                  <TableView fx:id="tablaLibros" minWidth="995.0" prefHeight="261.0" prefWidth="995.0">
                      <columns>
-                        <TableColumn prefWidth="75.0" text="ID" />
-                        <TableColumn prefWidth="210.0" text="Título" />
-                        <TableColumn prefWidth="150.0" text="Autor" />
-                        <TableColumn prefWidth="75.0" text="Edicion " />
-                        <TableColumn prefWidth="80.0" text="Año" />
-                        <TableColumn prefWidth="80.0" text="Plantel" />
-                        <TableColumn prefWidth="150.0" text="Ejemplares totales" />
-                        <TableColumn prefWidth="75.0" text="Prestados" />
-                        <TableColumn prefWidth="100.0" text="Disponibles" />
+                        <TableColumn fx:id="columnaId" prefWidth="75.0" text="ID" />
+                        <TableColumn fx:id="columnaTitulo" prefWidth="210.0" text="Título" />
+                        <TableColumn fx:id="columnaAutor" prefWidth="150.0" text="Autor" />
+                        <TableColumn fx:id="columnaEdicion" prefWidth="75.0" text="Edicion " />
+                        <TableColumn fx:id="columnaAnio" prefWidth="80.0" text="Año" />
+                        <TableColumn fx:id="columnaLugar" prefWidth="80.0" text="Plantel" />
+                        <TableColumn fx:id="columnaEjemplaresTotales" prefWidth="150.0" text="Ejemplares totales" />
+                        <TableColumn fx:id="columnaPrestados" prefWidth="75.0" text="Prestados" />
+                        <TableColumn fx:id="columnaDisponibles" prefWidth="100.0" text="Disponibles" />
                      </columns>
                      <padding>
                         <Insets bottom="10.0" />

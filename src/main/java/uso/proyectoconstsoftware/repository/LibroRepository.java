@@ -7,7 +7,6 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class LibroRepository {
 
     private static final String COLUMNA_EJEMPLARES_TOTALES = "ejemplares_totales";
@@ -79,29 +78,16 @@ public class LibroRepository {
     }
 
     public List<Libro> buscarPorTitulo(String titulo) {
-        String sql = "SELECT id, titulo, autor, anio, edicion, lugar " +
-                    "FROM libros " +
-                    "WHERE titulo LIKE ?";
-
         List<Libro> libros = new ArrayList<>();
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-            PreparedStatement ps = conexion.prepareStatement(sql)) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE titulo LIKE ?")) {
 
             ps.setString(1, "%" + titulo + "%");
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Libro libro = new Libro(
-                            rs.getInt("id"),
-                            rs.getString("titulo"),
-                            rs.getString("autor"),
-                            rs.getString("anio"),
-                            rs.getString("edicion"),
-                            rs.getString("lugar")
-                    );
-
-                    libros.add(libro);
+                    libros.add(mapearLibro(rs));
                 }
             }
 
@@ -113,29 +99,16 @@ public class LibroRepository {
     }
 
     public List<Libro> buscarPorAutor(String autor) {
-        String sql = "SELECT id, titulo, autor, anio, edicion, lugar " +
-                    "FROM libros " +
-                    "WHERE autor LIKE ?";
-
         List<Libro> libros = new ArrayList<>();
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
-            PreparedStatement ps = conexion.prepareStatement(sql)) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE autor LIKE ?")) {
 
             ps.setString(1, "%" + autor + "%");
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Libro libro = new Libro(
-                            rs.getInt("id"),
-                            rs.getString("titulo"),
-                            rs.getString("autor"),
-                            rs.getString("anio"),
-                            rs.getString("edicion"),
-                            rs.getString("lugar")
-                    );
-
-                    libros.add(libro);
+                    libros.add(mapearLibro(rs));
                 }
             }
 

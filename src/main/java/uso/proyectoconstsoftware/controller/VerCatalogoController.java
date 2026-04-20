@@ -1,22 +1,132 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package uso.proyectoconstsoftware.controller;
 
-import javafx.event.ActionEvent;
+import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-/**
- *
- * @author juan
- */
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import uso.proyectoconstsoftware.model.Libro;
+import uso.proyectoconstsoftware.repository.LibroRepository;
+
 public class VerCatalogoController {
-     @FXML
+
+    private static final String CATEGORIA_ID = "ID";
+    private static final String CATEGORIA_TITULO = "Titulo";
+    private static final String CATEGORIA_AUTOR = "Autor";
+
+    private final LibroRepository libroRepository = new LibroRepository();
+
+    @FXML
     private ComboBox<String> comboCategoria;
 
     @FXML
+    private TextField campoBusqueda;
+
+    @FXML
+    private Button botonBuscar;
+
+    @FXML
+    private TableView<Libro> tablaLibros;
+
+    @FXML
+    private TableColumn<Libro, Integer> columnaId;
+
+    @FXML
+    private TableColumn<Libro, String> columnaTitulo;
+
+    @FXML
+    private TableColumn<Libro, String> columnaAutor;
+
+    @FXML
+    private TableColumn<Libro, String> columnaEdicion;
+
+    @FXML
+    private TableColumn<Libro, String> columnaAnio;
+
+    @FXML
+    private TableColumn<Libro, String> columnaLugar;
+
+    @FXML
+    private TableColumn<Libro, Integer> columnaEjemplaresTotales;
+
+    @FXML
+    private TableColumn<Libro, Integer> columnaPrestados;
+
+    @FXML
+    private TableColumn<Libro, Integer> columnaDisponibles;
+
+    @FXML
     public void initialize() {
-        comboCategoria.getItems().addAll("ID", "Titulo", "Autor");
+        comboCategoria.setItems(FXCollections.observableArrayList(CATEGORIA_ID, CATEGORIA_TITULO, CATEGORIA_AUTOR));
+        comboCategoria.getSelectionModel().select(CATEGORIA_TITULO);
+
+        columnaId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        columnaTitulo.setCellValueFactory(new PropertyValueFactory<>("titulo"));
+        columnaAutor.setCellValueFactory(new PropertyValueFactory<>("autor"));
+        columnaEdicion.setCellValueFactory(new PropertyValueFactory<>("edicion"));
+        columnaAnio.setCellValueFactory(new PropertyValueFactory<>("anio"));
+        columnaLugar.setCellValueFactory(new PropertyValueFactory<>("lugar"));
+        columnaEjemplaresTotales.setCellValueFactory(new PropertyValueFactory<>("ejemplaresTotales"));
+        columnaPrestados.setCellValueFactory(new PropertyValueFactory<>("prestados"));
+        columnaDisponibles.setCellValueFactory(new PropertyValueFactory<>("disponibles"));
+
+        botonBuscar.setOnAction(event -> buscar());
+        cargarCatalogo();
+    }
+
+    @FXML
+    private void buscar() {
+        String texto = campoBusqueda.getText();
+        if (texto == null || texto.isBlank()) {
+            cargarCatalogo();
+            return;
+        }
+
+        String criterio = texto.trim();
+        String categoria = comboCategoria.getValue();
+
+        try {
+            if (CATEGORIA_ID.equals(categoria)) {
+                buscarPorId(criterio);
+            } else if (CATEGORIA_AUTOR.equals(categoria)) {
+                actualizarTabla(libroRepository.buscarPorAutor(criterio));
+            } else {
+                actualizarTabla(libroRepository.buscarPorTitulo(criterio));
+            }
+        } catch (NumberFormatException e) {
+            mostrarError("Búsqueda inválida", "El ID debe ser un número.");
+        }
+    }
+
+    private void buscarPorId(String criterio) {
+        int id = Integer.parseInt(criterio);
+        Libro libro = libroRepository.buscarPorId(id);
+        if (libro == null) {
+            actualizarTabla(List.of());
+            return;
+        }
+
+        actualizarTabla(List.of(libro));
+    }
+
+    private void cargarCatalogo() {
+        actualizarTabla(libroRepository.listarTodos());
+    }
+
+    private void actualizarTabla(List<Libro> libros) {
+        tablaLibros.setItems(FXCollections.observableArrayList(libros));
+    }
+
+    private void mostrarError(String titulo, String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
     }
 }
