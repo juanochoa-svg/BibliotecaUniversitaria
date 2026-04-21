@@ -50,7 +50,7 @@ public class PaginaPrincipalController {
                 "Casa Libertad"
         );
 
-        imagen.fitWidthProperty().bind(cuadro1.widthProperty().subtract(16));
+        imagen.setFitWidth(148);
     }
 
     /**

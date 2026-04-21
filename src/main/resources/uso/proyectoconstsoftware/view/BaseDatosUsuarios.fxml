@@ -14,11 +14,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.BaseDatosUsuariosController">
+<AnchorPane prefHeight="577.0" prefWidth="740.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.BaseDatosUsuariosController">
    <children>
-      <VBox layoutX="14.0" layoutY="14.0" prefHeight="372.0" prefWidth="557.0" spacing="10.0" style="-fx-background-color: rgb(157,34,53);" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0">
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="372.0" prefWidth="557.0" spacing="10.0" style="-fx-background-color: #f5ebe0;" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0">
          <children>
-            <Label text="Base de datos de usuarios" textFill="WHITE">
+            <Label styleClass="section-title" text="Base de datos de usuarios" textFill="#336683">
                <font>
                   <Font name="Arial" size="18.0" />
                </font>
