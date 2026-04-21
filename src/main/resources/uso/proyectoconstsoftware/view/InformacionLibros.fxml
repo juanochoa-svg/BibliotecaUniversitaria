@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="577.0" prefWidth="740.0" styleClass="book-info-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.InformacionLibrosController">
+   <children>
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="549.0" prefWidth="712.0" spacing="14.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#regresarCatalogo" styleClass="secondary-button" text="Regresar" />
+                  <Label styleClass="section-title" text="Información del libro">
+                     <font>
+                        <Font name="Arial" size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox alignment="TOP_CENTER" prefWidth="185.0" spacing="12.0" styleClass="book-cover-panel">
+                     <children>
+                        <ImageView fx:id="imagenPortada" fitHeight="235.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
+                        <GridPane hgap="8.0" prefWidth="165.0" vgap="8.0">
+                           <children>
+                              <Label styleClass="book-info-muted" text="Total de ejemplares:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <Label fx:id="etiquetaTotalEjemplares" styleClass="book-info-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label styleClass="book-info-muted" text="Solo consulta:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <Label fx:id="etiquetaSoloConsulta" styleClass="book-info-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label styleClass="book-info-muted" text="Para préstamo:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                              <Label fx:id="etiquetaDisponiblesPrestamo" styleClass="book-info-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label styleClass="book-info-muted" text="Prestados:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                              <Label fx:id="etiquetaPrestados" styleClass="book-info-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label fx:id="etiquetaRetiradosTitulo" styleClass="book-info-muted" text="Retirados:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                              <Label fx:id="etiquetaRetirados" styleClass="book-info-value" text="0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                           </children>
+                           <columnConstraints>
+                              <ColumnConstraints />
+                              <ColumnConstraints />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                     </children>
+                     <padding>
+                        <Insets bottom="14.0" left="12.0" right="12.0" top="14.0" />
+                     </padding>
+                  </VBox>
+                  <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <GridPane hgap="12.0" styleClass="book-detail-panel" vgap="10.0">
+                           <children>
+                              <Label styleClass="book-field-label" text="Título:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <Label fx:id="etiquetaTitulo" maxWidth="430.0" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label styleClass="book-field-label" text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                              <Label fx:id="etiquetaAutor" maxWidth="430.0" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label styleClass="book-field-label" text="Año:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                              <Label fx:id="etiquetaAnio" styleClass="book-field-value" text="Sin información" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label styleClass="book-field-label" text="Edición:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                              <Label fx:id="etiquetaEdicion" styleClass="book-field-value" text="Sin información" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label styleClass="book-field-label" text="Lugar:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                              <Label fx:id="etiquetaLugar" styleClass="book-field-value" text="Sin información" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <Label styleClass="book-field-label" text="ID: " />
+                              <Label fx:id="etiquetaId" maxWidth="430.0" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" />
+                           </children>
+                           <padding>
+                              <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                           </padding>
+                           <columnConstraints>
+                              <ColumnConstraints />
+                              <ColumnConstraints />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                        <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="book-subtitle" text="Información de ejemplares" />
+                              <TableView fx:id="tablaEjemplares" prefHeight="304.0" prefWidth="479.0" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="columnaNumeroEjemplar" prefWidth="120.0" text="No. ejemplar" />
+                                    <TableColumn fx:id="columnaEstadoEjemplar" prefWidth="150.0" text="Estado" />
+                                    <TableColumn fx:id="columnaNotaEjemplar" prefWidth="238.0" text="Nota" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

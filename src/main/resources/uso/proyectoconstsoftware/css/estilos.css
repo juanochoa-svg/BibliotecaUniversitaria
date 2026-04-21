@@ -88,7 +88,7 @@
 }
 
 .success-button {
-    -fx-background-color: #8eba9d;
+    -fx-background-color: #669bbc;
 }
 
 .danger-button {
@@ -129,4 +129,76 @@
     -fx-background-color: #336683;
     -fx-border-color: #ffffff;
     -fx-border-width: 3;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.book-card-title {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.book-card-author {
+    -fx-text-fill: #f5ebe0;
+    -fx-font-size: 10px;
+}
+
+.pagination-button {
+    -fx-background-color: white;
+    -fx-border-color: #336683;
+    -fx-border-width: 1;
+    -fx-text-fill: #336683;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-font-size: 13px;
+    -fx-padding: 3 10 3 10;
+}
+
+.pagination-button-active {
+    -fx-background-color: #c1121f;
+    -fx-border-color: white;
+    -fx-border-width: 1;
+    -fx-text-fill: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-font-size: 13px;
+    -fx-padding: 3 10 3 10;
+}
+
+.book-info-root {
+    -fx-background-color: #f5ebe0;
+}
+
+.book-cover-panel,
+.book-detail-panel {
+    -fx-background-color: white;
+    -fx-border-color: #336683;
+    -fx-border-width: 2;
+}
+
+.book-field-label,
+.book-info-muted {
+    -fx-text-fill: #336683;
+    -fx-font-weight: bold;
+}
+
+.book-field-value {
+    -fx-text-fill: #1f2933;
+    -fx-font-size: 14px;
+}
+
+.book-info-value {
+    -fx-text-fill: #c1121f;
+    -fx-font-weight: bold;
+}
+
+.book-subtitle {
+    -fx-text-fill: #336683;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.secondary-button {
+    -fx-background-color: #669bbc;
 }

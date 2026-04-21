@@ -23,12 +23,12 @@
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Button fx:id="botonCerrarSesion" layoutX="790.0" layoutY="23.0" mnemonicParsing="false" onAction="#cerrarSesion" style="-fx-background-color: #c1121f;" text="Cerrar Sesión" textFill="WHITE">
+            <Button fx:id="botonCerrarSesion" layoutX="767.0" layoutY="23.0" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="31.0" prefWidth="144.0" style="-fx-background-color: #c1121f;" text="Cerrar Sesión" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <ImageView fitHeight="21.0" fitWidth="30.0" layoutX="894.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="21.0" fitWidth="30.0" layoutX="890.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/img.logout.png" />
                </image>

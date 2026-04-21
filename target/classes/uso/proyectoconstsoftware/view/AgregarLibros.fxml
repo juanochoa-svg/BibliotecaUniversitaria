@@ -10,11 +10,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.AgregarLibrosController">
+<AnchorPane id="AnchorPane" prefHeight="577.0" prefWidth="740.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.AgregarLibrosController">
    <children>
-      <VBox layoutX="14.0" layoutY="14.0" prefHeight="377.0" prefWidth="288.0" spacing="5.0" style="-fx-background-color: rgb(157,34,53);">
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="377.0" prefWidth="288.0" spacing="5.0" style="-fx-background-color: #f5ebe0;">
          <children>
-            <Label text="Añadir títulos" textFill="WHITE">
+            <Label styleClass="section-title" text="Añadir títulos" textFill="#336683">
                <font>
                   <Font name="Arial" size="18.0" />
                </font>
@@ -24,7 +24,7 @@
             </Label>
             <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="283.0">
                <children>
-                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Título:" textFill="WHITE">
+                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Título:" textFill="#336683">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
@@ -41,7 +41,7 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="283.0">
                <children>
-                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" prefHeight="16.0" prefWidth="42.0" text="Autor:" textFill="WHITE">
+                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" prefHeight="16.0" prefWidth="42.0" text="Autor:" textFill="#336683">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
@@ -58,7 +58,7 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="283.0">
                <children>
-                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Edición:" textFill="WHITE">
+                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Edición:" textFill="#336683">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
@@ -75,7 +75,7 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="283.0">
                <children>
-                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Lugar:" textFill="WHITE">
+                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Lugar:" textFill="#336683">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
@@ -92,7 +92,7 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="283.0">
                <children>
-                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Año:" textFill="WHITE">
+                  <Label alignment="CENTER_RIGHT" contentDisplay="BOTTOM" text="Año:" textFill="#336683">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>

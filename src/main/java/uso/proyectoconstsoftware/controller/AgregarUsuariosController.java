@@ -149,8 +149,8 @@ public class AgregarUsuariosController {
             UsuarioBiblioteca usuario = registroUsuarioService.registrarDesdeEstudiante(estudiante);
             mostrarInformacion(
                     "Estudiante agregado",
-                    "El estudiante con matricula " + usuario.getMatricula()
-                            + " quedo registrado en la base de biblioteca."
+                    "El estudiante con matrícula " + usuario.getMatricula()
+                            + " quedó registrado en la base de biblioteca."
             );
         } catch (IllegalArgumentException | IllegalStateException e) {
             mostrarAdvertencia("No fue posible agregar el estudiante", e.getMessage());

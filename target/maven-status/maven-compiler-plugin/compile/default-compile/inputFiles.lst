@@ -24,6 +24,7 @@
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/AgregarLibrosController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/ConexionBD.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/Sancion.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/InformacionLibrosController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/VerCatalogoController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/PaginaPrincipalController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java

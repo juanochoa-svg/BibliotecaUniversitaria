@@ -11,11 +11,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="505.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="577.0" prefWidth="740.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox layoutX="14.0" layoutY="14.0" prefHeight="472.0" prefWidth="452.0" spacing="8.0" style="-fx-background-color: rgb(157,34,53);">
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="472.0" prefWidth="452.0" spacing="8.0" style="-fx-background-color: #f5ebe0;">
          <children>
-            <Label text="Realizar préstamo" textFill="WHITE">
+            <Label styleClass="section-title" text="Realizar préstamo" textFill="#336683">
                <font>
                   <Font name="Arial" size="18.0" />
                </font>
@@ -45,47 +45,47 @@
                <children>
                   <VBox prefHeight="216.0" prefWidth="216.0" spacing="10.0">
                      <children>
-                        <Label text="Datos del usuario" textFill="WHITE">
+                        <Label styleClass="section-title" text="Datos del usuario" textFill="#336683">
                            <font>
                               <Font name="Arial" size="18.0" />
                            </font>
                         </Label>
-                        <Label text="ID:" textFill="WHITE">
+                        <Label styleClass="field-label" text="ID:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Nombre(s) :" textFill="WHITE">
+                        <Label styleClass="field-label" text="Nombre(s) :" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Apellido Paterno: " textFill="WHITE">
+                        <Label styleClass="field-label" text="Apellido Paterno: " textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Apellido Materno:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Apellido Materno:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Matrícula:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Matrícula:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Estado:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Estado:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Préstamos Activos: " textFill="WHITE">
+                        <Label styleClass="field-label" text="Préstamos Activos: " textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Sanción:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Sanción:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
@@ -94,42 +94,42 @@
                   </VBox>
                   <VBox prefHeight="86.0" prefWidth="222.0" spacing="10.0">
                      <children>
-                        <Label text="Datos del libro" textFill="WHITE">
+                        <Label styleClass="section-title" text="Datos del libro" textFill="#336683">
                            <font>
                               <Font name="Arial" size="18.0" />
                            </font>
                         </Label>
-                        <Label text="ID:" textFill="WHITE">
+                        <Label styleClass="field-label" text="ID:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Título:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Título:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Autor: " textFill="WHITE">
+                        <Label styleClass="field-label" text="Autor: " textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Edición:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Edición:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Año:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Año:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Lugar:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Lugar:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label text="Ejemplar:" textFill="WHITE">
+                        <Label styleClass="field-label" text="Ejemplar:" textFill="#336683">
                            <font>
                               <Font size="14.0" />
                            </font>

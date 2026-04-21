@@ -2,14 +2,20 @@ package uso.proyectoconstsoftware.controller;
 
 import java.util.List;
 import javafx.collections.FXCollections;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.StackPane;
 import uso.proyectoconstsoftware.model.Libro;
 import uso.proyectoconstsoftware.repository.LibroRepository;
 
@@ -18,6 +24,7 @@ public class VerCatalogoController {
     private static final String CATEGORIA_ID = "ID";
     private static final String CATEGORIA_TITULO = "Titulo";
     private static final String CATEGORIA_AUTOR = "Autor";
+    private static final String VISTA_INFORMACION_LIBROS = "/uso/proyectoconstsoftware/view/InformacionLibros.fxml";
 
     private final LibroRepository libroRepository = new LibroRepository();
 
@@ -76,7 +83,67 @@ public class VerCatalogoController {
         columnaDisponibles.setCellValueFactory(new PropertyValueFactory<>("disponibles"));
 
         botonBuscar.setOnAction(event -> buscar());
+        configurarMenuContextual();
         cargarCatalogo();
+    }
+
+    private void configurarMenuContextual() {
+        tablaLibros.setRowFactory(tabla -> {
+            TableRow<Libro> fila = new TableRow<>();
+            MenuItem opcionInformacion = new MenuItem("Ver información del libro");
+
+            opcionInformacion.setOnAction(event -> {
+                Libro libro = fila.getItem();
+                if (libro != null) {
+                    tablaLibros.getSelectionModel().select(libro);
+                    mostrarInformacionLibro(libro);
+                }
+            });
+
+            ContextMenu menu = new ContextMenu(opcionInformacion);
+            fila.contextMenuProperty().bind(
+                    javafx.beans.binding.Bindings.when(fila.emptyProperty())
+                            .then((ContextMenu) null)
+                            .otherwise(menu)
+            );
+
+            return fila;
+        });
+    }
+
+    private void mostrarInformacionLibro(Libro libro) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(VISTA_INFORMACION_LIBROS));
+            Parent vista = loader.load();
+            InformacionLibrosController controller = loader.getController();
+            StackPane contenedor = buscarContenedorVista();
+
+            controller.setContenedorVista(contenedor);
+            controller.mostrarLibro(libro);
+
+            if (contenedor != null) {
+                contenedor.getChildren().setAll(vista);
+            }
+        } catch (Exception e) {
+            mostrarError("No se pudo abrir la información", "Ocurrió un error al cargar la información del libro.");
+            e.printStackTrace();
+        }
+    }
+
+    private StackPane buscarContenedorVista() {
+        javafx.scene.Node nodo = tablaLibros;
+        while (nodo != null) {
+            if (nodo instanceof StackPane stackPane && "contenedorVista".equals(stackPane.getId())) {
+                return stackPane;
+            }
+            nodo = nodo.getParent();
+        }
+
+        if (tablaLibros.getScene() == null) {
+            return null;
+        }
+
+        return (StackPane) tablaLibros.getScene().lookup("#contenedorVista");
     }
 
     @FXML

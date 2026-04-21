@@ -1,25 +1,63 @@
 package uso.proyectoconstsoftware.controller;
 
 import java.io.IOException;
+import java.net.URL;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
+import uso.proyectoconstsoftware.model.Libro;
+import uso.proyectoconstsoftware.repository.LibroRepository;
 
 /**
  * Controla la página pública de consulta del catálogo.
  */
 public class PaginaPrincipalController {
 
+    private static final int LIBROS_POR_PAGINA = 8;
+    private static final int COLUMNAS = 4;
+    private static final String VISTA_INFORMACION_LIBROS = "/uso/proyectoconstsoftware/view/InformacionLibros.fxml";
+    private static final String RUTA_PORTADAS = "/uso/proyectoconstsoftware/images/portadas_catalogo/";
+    private static final String PORTADA_PREDETERMINADA = "/uso/proyectoconstsoftware/images/img.book.png";
+
+    private final LibroRepository libroRepository = new LibroRepository();
+    private final List<Libro> librosCatalogo = new ArrayList<>();
+    private final List<Libro> librosFiltrados = new ArrayList<>();
+
+    private int paginaActual;
+
     @FXML
     private StackPane cuadro1;
+
+    @FXML
+    private StackPane contenedorPrincipal;
+
+    @FXML
+    private GridPane catalogoGrid;
+
+    @FXML
+    private FlowPane paginacion;
 
     /**
      * Imagen decorativa principal de la portada.
@@ -34,37 +72,222 @@ public class PaginaPrincipalController {
     private ComboBox<String> menu2;
 
     @FXML
+    private ComboBox<String> comboAutor;
+
+    @FXML
+    private ComboBox<String> comboEstado;
+
+    @FXML
     private TextField barraTexto;
 
     /**
-     * Llena los menús y ajusta la imagen al ancho disponible.
+     * Llena los menús, carga el catálogo real y pinta la primera página.
      */
     @FXML
     public void initialize() {
-        menu1.getItems().addAll("Título", "Autor", "Tema");
-        menu2.getItems().addAll(
-                "San Lorenzo Tezonco",
-                "Cuautepec",
-                "Centro Histórico",
-                "Del Valle",
-                "Casa Libertad"
-        );
+        menu1.getItems().setAll("Título", "Autor");
+        menu1.getSelectionModel().select("Título");
+        menu2.getItems().setAll("Todas", "San Lorenzo Tezonco", "Cuautepec", "Centro Histórico", "Del Valle", "Casa Libertad");
+        menu2.getSelectionModel().select("Todas");
+        comboEstado.getItems().setAll("Todos", "Disponible", "No disponible");
+        comboEstado.getSelectionModel().select("Todos");
 
         imagen.setFitWidth(148);
+        cargarLibros();
+        configurarFiltros();
+        aplicarFiltros();
     }
 
-    /**
-     * Por ahora solo muestra en consola los filtros elegidos por el usuario.
-     */
+    private void cargarLibros() {
+        librosCatalogo.clear();
+        librosCatalogo.addAll(libroRepository.listarTodos());
+        comboAutor.getItems().setAll("Todos");
+        librosCatalogo.stream()
+                .map(Libro::getAutor)
+                .filter(autor -> autor != null && !autor.isBlank())
+                .distinct()
+                .sorted()
+                .forEach(comboAutor.getItems()::add);
+        comboAutor.getSelectionModel().select("Todos");
+    }
+
+    private void configurarFiltros() {
+        barraTexto.setOnAction(event -> buscar());
+        comboAutor.setOnAction(event -> aplicarFiltros());
+        comboEstado.setOnAction(event -> aplicarFiltros());
+        menu2.setOnAction(event -> aplicarFiltros());
+    }
+
     @FXML
     private void buscar() {
-        String texto = barraTexto.getText();
-        String criterio = menu1.getValue();
-        String biblioteca = menu2.getValue();
+        aplicarFiltros();
+    }
 
-        System.out.println("Buscar: " + texto);
-        System.out.println("Criterio: " + criterio);
-        System.out.println("Biblioteca: " + biblioteca);
+    private void aplicarFiltros() {
+        String texto = textoNormalizado(barraTexto.getText());
+        String criterio = menu1.getValue();
+        String autorSeleccionado = comboAutor.getValue();
+        String estadoSeleccionado = comboEstado.getValue();
+        String bibliotecaSeleccionada = menu2.getValue();
+
+        librosFiltrados.clear();
+        for (Libro libro : librosCatalogo) {
+            if (!coincideBusqueda(libro, criterio, texto)) {
+                continue;
+            }
+
+            if (autorSeleccionado != null && !"Todos".equals(autorSeleccionado) && !autorSeleccionado.equals(libro.getAutor())) {
+                continue;
+            }
+
+            if ("Disponible".equals(estadoSeleccionado) && libro.getDisponibles() <= 0) {
+                continue;
+            }
+
+            if ("No disponible".equals(estadoSeleccionado) && libro.getDisponibles() > 0) {
+                continue;
+            }
+
+            if (bibliotecaSeleccionada != null
+                    && !"Todas".equals(bibliotecaSeleccionada)
+                    && !textoNormalizado(libro.getLugar()).contains(textoNormalizado(bibliotecaSeleccionada))) {
+                continue;
+            }
+
+            librosFiltrados.add(libro);
+        }
+
+        paginaActual = 0;
+        mostrarPagina();
+    }
+
+    private boolean coincideBusqueda(Libro libro, String criterio, String texto) {
+        if (texto.isBlank()) {
+            return true;
+        }
+
+        if ("Autor".equals(criterio)) {
+            return textoNormalizado(libro.getAutor()).contains(texto);
+        }
+
+        return textoNormalizado(libro.getTitulo()).contains(texto);
+    }
+
+    private void mostrarPagina() {
+        catalogoGrid.getChildren().clear();
+
+        if (librosFiltrados.isEmpty()) {
+            Label mensaje = new Label("No se encontraron libros con esos filtros.");
+            mensaje.setStyle("-fx-text-fill: #336683; -fx-font-size: 16px; -fx-font-weight: bold;");
+            catalogoGrid.add(mensaje, 0, 0);
+            paginacion.getChildren().clear();
+            return;
+        }
+
+        int inicio = paginaActual * LIBROS_POR_PAGINA;
+        int fin = Math.min(inicio + LIBROS_POR_PAGINA, librosFiltrados.size());
+
+        for (int indice = inicio; indice < fin; indice++) {
+            Libro libro = librosFiltrados.get(indice);
+            int posicion = indice - inicio;
+            catalogoGrid.add(crearTarjetaLibro(libro), posicion % COLUMNAS, posicion / COLUMNAS);
+        }
+
+        actualizarPaginacion();
+    }
+
+    private VBox crearTarjetaLibro(Libro libro) {
+        ImageView portada = new ImageView(cargarPortada(libro));
+        portada.setFitHeight(106);
+        portada.setFitWidth(86);
+        portada.setPreserveRatio(true);
+        portada.setPickOnBounds(true);
+        StackPane marcoPortada = new StackPane(portada);
+        marcoPortada.setAlignment(Pos.CENTER);
+        marcoPortada.setPrefSize(104, 106);
+        marcoPortada.setMinSize(104, 106);
+        marcoPortada.setMaxSize(104, 106);
+
+        Label titulo = new Label(valor(libro.getTitulo()));
+        titulo.getStyleClass().add("book-card-title");
+        titulo.setWrapText(true);
+        titulo.setTextAlignment(TextAlignment.CENTER);
+        titulo.setAlignment(Pos.CENTER);
+        titulo.setMaxWidth(140);
+        titulo.setPrefHeight(34);
+
+        Label autor = new Label(valor(libro.getAutor()));
+        autor.getStyleClass().add("book-card-author");
+        autor.setWrapText(true);
+        autor.setTextAlignment(TextAlignment.CENTER);
+        autor.setAlignment(Pos.CENTER);
+        autor.setMaxWidth(140);
+        autor.setPrefHeight(24);
+
+        Button disponibilidad = new Button(String.format("Disponibles %d de %d", libro.getDisponibles(), libro.getEjemplaresTotales()));
+        disponibilidad.getStyleClass().add(libro.getDisponibles() > 0 ? "accent-button" : "danger-button");
+        disponibilidad.setPrefWidth(180);
+        disponibilidad.setPrefHeight(25);
+        //disponibilidad.setDisable(true);
+
+        Button detalles = new Button("Ver Detalles");
+        detalles.getStyleClass().add("accent-button");
+        detalles.setPrefWidth(180);
+        detalles.setPrefHeight(25);
+        detalles.setOnAction(event -> mostrarDetalles(libro));
+
+        Region separador = new Region();
+        VBox.setVgrow(separador, Priority.ALWAYS);
+
+        VBox tarjeta = new VBox(4, marcoPortada, titulo, autor, separador, disponibilidad, detalles);
+        tarjeta.getStyleClass().add("book-card");
+        tarjeta.setAlignment(Pos.TOP_CENTER);
+        tarjeta.setPrefSize(158, 218);
+        tarjeta.setMinSize(158, 218);
+        tarjeta.setMaxSize(158, 218);
+        tarjeta.setPadding(new Insets(8, 2, 8, 2));
+        GridPane.setHgrow(tarjeta, Priority.NEVER);
+        GridPane.setVgrow(tarjeta, Priority.NEVER);
+        return tarjeta;
+    }
+
+    private void actualizarPaginacion() {
+        paginacion.getChildren().clear();
+        int totalPaginas = (int) Math.ceil((double) librosFiltrados.size() / LIBROS_POR_PAGINA);
+
+        for (int pagina = 0; pagina < totalPaginas; pagina++) {
+            int paginaDestino = pagina;
+            Button boton = new Button(String.valueOf(pagina + 1));
+            boton.getStyleClass().add(pagina == paginaActual ? "pagination-button-active" : "pagination-button");
+            boton.setMinSize(42, 30);
+            boton.setPrefSize(42, 30);
+            boton.setOnAction(event -> {
+                paginaActual = paginaDestino;
+                mostrarPagina();
+            });
+            paginacion.getChildren().add(boton);
+        }
+    }
+
+    private void mostrarDetalles(Libro libro) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(VISTA_INFORMACION_LIBROS));
+            Parent vista = loader.load();
+            InformacionLibrosController controller = loader.getController();
+            Parent catalogo = contenedorPrincipal.getChildren().isEmpty() ? null : (Parent) contenedorPrincipal.getChildren().get(0);
+
+            controller.mostrarRetirados(false);
+            controller.setAccionRegresar(() -> {
+                if (catalogo != null) {
+                    contenedorPrincipal.getChildren().setAll(catalogo);
+                }
+                mostrarPagina();
+            });
+            controller.mostrarLibro(libro);
+            contenedorPrincipal.getChildren().setAll(vista);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -84,5 +307,75 @@ public class PaginaPrincipalController {
         stage.setMinWidth(760);
         stage.setTitle("Inicio de sesión");
         stage.show();
+    }
+
+    private Image cargarPortada(Libro libro) {
+        URL portada = buscarPortadaCatalogo(libro);
+        if (portada == null) {
+            portada = getClass().getResource(PORTADA_PREDETERMINADA);
+        }
+
+        return portada == null ? null : new Image(portada.toExternalForm());
+    }
+
+    private URL buscarPortadaCatalogo(Libro libro) {
+        if (libro.getId() <= 0) {
+            return null;
+        }
+
+        String nombrePortada = String.format("%03d-%s.jpg", libro.getId(), normalizarNombre(libro.getTitulo()));
+        URL recurso = getClass().getResource(RUTA_PORTADAS + nombrePortada);
+        if (recurso != null) {
+            return recurso;
+        }
+
+        String prefijo = String.format("%03d-", libro.getId());
+        URL directorio = getClass().getResource(RUTA_PORTADAS);
+        if (directorio == null || !"file".equals(directorio.getProtocol())) {
+            return null;
+        }
+
+        try {
+            java.nio.file.Path carpeta = java.nio.file.Path.of(directorio.toURI());
+            try (java.util.stream.Stream<java.nio.file.Path> archivos = java.nio.file.Files.list(carpeta)) {
+                return archivos
+                        .filter(archivo -> archivo.getFileName().toString().startsWith(prefijo))
+                        .findFirst()
+                        .map(archivo -> {
+                            try {
+                                return archivo.toUri().toURL();
+                            } catch (java.net.MalformedURLException e) {
+                                return null;
+                            }
+                        })
+                        .orElse(null);
+            }
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private String valor(String texto) {
+        return texto == null || texto.isBlank() ? "Sin información" : texto;
+    }
+
+    private String textoNormalizado(String texto) {
+        return Normalizer.normalize(texto == null ? "" : texto, Normalizer.Form.NFKD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase();
+    }
+
+    private String normalizarNombre(String texto) {
+        String normalizado = Normalizer.normalize(valor(texto), Normalizer.Form.NFKD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase()
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("(^-+|-+$)", "");
+
+        if (normalizado.length() > 90) {
+            return normalizado.substring(0, 90);
+        }
+
+        return normalizado.isBlank() ? "libro" : normalizado;
     }
 }
