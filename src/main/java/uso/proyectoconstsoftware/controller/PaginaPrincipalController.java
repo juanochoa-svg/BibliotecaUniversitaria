@@ -5,6 +5,8 @@ import java.net.URL;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -28,6 +30,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import uso.proyectoconstsoftware.model.Libro;
+import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
 import uso.proyectoconstsoftware.repository.LibroRepository;
 
 /**
@@ -36,14 +39,17 @@ import uso.proyectoconstsoftware.repository.LibroRepository;
 public class PaginaPrincipalController {
 
     private static final int LIBROS_POR_PAGINA = 8;
-    private static final int COLUMNAS = 4;
+    private static final int COLUMNAS_MAXIMAS = 4;
+    private static final double ANCHO_TARJETA = 168;
     private static final String VISTA_INFORMACION_LIBROS = "/uso/proyectoconstsoftware/view/InformacionLibros.fxml";
     private static final String RUTA_PORTADAS = "/uso/proyectoconstsoftware/images/portadas_catalogo/";
     private static final String PORTADA_PREDETERMINADA = "/uso/proyectoconstsoftware/images/img.book.png";
 
     private final LibroRepository libroRepository = new LibroRepository();
+    private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();
     private final List<Libro> librosCatalogo = new ArrayList<>();
     private final List<Libro> librosFiltrados = new ArrayList<>();
+    private Map<Integer, Set<String>> plantelesPorLibro = Map.of();
 
     private int paginaActual;
 
@@ -93,6 +99,12 @@ public class PaginaPrincipalController {
         comboEstado.getSelectionModel().select("Todos");
 
         imagen.setFitWidth(148);
+        catalogoGrid.setAlignment(Pos.TOP_CENTER);
+        catalogoGrid.widthProperty().addListener((observable, anterior, actual) -> {
+            if (!librosFiltrados.isEmpty()) {
+                mostrarPagina();
+            }
+        });
         cargarLibros();
         configurarFiltros();
         aplicarFiltros();
@@ -101,6 +113,7 @@ public class PaginaPrincipalController {
     private void cargarLibros() {
         librosCatalogo.clear();
         librosCatalogo.addAll(libroRepository.listarTodos());
+        plantelesPorLibro = ejemplarLibroRepository.listarPlantelesPorLibro();
         comboAutor.getItems().setAll("Todos");
         librosCatalogo.stream()
                 .map(Libro::getAutor)
@@ -150,7 +163,7 @@ public class PaginaPrincipalController {
 
             if (bibliotecaSeleccionada != null
                     && !"Todas".equals(bibliotecaSeleccionada)
-                    && !textoNormalizado(libro.getLugar()).contains(textoNormalizado(bibliotecaSeleccionada))) {
+                    && !libroEstaEnBiblioteca(libro, bibliotecaSeleccionada)) {
                 continue;
             }
 
@@ -173,6 +186,12 @@ public class PaginaPrincipalController {
         return textoNormalizado(libro.getTitulo()).contains(texto);
     }
 
+    private boolean libroEstaEnBiblioteca(Libro libro, String biblioteca) {
+        return plantelesPorLibro.getOrDefault(libro.getId(), Set.of())
+                .stream()
+                .anyMatch(plantel -> textoNormalizado(plantel).contains(textoNormalizado(biblioteca)));
+    }
+
     private void mostrarPagina() {
         catalogoGrid.getChildren().clear();
 
@@ -186,14 +205,21 @@ public class PaginaPrincipalController {
 
         int inicio = paginaActual * LIBROS_POR_PAGINA;
         int fin = Math.min(inicio + LIBROS_POR_PAGINA, librosFiltrados.size());
+        int columnas = calcularColumnasCatalogo();
 
         for (int indice = inicio; indice < fin; indice++) {
             Libro libro = librosFiltrados.get(indice);
             int posicion = indice - inicio;
-            catalogoGrid.add(crearTarjetaLibro(libro), posicion % COLUMNAS, posicion / COLUMNAS);
+            catalogoGrid.add(crearTarjetaLibro(libro), posicion % columnas, posicion / columnas);
         }
 
         actualizarPaginacion();
+    }
+
+    private int calcularColumnasCatalogo() {
+        double anchoDisponible = catalogoGrid.getWidth() > 0 ? catalogoGrid.getWidth() : catalogoGrid.getPrefWidth();
+        int columnas = (int) Math.floor(anchoDisponible / ANCHO_TARJETA);
+        return Math.max(1, Math.min(COLUMNAS_MAXIMAS, columnas));
     }
 
     private VBox crearTarjetaLibro(Libro libro) {

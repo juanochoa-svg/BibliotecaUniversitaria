@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
@@ -7,83 +8,89 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="657.0" prefWidth="938.0" style="-fx-background-color: #f5ebe0;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.IniciarSesionController">
-   <children>
-      <Pane prefHeight="657.0" prefWidth="262.0" style="-fx-background-color: #c1121f;">
+<BorderPane prefHeight="657.0" prefWidth="938.0" style="-fx-background-color: #f5ebe0;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.IniciarSesionController">
+   <left>
+      <VBox alignment="TOP_CENTER" minWidth="220.0" prefWidth="262.0" spacing="14.0" style="-fx-background-color: #c1121f;">
          <children>
-            <ImageView fitHeight="410.0" fitWidth="262.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="360.0" fitWidth="240.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/img.logo.jpeg" />
                </image>
             </ImageView>
-            <Label layoutX="84.0" layoutY="422.0" prefHeight="30.0" prefWidth="119.0" text="BIBLIOTECA" textFill="WHITE">
+            <Label text="BIBLIOTECA" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Label layoutX="98.0" layoutY="440.0" text="Bienvenido" textFill="WHITE">
+            <Label text="Bienvenido" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <ImageView fitHeight="75.0" fitWidth="119.0" layoutX="103.0" layoutY="465.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="75.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/img.import_contacts.png" />
                </image>
             </ImageView>
-            <Button layoutX="34.0" layoutY="584.0" mnemonicParsing="false" onAction="#volverVentana" prefHeight="36.0" prefWidth="196.0" styleClass="botones-laterales" text="Volver al inicio" textFill="WHITE" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#volverVentana" prefHeight="36.0" styleClass="botones-laterales" text="Volver al inicio" textFill="WHITE" />
          </children>
-      </Pane>
-      <Label layoutX="543.0" layoutY="183.0" text="Usuario o Correo:">
-         <font>
-            <Font name="System Bold" size="16.0" />
-         </font>
-      </Label>
-      <Label alignment="CENTER" layoutX="558.0" layoutY="292.0" prefHeight="26.0" prefWidth="102.0" text="Contraseña:">
-         <font>
-            <Font name="System Bold" size="16.0" />
-         </font>
-      </Label>
-      <TextField layoutX="365.0" layoutY="228.0" prefHeight="26.0" prefWidth="488.0" />
-      <PasswordField layoutX="365.0" layoutY="329.0" prefHeight="26.0" prefWidth="488.0" />
-      <ImageView fitHeight="26.0" fitWidth="53.0" layoutX="502.0" layoutY="183.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/img.person%20(2).png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="38.0" fitWidth="26.0" layoutX="815.0" layoutY="329.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/img.visibilityoff.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="26.0" fitWidth="46.0" layoutX="502.0" layoutY="292.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/img.lock.png" />
-         </image>
-      </ImageView>
-      <Button layoutX="365.0" layoutY="400.0" mnemonicParsing="false" onAction="#iniciarSesion" prefHeight="36.0" prefWidth="488.0" style="-fx-background-color: #c1121f;" text="Iniciar Sesión" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <ImageView fitHeight="26.0" fitWidth="51.0" layoutX="502.0" layoutY="405.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/img.login.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="26.0" fitWidth="84.0" layoutX="502.0" layoutY="475.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/img.lock.png" />
-         </image>
-      </ImageView>
-      <Hyperlink alignment="CENTER" layoutX="528.0" layoutY="475.0" prefHeight="26.0" prefWidth="214.0" text="¿Olvidaste tu contraseña?">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Hyperlink>
-   </children>
-</AnchorPane>
+         <padding>
+            <Insets bottom="28.0" left="18.0" right="18.0" top="18.0" />
+         </padding>
+      </VBox>
+   </left>
+   <center>
+      <VBox alignment="CENTER" maxWidth="560.0" spacing="18.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER" spacing="8.0">
+               <children>
+                  <ImageView fitHeight="26.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/img.person%20(2).png" />
+                     </image>
+                  </ImageView>
+                  <Label text="Usuario o Correo:">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <TextField maxWidth="1.7976931348623157E308" prefHeight="30.0" />
+            <HBox alignment="CENTER" spacing="8.0">
+               <children>
+                  <ImageView fitHeight="26.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/img.lock.png" />
+                     </image>
+                  </ImageView>
+                  <Label alignment="CENTER" text="Contraseña:">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <PasswordField maxWidth="1.7976931348623157E308" prefHeight="30.0" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#iniciarSesion" prefHeight="38.0" style="-fx-background-color: #c1121f;" text="Iniciar Sesión" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+            <Hyperlink alignment="CENTER" text="¿Olvidaste tu contraseña?">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Hyperlink>
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="34.0" right="34.0" top="30.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

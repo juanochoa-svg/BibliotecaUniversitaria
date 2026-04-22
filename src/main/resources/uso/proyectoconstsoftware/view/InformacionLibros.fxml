@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="577.0" prefWidth="740.0" styleClass="book-info-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.InformacionLibrosController">
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="577.0" prefWidth="740.0" styleClass="book-info-root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.InformacionLibrosController">
    <children>
       <VBox layoutX="14.0" layoutY="14.0" prefHeight="549.0" prefWidth="712.0" spacing="14.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0">
          <children>
@@ -30,7 +30,7 @@
             </HBox>
             <HBox spacing="18.0" VBox.vgrow="ALWAYS">
                <children>
-                  <VBox alignment="TOP_CENTER" prefWidth="185.0" spacing="12.0" styleClass="book-cover-panel">
+                  <VBox alignment="TOP_CENTER" minWidth="165.0" prefWidth="185.0" spacing="12.0" styleClass="book-cover-panel">
                      <children>
                         <ImageView fx:id="imagenPortada" fitHeight="235.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
                         <GridPane hgap="8.0" prefWidth="165.0" vgap="8.0">
@@ -48,7 +48,7 @@
                            </children>
                            <columnConstraints>
                               <ColumnConstraints />
-                              <ColumnConstraints />
+                              <ColumnConstraints hgrow="ALWAYS" />
                            </columnConstraints>
                            <rowConstraints>
                               <RowConstraints />
@@ -63,14 +63,14 @@
                         <Insets bottom="14.0" left="12.0" right="12.0" top="14.0" />
                      </padding>
                   </VBox>
-                  <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+                  <VBox minWidth="0.0" spacing="14.0" HBox.hgrow="ALWAYS">
                      <children>
                         <GridPane hgap="12.0" styleClass="book-detail-panel" vgap="10.0">
                            <children>
                               <Label styleClass="book-field-label" text="Título:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                              <Label fx:id="etiquetaTitulo" maxWidth="430.0" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label fx:id="etiquetaTitulo" maxWidth="1.7976931348623157E308" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                               <Label styleClass="book-field-label" text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                              <Label fx:id="etiquetaAutor" maxWidth="430.0" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label fx:id="etiquetaAutor" maxWidth="1.7976931348623157E308" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                               <Label styleClass="book-field-label" text="Año:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                               <Label fx:id="etiquetaAnio" styleClass="book-field-value" text="Sin información" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                               <Label styleClass="book-field-label" text="Edición:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
@@ -78,14 +78,14 @@
                               <Label styleClass="book-field-label" text="Lugar:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                               <Label fx:id="etiquetaLugar" styleClass="book-field-value" text="Sin información" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                               <Label styleClass="book-field-label" text="ID: " />
-                              <Label fx:id="etiquetaId" maxWidth="430.0" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" />
+                              <Label fx:id="etiquetaId" maxWidth="1.7976931348623157E308" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" />
                            </children>
                            <padding>
                               <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                            </padding>
                            <columnConstraints>
                               <ColumnConstraints />
-                              <ColumnConstraints />
+                              <ColumnConstraints hgrow="ALWAYS" />
                            </columnConstraints>
                            <rowConstraints>
                               <RowConstraints minHeight="10.0" prefHeight="30.0" />
@@ -99,11 +99,13 @@
                         <VBox spacing="8.0" VBox.vgrow="ALWAYS">
                            <children>
                               <Label styleClass="book-subtitle" text="Información de ejemplares" />
-                              <TableView fx:id="tablaEjemplares" prefHeight="304.0" prefWidth="479.0" VBox.vgrow="ALWAYS">
+                              <TableView fx:id="tablaEjemplares" editable="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="320.0" VBox.vgrow="ALWAYS">
                                  <columns>
-                                    <TableColumn fx:id="columnaNumeroEjemplar" prefWidth="120.0" text="No. ejemplar" />
-                                    <TableColumn fx:id="columnaEstadoEjemplar" prefWidth="150.0" text="Estado" />
-                                    <TableColumn fx:id="columnaNotaEjemplar" prefWidth="238.0" text="Nota" />
+                                    <TableColumn fx:id="columnaNumeroEjemplar" prefWidth="70.0" text="No." />
+                                    <TableColumn fx:id="columnaTipoEjemplar" prefWidth="100.0" text="Tipo" />
+                                    <TableColumn fx:id="columnaPlantelEjemplar" prefWidth="180.0" text="Plantel" />
+                                    <TableColumn fx:id="columnaEstadoEjemplar" prefWidth="110.0" text="Estado" />
+                                    <TableColumn fx:id="columnaNotaEjemplar" prefWidth="200.0" text="Nota" />
                                  </columns>
                               </TableView>
                            </children>

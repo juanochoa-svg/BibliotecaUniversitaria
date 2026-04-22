@@ -1,61 +1,72 @@
 package uso.proyectoconstsoftware.model;
 
 /**
- * Representa una copia fisica de un libro dentro del catalogo.
+ * Representa una copia fisica de un titulo dentro de una biblioteca.
  */
-public class EjemplarLibro extends Libro {
-    private int numEjemplar;
+public class EjemplarLibro {
+    private int id;
+    private int libroId;
+    private int numeroEjemplar;
+    private TipoEjemplar tipo;
     private EstadoLibro estado;
-
-    public EjemplarLibro(
-            String titulo,
-            String autor,
-            String anio,
-            String edicion,
-            String lugar,
-            EstadoLibro estado,
-            int numEjemplar) {
-        super(titulo, autor, anio, edicion, lugar);
-        this.estado = estado;
-        this.numEjemplar = numEjemplar;
-    }
+    private String plantel;
+    private String nota;
 
     public EjemplarLibro(
             int id,
-            String titulo,
-            String autor,
-            String anio,
-            String edicion,
-            String lugar,
+            int libroId,
+            int numeroEjemplar,
+            TipoEjemplar tipo,
             EstadoLibro estado,
-            int numEjemplar) {
-        super(id, titulo, autor, anio, edicion, lugar);
+            String plantel,
+            String nota) {
+        this.id = id;
+        this.libroId = libroId;
+        this.numeroEjemplar = numeroEjemplar;
+        this.tipo = tipo;
         this.estado = estado;
-        this.numEjemplar = numEjemplar;
+        this.plantel = plantel;
+        this.nota = nota;
     }
 
-    public int getNumEjemplar() {
-        return numEjemplar;
+    public int getId() {
+        return id;
     }
 
-    public void setNumEjemplar(int numEjemplar) {
-        this.numEjemplar = numEjemplar;
+    public int getLibroId() {
+        return libroId;
+    }
+
+    public int getNumeroEjemplar() {
+        return numeroEjemplar;
+    }
+
+    public TipoEjemplar getTipo() {
+        return tipo;
     }
 
     public EstadoLibro getEstado() {
         return estado;
     }
 
-    private void setEstado(EstadoLibro estado) {
-        this.estado = estado;
+    public String getPlantel() {
+        return plantel;
+    }
+
+    public String getNota() {
+        return nota;
     }
 
     public EstadoLibro registrarPrestamo() {
+        if (tipo != TipoEjemplar.PRESTAMO) {
+            throw new IllegalStateException("Solo los ejemplares de prestamo pueden prestarse.");
+        }
+
         if (estado != EstadoLibro.DISPONIBLE) {
             throw new IllegalStateException("Solo se puede prestar un ejemplar disponible.");
         }
 
-        setEstado(EstadoLibro.PRESTADO);
+        estado = EstadoLibro.PRESTADO;
         return getEstado();
     }
 
@@ -64,16 +75,16 @@ public class EjemplarLibro extends Libro {
             throw new IllegalStateException("Solo se puede devolver un ejemplar prestado.");
         }
 
-        setEstado(EstadoLibro.DISPONIBLE);
+        estado = EstadoLibro.DISPONIBLE;
         return getEstado();
     }
 
-    public EstadoLibro quitarLibro() {
+    public EstadoLibro retirar() {
         if (estado == EstadoLibro.PRESTADO) {
             throw new IllegalStateException("No se puede retirar un ejemplar prestado.");
         }
 
-        setEstado(EstadoLibro.NO_DISPONIBLE);
+        estado = EstadoLibro.NO_DISPONIBLE;
         return getEstado();
     }
 }

@@ -23,6 +23,7 @@ public class LibroRepository {
                 try (ResultSet rs = ps.getGeneratedKeys()) {
                     if (rs.next()) {
                         libro.setId(rs.getInt(1));
+                        EjemplarLibroRepository.generarEjemplaresParaLibro(conexion, libro.getId());
                     }
                 }
                 return true;
@@ -59,14 +60,16 @@ public class LibroRepository {
     }
 
     public Libro buscarPorId(int id) {
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE id = ?")) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            EjemplarLibroRepository.asegurarEstructuraYDatos(conexion);
 
-            ps.setInt(1, id);
+            try (PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE id = ?")) {
+                ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return mapearLibro(rs);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return mapearLibro(rs);
+                    }
                 }
             }
 
@@ -80,14 +83,16 @@ public class LibroRepository {
     public List<Libro> buscarPorTitulo(String titulo) {
         List<Libro> libros = new ArrayList<>();
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE titulo LIKE ?")) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            EjemplarLibroRepository.asegurarEstructuraYDatos(conexion);
 
-            ps.setString(1, "%" + titulo + "%");
+            try (PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE titulo LIKE ?")) {
+                ps.setString(1, "%" + titulo + "%");
 
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    libros.add(mapearLibro(rs));
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        libros.add(mapearLibro(rs));
+                    }
                 }
             }
 
@@ -101,14 +106,16 @@ public class LibroRepository {
     public List<Libro> buscarPorAutor(String autor) {
         List<Libro> libros = new ArrayList<>();
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE autor LIKE ?")) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            EjemplarLibroRepository.asegurarEstructuraYDatos(conexion);
 
-            ps.setString(1, "%" + autor + "%");
+            try (PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion) + " WHERE autor LIKE ?")) {
+                ps.setString(1, "%" + autor + "%");
 
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    libros.add(mapearLibro(rs));
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        libros.add(mapearLibro(rs));
+                    }
                 }
             }
 
@@ -122,12 +129,15 @@ public class LibroRepository {
     public List<Libro> listarTodos() {
         List<Libro> libros = new ArrayList<>();
 
-        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion));
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
+            EjemplarLibroRepository.asegurarEstructuraYDatos(conexion);
 
-            while (rs.next()) {
-                libros.add(mapearLibro(rs));
+            try (PreparedStatement ps = conexion.prepareStatement(sqlSelectLibros(conexion));
+                 ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    libros.add(mapearLibro(rs));
+                }
             }
 
         } catch (SQLException e) {
@@ -193,11 +203,44 @@ public class LibroRepository {
     }
 
     private String sqlSelectLibros(Connection conexion) throws SQLException {
-        if (tieneColumnasCatalogo(conexion)) {
-            return "SELECT id, titulo, autor, anio, edicion, lugar, ejemplares_totales, prestados, disponibles FROM libros";
+        if (EjemplarLibroRepository.existeTabla(conexion)) {
+            return """
+                    SELECT *
+                    FROM (
+                        SELECT
+                            l.id,
+                            l.titulo,
+                            l.autor,
+                            l.anio,
+                            l.edicion,
+                            l.lugar,
+                            COALESCE(COUNT(e.id), 0)::int AS ejemplares_totales,
+                            COALESCE(COUNT(e.id) FILTER (WHERE e.estado = 'PRESTADO'), 0)::int AS prestados,
+                            COALESCE(COUNT(e.id) FILTER (WHERE e.tipo = 'PRESTAMO' AND e.estado = 'DISPONIBLE'), 0)::int AS disponibles
+                        FROM libros l
+                        LEFT JOIN ejemplares_libro e ON e.libro_id = l.id
+                        GROUP BY l.id, l.titulo, l.autor, l.anio, l.edicion, l.lugar
+                    ) catalogo
+                    """;
         }
 
-        return "SELECT id, titulo, autor, anio, edicion, lugar, 1 AS ejemplares_totales, 0 AS prestados, 1 AS disponibles FROM libros";
+        if (tieneColumnasCatalogo(conexion)) {
+            return """
+                    SELECT *
+                    FROM (
+                        SELECT id, titulo, autor, anio, edicion, lugar, ejemplares_totales, prestados, disponibles
+                        FROM libros
+                    ) catalogo
+                    """;
+        }
+
+        return """
+                SELECT *
+                FROM (
+                    SELECT id, titulo, autor, anio, edicion, lugar, 1 AS ejemplares_totales, 0 AS prestados, 1 AS disponibles
+                    FROM libros
+                ) catalogo
+                """;
     }
 
     private Libro mapearLibro(ResultSet rs) throws SQLException {

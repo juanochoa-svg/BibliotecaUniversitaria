@@ -11,8 +11,10 @@
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/biblioteca/UsuarioRepository.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/Navegador.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/EjemplarLibroRepository.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/EstadoSancion.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/PrestamoService.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/TipoEjemplar.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/PrestamoRepository.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/EjemplarLibro.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/biblioteca/UsuarioBiblioteca.java

@@ -3,6 +3,7 @@ package uso.proyectoconstsoftware.controller;
 import java.io.IOException;
 import java.net.URL;
 import java.text.Normalizer;
+import java.util.List;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -15,13 +16,19 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import uso.proyectoconstsoftware.model.EjemplarLibro;
+import uso.proyectoconstsoftware.model.EstadoLibro;
 import uso.proyectoconstsoftware.model.Libro;
+import uso.proyectoconstsoftware.model.TipoEjemplar;
+import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
 
 public class InformacionLibrosController {
 
     private static final String VISTA_CATALOGO = "/uso/proyectoconstsoftware/view/VerCatalogo.fxml";
     private static final String RUTA_PORTADAS = "/uso/proyectoconstsoftware/images/portadas_catalogo/";
     private static final String PORTADA_PREDETERMINADA = "/uso/proyectoconstsoftware/images/img.book.png";
+
+    private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();
 
     private StackPane contenedorVista;
     private Runnable accionRegresar;
@@ -72,6 +79,12 @@ public class InformacionLibrosController {
     private TableColumn<EjemplarFila, String> columnaNumeroEjemplar;
 
     @FXML
+    private TableColumn<EjemplarFila, String> columnaTipoEjemplar;
+
+    @FXML
+    private TableColumn<EjemplarFila, String> columnaPlantelEjemplar;
+
+    @FXML
     private TableColumn<EjemplarFila, String> columnaEstadoEjemplar;
 
     @FXML
@@ -80,6 +93,8 @@ public class InformacionLibrosController {
     @FXML
     public void initialize() {
         columnaNumeroEjemplar.setCellValueFactory(new PropertyValueFactory<>("numero"));
+        columnaTipoEjemplar.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        columnaPlantelEjemplar.setCellValueFactory(new PropertyValueFactory<>("plantel"));
         columnaEstadoEjemplar.setCellValueFactory(new PropertyValueFactory<>("estado"));
         columnaNotaEjemplar.setCellValueFactory(new PropertyValueFactory<>("nota"));
     }
@@ -107,18 +122,30 @@ public class InformacionLibrosController {
         etiquetaEdicion.setText(valor(libro.getEdicion()));
         etiquetaLugar.setText(valor(libro.getLugar()));
 
-        int ejemplaresTotales = Math.max(libro.getEjemplaresTotales(), 0);
-        int prestados = Math.max(libro.getPrestados(), 0);
-        int disponibles = Math.max(libro.getDisponibles(), 0);
-        int retirados = Math.max(ejemplaresTotales - prestados - disponibles, 0);
+        List<EjemplarLibro> ejemplares = ejemplarLibroRepository.listarPorLibroId(libro.getId());
+        int ejemplaresTotales = ejemplares.size();
+        long soloConsulta = ejemplares.stream()
+                .filter(ejemplar -> ejemplar.getTipo() == TipoEjemplar.CONSULTA)
+                .filter(ejemplar -> ejemplar.getEstado() == EstadoLibro.DISPONIBLE)
+                .count();
+        long prestados = ejemplares.stream()
+                .filter(ejemplar -> ejemplar.getEstado() == EstadoLibro.PRESTADO)
+                .count();
+        long disponibles = ejemplares.stream()
+                .filter(ejemplar -> ejemplar.getTipo() == TipoEjemplar.PRESTAMO)
+                .filter(ejemplar -> ejemplar.getEstado() == EstadoLibro.DISPONIBLE)
+                .count();
+        long retirados = ejemplares.stream()
+                .filter(ejemplar -> ejemplar.getEstado() == EstadoLibro.NO_DISPONIBLE)
+                .count();
 
         etiquetaTotalEjemplares.setText(String.valueOf(ejemplaresTotales));
-        etiquetaSoloConsulta.setText("0");
+        etiquetaSoloConsulta.setText(String.valueOf(soloConsulta));
         etiquetaDisponiblesPrestamo.setText(String.valueOf(disponibles));
         etiquetaPrestados.setText(String.valueOf(prestados));
         etiquetaRetirados.setText(String.valueOf(retirados));
 
-        tablaEjemplares.setItems(FXCollections.observableArrayList(crearFilasEjemplares(ejemplaresTotales, disponibles, prestados)));
+        tablaEjemplares.setItems(FXCollections.observableArrayList(crearFilasEjemplares(ejemplares)));
         imagenPortada.setImage(cargarPortada(libro));
     }
 
@@ -141,29 +168,16 @@ public class InformacionLibrosController {
         }
     }
 
-    private EjemplarFila[] crearFilasEjemplares(int ejemplaresTotales, int disponibles, int prestados) {
-        EjemplarFila[] filas = new EjemplarFila[ejemplaresTotales];
-
-        for (int i = 0; i < ejemplaresTotales; i++) {
-            int numero = i + 1;
-            String estado;
-            String nota;
-
-            if (numero <= prestados) {
-                estado = "Prestado";
-                nota = "En préstamo";
-            } else if (numero <= prestados + disponibles) {
-                estado = "Disponible";
-                nota = "Préstamo disponible";
-            } else {
-                estado = "Retirado";
-                nota = "No disponible";
-            }
-
-            filas[i] = new EjemplarFila(String.valueOf(numero), estado, nota);
-        }
-
-        return filas;
+    private List<EjemplarFila> crearFilasEjemplares(List<EjemplarLibro> ejemplares) {
+        return ejemplares.stream()
+                .map(ejemplar -> new EjemplarFila(
+                        String.valueOf(ejemplar.getNumeroEjemplar()),
+                        textoTipo(ejemplar.getTipo()),
+                        valor(ejemplar.getPlantel()),
+                        textoEstado(ejemplar.getEstado()),
+                        valor(ejemplar.getNota())
+                ))
+                .toList();
     }
 
     private Image cargarPortada(Libro libro) {
@@ -216,6 +230,26 @@ public class InformacionLibrosController {
         return texto == null || texto.isBlank() ? "Sin información" : texto;
     }
 
+    private String textoTipo(TipoEjemplar tipo) {
+        if (tipo == TipoEjemplar.CONSULTA) {
+            return "Consulta";
+        }
+
+        return "Préstamo";
+    }
+
+    private String textoEstado(EstadoLibro estado) {
+        if (estado == EstadoLibro.PRESTADO) {
+            return "Prestado";
+        }
+
+        if (estado == EstadoLibro.NO_DISPONIBLE) {
+            return "Retirado";
+        }
+
+        return "Disponible";
+    }
+
     private String normalizarNombre(String texto) {
         String normalizado = Normalizer.normalize(valor(texto), Normalizer.Form.NFKD)
                 .replaceAll("\\p{M}", "")
@@ -232,17 +266,29 @@ public class InformacionLibrosController {
 
     public static class EjemplarFila {
         private final SimpleStringProperty numero;
+        private final SimpleStringProperty tipo;
+        private final SimpleStringProperty plantel;
         private final SimpleStringProperty estado;
         private final SimpleStringProperty nota;
 
-        public EjemplarFila(String numero, String estado, String nota) {
+        public EjemplarFila(String numero, String tipo, String plantel, String estado, String nota) {
             this.numero = new SimpleStringProperty(numero);
+            this.tipo = new SimpleStringProperty(tipo);
+            this.plantel = new SimpleStringProperty(plantel);
             this.estado = new SimpleStringProperty(estado);
             this.nota = new SimpleStringProperty(nota);
         }
 
         public String getNumero() {
             return numero.get();
+        }
+
+        public String getTipo() {
+            return tipo.get();
+        }
+
+        public String getPlantel() {
+            return plantel.get();
         }
 
         public String getEstado() {

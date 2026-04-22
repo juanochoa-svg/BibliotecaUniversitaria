@@ -13,10 +13,12 @@ uso/proyectoconstsoftware/model/Sancion.class
 uso/proyectoconstsoftware/controller/BaseDatosUsuariosController$UsuarioRegistradoFila.class
 uso/proyectoconstsoftware/model/EstadoLibro.class
 uso/proyectoconstsoftware/model/biblioteca/UsuarioBiblioteca.class
+uso/proyectoconstsoftware/model/TipoEjemplar.class
 uso/proyectoconstsoftware/controller/VerCatalogoController.class
 uso/proyectoconstsoftware/controller/InformacionLibrosController$EjemplarFila.class
 uso/proyectoconstsoftware/repository/SancionRepository.class
 uso/proyectoconstsoftware/controller/IniciarSesionController.class
+uso/proyectoconstsoftware/repository/EjemplarLibroRepository.class
 uso/proyectoconstsoftware/model/EjemplarLibro.class
 uso/proyectoconstsoftware/repository/LibroRepository.class
 uso/proyectoconstsoftware/util/ConexionBibliotecaBD.class

@@ -7,32 +7,33 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="577.0" prefWidth="740.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="577.0" prefWidth="740.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox layoutX="14.0" layoutY="14.0" prefHeight="472.0" prefWidth="452.0" spacing="8.0" style="-fx-background-color: #f5ebe0;">
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="472.0" prefWidth="452.0" spacing="10.0" style="-fx-background-color: #f5ebe0;" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0">
          <children>
             <Label styleClass="section-title" text="Realizar préstamo" textFill="#336683">
                <font>
                   <Font name="Arial" size="18.0" />
                </font>
             </Label>
-            <HBox prefHeight="41.0" prefWidth="316.0" spacing="8.0">
+            <FlowPane hgap="8.0" vgap="8.0">
                <children>
-                  <TextField maxWidth="-Infinity" prefHeight="26.0" prefWidth="228.0" promptText="Matrícula del usuario" />
+                  <TextField prefHeight="26.0" prefWidth="228.0" promptText="Matrícula del usuario" />
                   <Button mnemonicParsing="false" text="Buscar" />
                </children>
-            </HBox>
-            <HBox prefHeight="51.0" prefWidth="316.0" spacing="8.0">
+            </FlowPane>
+            <FlowPane hgap="8.0" vgap="8.0">
                <children>
                   <TextField prefHeight="26.0" prefWidth="129.0" promptText="ID libro" />
                   <TextField prefHeight="26.0" prefWidth="86.0" promptText="Ejemplar" />
                   <Button mnemonicParsing="false" text="Buscar" />
                </children>
-            </HBox>
+            </FlowPane>
             <HBox alignment="CENTER_RIGHT">
                <children>
                   <Button mnemonicParsing="false" text="Registrar préstamo">
@@ -41,9 +42,9 @@
                      </HBox.margin></Button>
                </children>
             </HBox>
-            <HBox prefHeight="256.0" prefWidth="428.0">
+            <HBox maxWidth="1.7976931348623157E308" prefHeight="256.0" prefWidth="428.0" spacing="18.0" VBox.vgrow="ALWAYS">
                <children>
-                  <VBox prefHeight="216.0" prefWidth="216.0" spacing="10.0">
+                  <VBox maxWidth="1.7976931348623157E308" prefHeight="216.0" prefWidth="216.0" spacing="10.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="section-title" text="Datos del usuario" textFill="#336683">
                            <font>
@@ -92,7 +93,7 @@
                         </Label>
                      </children>
                   </VBox>
-                  <VBox prefHeight="86.0" prefWidth="222.0" spacing="10.0">
+                  <VBox maxWidth="1.7976931348623157E308" prefHeight="86.0" prefWidth="222.0" spacing="10.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="section-title" text="Datos del libro" textFill="#336683">
                            <font>

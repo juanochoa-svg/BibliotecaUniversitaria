@@ -46,6 +46,8 @@ public class Navegador {
 
             stage.setTitle(titulo);
             stage.setScene(escena);
+            stage.setMinWidth(760);
+            stage.setMinHeight(560);
             stage.show();
 
         } catch (IOException e) {
@@ -75,6 +77,8 @@ public class Navegador {
 
             stage.setTitle(titulo);
             stage.setScene(escena);
+            stage.setMinWidth(760);
+            stage.setMinHeight(560);
             stage.show();
 
         } catch (IOException e) {
