@@ -1,7 +1,6 @@
 package uso.proyectoconstsoftware.repository.biblioteca;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -19,8 +18,8 @@ public class UsuarioRepository {
 
     public UsuarioBiblioteca guardar(UsuarioBiblioteca usuario) {
         String sql = """
-                INSERT INTO usuarios_biblioteca (estudiante_id_universidad, matricula, activo, fecha_registro)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO usuarios_biblioteca (estudiante_id_universidad, matricula)
+                VALUES (?, ?)
                 """;
 
         try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
@@ -30,8 +29,6 @@ public class UsuarioRepository {
 
                 ps.setInt(1, usuario.getIdEstudianteUniversidad());
                 ps.setString(2, usuario.getMatricula());
-                ps.setBoolean(3, usuario.isActivo());
-                ps.setDate(4, Date.valueOf(usuario.getFechaRegistro()));
 
                 int filas = ps.executeUpdate();
                 if (filas == 0) {
@@ -43,9 +40,7 @@ public class UsuarioRepository {
                         return new UsuarioBiblioteca(
                                 rs.getInt(1),
                                 usuario.getIdEstudianteUniversidad(),
-                                usuario.getMatricula(),
-                                usuario.isActivo(),
-                                usuario.getFechaRegistro()
+                                usuario.getMatricula()
                         );
                     }
                 }
@@ -178,9 +173,7 @@ public class UsuarioRepository {
         return new UsuarioBiblioteca(
                 rs.getInt("id"),
                 rs.getInt("estudiante_id_universidad"),
-                rs.getString("matricula"),
-                rs.getBoolean("activo"),
-                rs.getDate("fecha_registro").toLocalDate()
+                rs.getString("matricula")
         );
     }
 }

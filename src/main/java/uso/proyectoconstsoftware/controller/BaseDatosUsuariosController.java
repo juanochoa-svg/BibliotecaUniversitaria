@@ -139,7 +139,7 @@ public class BaseDatosUsuariosController {
                 usuario.getIdUsuarioBiblioteca(),
                 nombre,
                 usuario.getMatricula(),
-                usuario.isActivo() ? "Activo" : "Inactivo",
+                "Activo",
                 0,
                 0,
                 "Sin sanción"

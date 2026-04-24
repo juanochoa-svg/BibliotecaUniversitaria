@@ -1,6 +1,5 @@
 package uso.proyectoconstsoftware.service;
 
-import java.time.LocalDate;
 import java.util.List;
 import uso.proyectoconstsoftware.model.biblioteca.UsuarioBiblioteca;
 import uso.proyectoconstsoftware.model.universidad.EstudianteUniversidad;
@@ -58,9 +57,7 @@ public class RegistroUsuarioService {
         UsuarioBiblioteca usuario = new UsuarioBiblioteca(
                 0,
                 estudiante.getIdEstudianteUniversidad(),
-                estudiante.getMatricula(),
-                true,
-                LocalDate.now()
+                estudiante.getMatricula()
         );
 
         return usuarioRepository.guardar(usuario);
