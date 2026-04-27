@@ -1,14 +1,17 @@
 package uso.proyectoconstsoftware.model;
 
+import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
+import uso.proyectoconstsoftware.model.estados.EstadoLibro;
+
 /**
  * Representa una copia fisica de un titulo dentro de una biblioteca.
  */
 public class EjemplarLibro {
-    private int id;
-    private int libroId;
+    private int id; //Identifica al ejemplar físico 
+    private int libroId; //Identifica a qué título pertenece ese ejemplar
     private int numeroEjemplar;
-    private TipoEjemplar tipo;
-    private EstadoLibro estado;
+    private TipoEjemplar tipo; //De consulta o de préstamo
+    private EstadoLibro estado; //Prestado, Disponible, No disponible
     private String plantel;
     private String nota;
 
@@ -59,11 +62,11 @@ public class EjemplarLibro {
 
     public EstadoLibro registrarPrestamo() {
         if (tipo != TipoEjemplar.PRESTAMO) {
-            throw new IllegalStateException("Solo los ejemplares de prestamo pueden prestarse.");
+            throw new IllegalStateException("Ejemplar de consulta. No disponible para préstamo.");
         }
 
         if (estado != EstadoLibro.DISPONIBLE) {
-            throw new IllegalStateException("Solo se puede prestar un ejemplar disponible.");
+            throw new IllegalStateException("Ejemplar no disponible.");
         }
 
         estado = EstadoLibro.PRESTADO;
@@ -72,7 +75,7 @@ public class EjemplarLibro {
 
     public EstadoLibro registrarDevolucion() {
         if (estado != EstadoLibro.PRESTADO) {
-            throw new IllegalStateException("Solo se puede devolver un ejemplar prestado.");
+            throw new IllegalStateException("Este ejemplar no ha sido prestado.");
         }
 
         estado = EstadoLibro.DISPONIBLE;
@@ -81,10 +84,11 @@ public class EjemplarLibro {
 
     public EstadoLibro retirar() {
         if (estado == EstadoLibro.PRESTADO) {
-            throw new IllegalStateException("No se puede retirar un ejemplar prestado.");
+            throw new IllegalStateException("Ejemplar en préstamo. No se puede retirar.");
         }
 
         estado = EstadoLibro.NO_DISPONIBLE;
+        nota = "Ejemplar retirado.";
         return getEstado();
     }
 }

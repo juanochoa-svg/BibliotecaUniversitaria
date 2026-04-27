@@ -6,7 +6,35 @@ import uso.proyectoconstsoftware.repository.LibroRepository;
 import java.util.List;
 
 public class LibroService {
+    
+    private final LibroRepository libroRepository = new LibroRepository();
 
+    
+    
+    public boolean registrarLibro(
+              String titulo,
+              String autor,
+              String anio,
+              String edicion,
+              String lugar,
+              String rutaPortada
+    ){
+        if (titulo == null || titulo.isBlank()) {
+              throw new IllegalArgumentException("El título es obligatorio.");
+          }
+
+          if (autor == null || autor.isBlank()) {
+              throw new IllegalArgumentException("El autor es obligatorio.");
+          }
+
+          Libro libro = new Libro(titulo, autor, anio, edicion, lugar);
+          libro.setRutaPortada(rutaPortada);
+          return libroRepository.guardarLibro(libro);
+    }
+    
+    
+    
+/*
     private final LibroRepository libroRepository;
 
     public LibroService() {
@@ -17,19 +45,15 @@ public class LibroService {
         this.libroRepository = libroRepository;
     }
 
-    public boolean registrarLibro(String titulo, String autor, String anio, String edicion, String lugar) {
-        return registrarLibro(titulo, autor, anio, edicion, lugar, 1, 0, 1);
-    }
+    
 
     public boolean registrarLibro(
             String titulo,
             String autor,
             String anio,
             String edicion,
-            String lugar,
-            int ejemplaresTotales,
-            int prestados,
-            int disponibles) {
+            String lugar
+            ) {
         if (titulo == null || titulo.isBlank()) {
             return false;
         }
@@ -38,11 +62,7 @@ public class LibroService {
             return false;
         }
 
-        if (!conteosValidos(ejemplaresTotales, prestados, disponibles)) {
-            return false;
-        }
-
-        Libro libro = new Libro(titulo, autor, anio, edicion, lugar, ejemplaresTotales, prestados, disponibles);
+        Libro libro = new Libro(titulo, autor, anio, edicion, lugar);
         return libroRepository.guardar(libro);
     }
 
@@ -58,9 +78,7 @@ public class LibroService {
         return libroRepository.listarTodos();
     }
 
-    public boolean actualizarLibro(int id, String titulo, String autor, String anio, String edicion, String lugar) {
-        return actualizarLibro(id, titulo, autor, anio, edicion, lugar, 1, 0, 1);
-    }
+    
 
     public boolean actualizarLibro(
             int id,
@@ -68,10 +86,7 @@ public class LibroService {
             String autor,
             String anio,
             String edicion,
-            String lugar,
-            int ejemplaresTotales,
-            int prestados,
-            int disponibles) {
+            String lugar) {
         if (id <= 0) {
             return false;
         }
@@ -84,11 +99,7 @@ public class LibroService {
             return false;
         }
 
-        if (!conteosValidos(ejemplaresTotales, prestados, disponibles)) {
-            return false;
-        }
-
-        Libro libro = new Libro(id, titulo, autor, anio, edicion, lugar, ejemplaresTotales, prestados, disponibles);
+        Libro libro = new Libro(id, titulo, autor, anio, edicion, lugar);
         return libroRepository.actualizar(libro);
     }
 
@@ -99,12 +110,5 @@ public class LibroService {
 
         return libroRepository.eliminar(id);
     }
-
-    private boolean conteosValidos(int ejemplaresTotales, int prestados, int disponibles) {
-        if (ejemplaresTotales < 0 || prestados < 0 || disponibles < 0) {
-            return false;
-        }
-
-        return prestados + disponibles == ejemplaresTotales;
-    }
+*/
 }

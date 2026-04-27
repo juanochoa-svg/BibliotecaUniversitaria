@@ -1,4 +1,4 @@
-package uso.proyectoconstsoftware.model.biblioteca;
+package uso.proyectoconstsoftware.model;
 
 import java.util.ArrayList;
 import uso.proyectoconstsoftware.model.Prestamo;

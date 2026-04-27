@@ -11,14 +11,10 @@ public class ConexionBD {
 
     // El archivo en resources permite definir una configuración local por defecto.
     private static final String ARCHIVO_CONFIGURACION = "database.properties";
-    private static final String URL_POR_DEFECTO = "jdbc:postgresql://localhost:5432/libros";
     private static final Properties PROPIEDADES = cargarPropiedades();
 
+    // Evita crear objetos de esta clase.
     private ConexionBD() {
-    }
-
-    public static Connection obtenerConexion() throws SQLException {
-        return obtenerConexion("db.url", "DB_URL", "db.user", "DB_USER", "db.password", "DB_PASSWORD", URL_POR_DEFECTO);
     }
 
     public static Connection obtenerConexion(
@@ -51,7 +47,7 @@ public class ConexionBD {
     private static Properties cargarPropiedades() {
         Properties propiedades = new Properties();
 
-        // Si el archivo no existe, la clase sigue funcionando con variables de entorno o system properties.
+        // Si el archivo no existe, la clase sigue funcionando con variables de entorno o propiedades del sistema.
         try (InputStream input = ConexionBD.class.getClassLoader().getResourceAsStream(ARCHIVO_CONFIGURACION)) {
             if (input != null) {
                 propiedades.load(input);
@@ -79,6 +75,7 @@ public class ConexionBD {
             return valorArchivo;
         }
 
+        // Si no encuentra valores configurados, se devuelve el valor por defecto.
         return valorPorDefecto;
     }
 }

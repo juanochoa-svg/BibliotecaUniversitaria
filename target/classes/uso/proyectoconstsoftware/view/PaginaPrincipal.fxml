@@ -63,10 +63,7 @@
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="36.0" styleClass="botones-laterales" text="Inicio" textFill="WHITE" />
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="36.0" styleClass="botones-laterales" text="Favoritos" textFill="WHITE" />
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="36.0" styleClass="botones-laterales" text="Mis Préstamos" textFill="WHITE" />
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cambiarVentana" prefHeight="36.0" styleClass="botones-laterales" text="Administrador" textFill="WHITE" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#cambiarVentana" prefHeight="36.0" styleClass="botones-laterales" text="Iniciar sesión" textFill="WHITE" />
             <ImageView fitHeight="89.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/img.logof.png.png" />

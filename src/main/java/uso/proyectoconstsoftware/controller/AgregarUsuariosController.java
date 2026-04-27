@@ -15,7 +15,7 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import uso.proyectoconstsoftware.model.biblioteca.UsuarioBiblioteca;
+import uso.proyectoconstsoftware.model.UsuarioBiblioteca;
 import uso.proyectoconstsoftware.model.universidad.EstudianteUniversidad;
 import uso.proyectoconstsoftware.repository.universidad.EstudianteRepository;
 import uso.proyectoconstsoftware.service.RegistroUsuarioService;

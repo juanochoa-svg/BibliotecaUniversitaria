@@ -3,6 +3,7 @@ package uso.proyectoconstsoftware.controller;
 import java.io.IOException;
 import java.net.URL;
 import java.text.Normalizer;
+import java.util.HashMap;
 import java.util.List;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -17,9 +18,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import uso.proyectoconstsoftware.model.EjemplarLibro;
-import uso.proyectoconstsoftware.model.EstadoLibro;
+import uso.proyectoconstsoftware.model.estados.EstadoLibro;
 import uso.proyectoconstsoftware.model.Libro;
-import uso.proyectoconstsoftware.model.TipoEjemplar;
+import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
 import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
 
 public class InformacionLibrosController {
@@ -27,6 +28,9 @@ public class InformacionLibrosController {
     private static final String VISTA_CATALOGO = "/uso/proyectoconstsoftware/view/VerCatalogo.fxml";
     private static final String RUTA_PORTADAS = "/uso/proyectoconstsoftware/images/portadas_catalogo/";
     private static final String PORTADA_PREDETERMINADA = "/uso/proyectoconstsoftware/images/img.book.png";
+    private static final java.util.Map<String, URL> PORTADAS_POR_PREFIJO = new HashMap<>();
+    private static final java.util.Map<String, Image> CACHE_IMAGENES = new HashMap<>();
+    private static boolean indicePortadasInicializado;
 
     private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();
 
@@ -186,7 +190,19 @@ public class InformacionLibrosController {
             portada = getClass().getResource(PORTADA_PREDETERMINADA);
         }
 
-        return portada == null ? null : new Image(portada.toExternalForm());
+        if (portada == null) {
+            return null;
+        }
+
+        String clave = portada.toExternalForm();
+        Image imagenCacheada = CACHE_IMAGENES.get(clave);
+        if (imagenCacheada != null) {
+            return imagenCacheada;
+        }
+
+        Image imagen = new Image(clave, true);
+        CACHE_IMAGENES.put(clave, imagen);
+        return imagen;
     }
 
     private URL buscarPortadaCatalogo(Libro libro) {
@@ -200,29 +216,41 @@ public class InformacionLibrosController {
             return recurso;
         }
 
+        inicializarIndicePortadas();
         String prefijo = String.format("%03d-", libro.getId());
+        return PORTADAS_POR_PREFIJO.get(prefijo);
+    }
+
+    private void inicializarIndicePortadas() {
+        if (indicePortadasInicializado) {
+            return;
+        }
+
         URL directorio = getClass().getResource(RUTA_PORTADAS);
         if (directorio == null || !"file".equals(directorio.getProtocol())) {
-            return null;
+            indicePortadasInicializado = true;
+            return;
         }
 
         try {
             java.nio.file.Path carpeta = java.nio.file.Path.of(directorio.toURI());
             try (java.util.stream.Stream<java.nio.file.Path> archivos = java.nio.file.Files.list(carpeta)) {
-                return archivos
-                        .filter(archivo -> archivo.getFileName().toString().startsWith(prefijo))
-                        .findFirst()
-                        .map(archivo -> {
-                            try {
-                                return archivo.toUri().toURL();
-                            } catch (java.net.MalformedURLException e) {
-                                return null;
-                            }
-                        })
-                        .orElse(null);
+                archivos.forEach(archivo -> {
+                    String nombre = archivo.getFileName().toString();
+                    if (nombre.length() < 4) {
+                        return;
+                    }
+                    String prefijo = nombre.substring(0, 4);
+                    try {
+                        PORTADAS_POR_PREFIJO.putIfAbsent(prefijo, archivo.toUri().toURL());
+                    } catch (java.net.MalformedURLException ignored) {
+                    }
+                });
             }
         } catch (Exception e) {
-            return null;
+            // La vista puede seguir usando la portada predeterminada.
+        } finally {
+            indicePortadasInicializado = true;
         }
     }
 

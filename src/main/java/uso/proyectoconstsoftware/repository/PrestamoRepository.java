@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
-import uso.proyectoconstsoftware.model.EstadoPrestamo;
+import uso.proyectoconstsoftware.model.estados.EstadoPrestamo;
 import uso.proyectoconstsoftware.model.Prestamo;
 
 /**
@@ -15,11 +15,12 @@ public class PrestamoRepository {
     private int siguienteId = 1;
 
     public Prestamo guardar(Prestamo prestamo) {
-        int id = prestamo.getId() > 0 ? prestamo.getId() : siguienteId++;
+        int id = prestamo.getIdPrestamo() > 0 ? prestamo.getIdPrestamo() : siguienteId++;
         Prestamo persistido = new Prestamo(
                 id,
                 prestamo.getUsuarioId(),
                 prestamo.getLibroId(),
+                prestamo.getNumeroDeEjemplar(),
                 prestamo.getFechaPrestamo(),
                 prestamo.getFechaLimite(),
                 prestamo.getFechaDevolucionReal(),
@@ -34,10 +35,10 @@ public class PrestamoRepository {
     }
 
     public boolean actualizar(Prestamo prestamo) {
-        if (!prestamosPorId.containsKey(prestamo.getId())) {
+        if (!prestamosPorId.containsKey(prestamo.getIdPrestamo())) {
             return false;
         }
-        prestamosPorId.put(prestamo.getId(), prestamo);
+        prestamosPorId.put(prestamo.getIdPrestamo(), prestamo);
         return true;
     }
 

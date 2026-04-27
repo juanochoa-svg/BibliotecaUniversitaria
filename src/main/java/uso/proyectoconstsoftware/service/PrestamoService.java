@@ -2,15 +2,15 @@ package uso.proyectoconstsoftware.service;
 
 import java.time.LocalDate;
 import java.util.List;
-import uso.proyectoconstsoftware.model.EstadoPrestamo;
+import uso.proyectoconstsoftware.model.estados.EstadoPrestamo;
 import uso.proyectoconstsoftware.model.Libro;
 import uso.proyectoconstsoftware.model.Prestamo;
 import uso.proyectoconstsoftware.model.Sancion;
-import uso.proyectoconstsoftware.model.biblioteca.UsuarioBiblioteca;
+import uso.proyectoconstsoftware.model.UsuarioBiblioteca;
 import uso.proyectoconstsoftware.repository.LibroRepository;
 import uso.proyectoconstsoftware.repository.PrestamoRepository;
 import uso.proyectoconstsoftware.repository.SancionRepository;
-import uso.proyectoconstsoftware.repository.biblioteca.UsuarioRepository;
+import uso.proyectoconstsoftware.repository.UsuarioRepository;
 
 /**
  * Servicio destinado a manejar reglas de negocio de prestamos.
@@ -42,7 +42,7 @@ public class PrestamoService {
         this.sancionRepository = sancionRepository;
     }
 
-    public Prestamo registrarPrestamo(String matricula, int libroId) {
+    public Prestamo registrarPrestamo(String matricula, int libroId, int numeroDeEjemplar) {
         UsuarioBiblioteca usuario = usuarioRepository.buscarPorMatricula(matricula)
                 .orElseThrow(() -> new IllegalArgumentException("No existe un usuario con esa matricula."));
 
@@ -60,6 +60,7 @@ public class PrestamoService {
                 0,
                 usuario.getIdUsuarioBiblioteca(),
                 libro.getId(),
+                numeroDeEjemplar,
                 hoy,
                 hoy.plusDays(7),
                 null,

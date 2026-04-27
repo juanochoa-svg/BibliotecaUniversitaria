@@ -1,9 +1,9 @@
 package uso.proyectoconstsoftware.service;
 
 import java.util.List;
-import uso.proyectoconstsoftware.model.biblioteca.UsuarioBiblioteca;
+import uso.proyectoconstsoftware.model.UsuarioBiblioteca;
 import uso.proyectoconstsoftware.model.universidad.EstudianteUniversidad;
-import uso.proyectoconstsoftware.repository.biblioteca.UsuarioRepository;
+import uso.proyectoconstsoftware.repository.UsuarioRepository;
 import uso.proyectoconstsoftware.repository.universidad.EstudianteRepository;
 
 /**

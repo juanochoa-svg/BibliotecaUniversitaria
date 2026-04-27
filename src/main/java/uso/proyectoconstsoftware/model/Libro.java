@@ -1,5 +1,10 @@
 package uso.proyectoconstsoftware.model;
 
+import java.util.ArrayList;
+import java.util.List;
+import uso.proyectoconstsoftware.model.estados.EstadoLibro;
+import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
+
 public class Libro {
     private int id;
     private String titulo;
@@ -7,52 +12,22 @@ public class Libro {
     private String anio;
     private String edicion;
     private String lugar;
-    private int ejemplaresTotales;
-    private int prestados;
-    private int disponibles;
-
-    public Libro() {
-    }
+    private String rutaPortada;
+    private final List<EjemplarLibro> listaDeEjemplares;
 
     public Libro(String titulo, String autor, String anio, String edicion, String lugar) {
-        this(titulo, autor, anio, edicion, lugar, 1, 0, 1);
+        this(0, titulo, autor, anio, edicion, lugar);
     }
 
     public Libro(int id, String titulo, String autor, String anio, String edicion, String lugar) {
-        this(id, titulo, autor, anio, edicion, lugar, 1, 0, 1);
-    }
-
-    public Libro(
-            String titulo,
-            String autor,
-            String anio,
-            String edicion,
-            String lugar,
-            int ejemplaresTotales,
-            int prestados,
-            int disponibles) {
-        this(0, titulo, autor, anio, edicion, lugar, ejemplaresTotales, prestados, disponibles);
-    }
-
-    public Libro(
-            int id,
-            String titulo,
-            String autor,
-            String anio,
-            String edicion,
-            String lugar,
-            int ejemplaresTotales,
-            int prestados,
-            int disponibles) {
         this.id = id;
         this.titulo = titulo;
         this.autor = autor;
         this.anio = anio;
         this.edicion = edicion;
         this.lugar = lugar;
-        this.ejemplaresTotales = ejemplaresTotales;
-        this.prestados = prestados;
-        this.disponibles = disponibles;
+        this.rutaPortada = null;
+        this.listaDeEjemplares = new ArrayList<>();
     }
 
     public int getId() {
@@ -103,28 +78,88 @@ public class Libro {
         this.lugar = lugar;
     }
 
-    public int getEjemplaresTotales() {
-        return ejemplaresTotales;
+    public String getRutaPortada() {
+        return rutaPortada;
     }
 
-    public void setEjemplaresTotales(int ejemplaresTotales) {
-        this.ejemplaresTotales = ejemplaresTotales;
+    public void setRutaPortada(String rutaPortada) {
+        this.rutaPortada = rutaPortada;
+    }
+    
+    public List<EjemplarLibro> getListaDeEjemplares() {
+        return List.copyOf(listaDeEjemplares);
     }
 
-    public int getPrestados() {
-        return prestados;
+    public void cargarEjemplares(List<EjemplarLibro> ejemplares) {
+        listaDeEjemplares.clear();
+        if (ejemplares != null) {
+            listaDeEjemplares.addAll(ejemplares);
+        }
     }
 
-    public void setPrestados(int prestados) {
-        this.prestados = prestados;
+    public void agregarEjemplar(EjemplarLibro ejemplar) {
+        if (ejemplar == null) {
+            throw new IllegalArgumentException("El ejemplar es obligatorio.");
+        }
+
+        listaDeEjemplares.add(ejemplar);
     }
 
-    public int getDisponibles() {
-        return disponibles;
+    public int getNumeroDeEjemplaresTotales() {
+        return listaDeEjemplares.size();
     }
 
-    public void setDisponibles(int disponibles) {
-        this.disponibles = disponibles;
+    public int getNumeroDeEjemplaresDisponibles() {
+        return contarPorEstado(EstadoLibro.DISPONIBLE);
     }
 
+    public int getNumeroDeEjemplaresDisponiblesParaPrestamo() {
+        return contarPorTipoYEstado(TipoEjemplar.PRESTAMO, EstadoLibro.DISPONIBLE);
+    }
+
+    public int getNumeroDeEjemplaresPrestados() {
+        return contarPorEstado(EstadoLibro.PRESTADO);
+    }
+
+    public int getNumeroDeEjemplaresNoDisponibles() {
+        return contarPorEstado(EstadoLibro.NO_DISPONIBLE);
+    }
+
+    public int getNumeroDeEjemplaresParaConsulta() {
+        return contarPorTipo(TipoEjemplar.CONSULTA);
+    }
+
+    public int getNumeroDeEjemplaresParaPrestamo() {
+        return contarPorTipo(TipoEjemplar.PRESTAMO);
+    }
+
+    private int contarPorEstado(EstadoLibro estado) {
+        int total = 0;
+        for (EjemplarLibro ejemplar : listaDeEjemplares) {
+            if (ejemplar.getEstado() == estado) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    private int contarPorTipo(TipoEjemplar tipo) {
+        int total = 0;
+        for (EjemplarLibro ejemplar : listaDeEjemplares) {
+            if (ejemplar.getTipo() == tipo) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    private int contarPorTipoYEstado(TipoEjemplar tipo, EstadoLibro estado) {
+        int total = 0;
+        for (EjemplarLibro ejemplar : listaDeEjemplares) {
+            if (ejemplar.getTipo() == tipo && ejemplar.getEstado() == estado) {
+                total++;
+            }
+        }
+        return total;
+    }
 }

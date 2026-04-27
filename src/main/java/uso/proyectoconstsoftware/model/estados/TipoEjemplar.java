@@ -1,4 +1,4 @@
-package uso.proyectoconstsoftware.model;
+package uso.proyectoconstsoftware.model.estados;
 
 public enum TipoEjemplar {
     CONSULTA,

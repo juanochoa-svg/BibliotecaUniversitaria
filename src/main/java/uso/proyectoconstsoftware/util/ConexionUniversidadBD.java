@@ -14,8 +14,8 @@ public final class ConexionUniversidadBD {
         return ConexionBD.obtenerConexion(
                 "db.universidad.url",
                 "DB_UNIVERSIDAD_URL",
-                "db.universidad.user",
-                "DB_UNIVERSIDAD_USER",
+                "db.universidad.usuario",
+                "DB_UNIVERSIDAD_USUARIO",
                 "db.universidad.password",
                 "DB_UNIVERSIDAD_PASSWORD",
                 "jdbc:postgresql://localhost:5432/universidad"

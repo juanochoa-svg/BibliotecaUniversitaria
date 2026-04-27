@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -44,6 +45,9 @@ public class PaginaPrincipalController {
     private static final String VISTA_INFORMACION_LIBROS = "/uso/proyectoconstsoftware/view/InformacionLibros.fxml";
     private static final String RUTA_PORTADAS = "/uso/proyectoconstsoftware/images/portadas_catalogo/";
     private static final String PORTADA_PREDETERMINADA = "/uso/proyectoconstsoftware/images/img.book.png";
+    private static final Map<String, URL> PORTADAS_POR_PREFIJO = new HashMap<>();
+    private static final Map<String, Image> CACHE_IMAGENES = new HashMap<>();
+    private static boolean indicePortadasInicializado;
 
     private final LibroRepository libroRepository = new LibroRepository();
     private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();
@@ -153,11 +157,11 @@ public class PaginaPrincipalController {
                 continue;
             }
 
-            if ("Disponible".equals(estadoSeleccionado) && libro.getDisponibles() <= 0) {
+            if ("Disponible".equals(estadoSeleccionado) && libro.getNumeroDeEjemplaresDisponiblesParaPrestamo() <= 0) {
                 continue;
             }
 
-            if ("No disponible".equals(estadoSeleccionado) && libro.getDisponibles() > 0) {
+            if ("No disponible".equals(estadoSeleccionado) && libro.getNumeroDeEjemplaresDisponiblesParaPrestamo() > 0) {
                 continue;
             }
 
@@ -250,8 +254,14 @@ public class PaginaPrincipalController {
         autor.setMaxWidth(140);
         autor.setPrefHeight(24);
 
-        Button disponibilidad = new Button(String.format("Disponibles %d de %d", libro.getDisponibles(), libro.getEjemplaresTotales()));
-        disponibilidad.getStyleClass().add(libro.getDisponibles() > 0 ? "accent-button" : "danger-button");
+        Button disponibilidad = new Button(String.format(
+                "Disponibles %d de %d",
+                libro.getNumeroDeEjemplaresDisponiblesParaPrestamo(),
+                libro.getNumeroDeEjemplaresTotales()
+        ));
+        disponibilidad.getStyleClass().add(
+                libro.getNumeroDeEjemplaresDisponiblesParaPrestamo() > 0 ? "accent-button" : "danger-button"
+        );
         disponibilidad.setPrefWidth(180);
         disponibilidad.setPrefHeight(25);
         //disponibilidad.setDisable(true);
@@ -341,7 +351,19 @@ public class PaginaPrincipalController {
             portada = getClass().getResource(PORTADA_PREDETERMINADA);
         }
 
-        return portada == null ? null : new Image(portada.toExternalForm());
+        if (portada == null) {
+            return null;
+        }
+
+        String clave = portada.toExternalForm();
+        Image imagenCacheada = CACHE_IMAGENES.get(clave);
+        if (imagenCacheada != null) {
+            return imagenCacheada;
+        }
+
+        Image imagen = new Image(clave, true);
+        CACHE_IMAGENES.put(clave, imagen);
+        return imagen;
     }
 
     private URL buscarPortadaCatalogo(Libro libro) {
@@ -355,29 +377,41 @@ public class PaginaPrincipalController {
             return recurso;
         }
 
+        inicializarIndicePortadas();
         String prefijo = String.format("%03d-", libro.getId());
+        return PORTADAS_POR_PREFIJO.get(prefijo);
+    }
+
+    private void inicializarIndicePortadas() {
+        if (indicePortadasInicializado) {
+            return;
+        }
+
         URL directorio = getClass().getResource(RUTA_PORTADAS);
         if (directorio == null || !"file".equals(directorio.getProtocol())) {
-            return null;
+            indicePortadasInicializado = true;
+            return;
         }
 
         try {
             java.nio.file.Path carpeta = java.nio.file.Path.of(directorio.toURI());
             try (java.util.stream.Stream<java.nio.file.Path> archivos = java.nio.file.Files.list(carpeta)) {
-                return archivos
-                        .filter(archivo -> archivo.getFileName().toString().startsWith(prefijo))
-                        .findFirst()
-                        .map(archivo -> {
-                            try {
-                                return archivo.toUri().toURL();
-                            } catch (java.net.MalformedURLException e) {
-                                return null;
-                            }
-                        })
-                        .orElse(null);
+                archivos.forEach(archivo -> {
+                    String nombre = archivo.getFileName().toString();
+                    if (nombre.length() < 4) {
+                        return;
+                    }
+                    String prefijo = nombre.substring(0, 4);
+                    try {
+                        PORTADAS_POR_PREFIJO.putIfAbsent(prefijo, archivo.toUri().toURL());
+                    } catch (java.net.MalformedURLException ignored) {
+                    }
+                });
             }
         } catch (Exception e) {
-            return null;
+            // La vista puede seguir usando la portada predeterminada.
+        } finally {
+            indicePortadasInicializado = true;
         }
     }
 

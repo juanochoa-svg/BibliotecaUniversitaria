@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import uso.proyectoconstsoftware.model.EstadoSancion;
+import uso.proyectoconstsoftware.model.estados.EstadoSancion;
 import uso.proyectoconstsoftware.model.Prestamo;
 import uso.proyectoconstsoftware.model.Sancion;
 
@@ -16,11 +16,11 @@ public class SancionRepository {
     private int siguienteId = 1;
 
     public Sancion guardar(Sancion sancion) {
-        int id = sancion.getId() > 0 ? sancion.getId() : siguienteId++;
+        int id = sancion.getIdSancion() > 0 ? sancion.getIdSancion() : siguienteId++;
         Sancion persistida = new Sancion(
                 id,
-                sancion.getUsuarioId(),
-                sancion.getPrestamoId(),
+                sancion.getIdUsuario(),
+                sancion.getIdPrestamo(),
                 sancion.getFechaInicio(),
                 sancion.getDias(),
                 sancion.getMotivo(),
@@ -33,7 +33,7 @@ public class SancionRepository {
     public java.util.List<Sancion> buscarSancionesActivasPorUsuario(int usuarioId) {
         LocalDate hoy = LocalDate.now();
         return sancionesPorId.values().stream()
-                .filter(sancion -> sancion.getUsuarioId() == usuarioId)
+                .filter(sancion -> sancion.getIdUsuario() == usuarioId)
                 .filter(sancion -> sancion.estaActiva(hoy))
                 .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
     }
@@ -42,7 +42,7 @@ public class SancionRepository {
         return new Sancion(
                 0,
                 prestamo.getUsuarioId(),
-                prestamo.getId(),
+                prestamo.getIdPrestamo(),
                 fechaInicio,
                 dias,
                 "Retraso en la devolucion del libro",

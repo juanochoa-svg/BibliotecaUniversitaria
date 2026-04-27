@@ -1,4 +1,4 @@
-package uso.proyectoconstsoftware.repository.biblioteca;
+package uso.proyectoconstsoftware.repository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,7 +8,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import uso.proyectoconstsoftware.model.biblioteca.UsuarioBiblioteca;
+import uso.proyectoconstsoftware.model.UsuarioBiblioteca;
 import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
 
 /**

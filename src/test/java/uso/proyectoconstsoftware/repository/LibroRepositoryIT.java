@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import uso.proyectoconstsoftware.model.Libro;
-import uso.proyectoconstsoftware.util.ConexionBD;
+import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -39,7 +39,7 @@ class LibroRepositoryIT {
         System.setProperty("db.user", usuario);
         System.setProperty("db.password", password == null ? "" : password);
 
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
              Statement statement = conexion.createStatement()) {
             statement.execute("""
                     CREATE TABLE IF NOT EXISTS libros (
@@ -48,7 +48,8 @@ class LibroRepositoryIT {
                         autor VARCHAR(255) NOT NULL,
                         anio VARCHAR(50),
                         edicion VARCHAR(50),
-                        lugar VARCHAR(255)
+                        lugar VARCHAR(255),
+                        ruta_portada VARCHAR(500)
                     )
                     """);
         }
@@ -56,7 +57,7 @@ class LibroRepositoryIT {
 
     @AfterEach
     void limpiarTabla() throws SQLException {
-        try (Connection conexion = ConexionBD.obtenerConexion();
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
              Statement statement = conexion.createStatement()) {
             statement.executeUpdate("TRUNCATE TABLE libros RESTART IDENTITY");
         }

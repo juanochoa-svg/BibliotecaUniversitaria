@@ -11,9 +11,10 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.StringJoiner;
 import uso.proyectoconstsoftware.model.EjemplarLibro;
-import uso.proyectoconstsoftware.model.EstadoLibro;
-import uso.proyectoconstsoftware.model.TipoEjemplar;
+import uso.proyectoconstsoftware.model.estados.EstadoLibro;
+import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
 import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
 
 public class EjemplarLibroRepository {
@@ -31,26 +32,64 @@ public class EjemplarLibroRepository {
     public List<EjemplarLibro> listarPorLibroId(int libroId) {
         try (Connection conexion = ConexionBibliotecaBD.obtenerConexion()) {
             asegurarEstructuraYDatos(conexion);
-
-            try (PreparedStatement ps = conexion.prepareStatement("""
-                    SELECT id, libro_id, numero_ejemplar, tipo, estado, plantel, nota
-                    FROM ejemplares_libro
-                    WHERE libro_id = ?
-                    ORDER BY numero_ejemplar
-                    """)) {
-                ps.setInt(1, libroId);
-
-                try (ResultSet rs = ps.executeQuery()) {
-                    List<EjemplarLibro> ejemplares = new ArrayList<>();
-                    while (rs.next()) {
-                        ejemplares.add(mapearEjemplar(rs));
-                    }
-                    return ejemplares;
-                }
-            }
+            return listarPorLibroId(conexion, libroId);
         } catch (SQLException e) {
             System.out.println("Error al listar ejemplares: " + e.getMessage());
             return List.of();
+        }
+    }
+
+    public List<EjemplarLibro> listarPorLibroId(Connection conexion, int libroId) throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement("""
+                SELECT id, libro_id, numero_ejemplar, tipo, estado, plantel, nota
+                FROM ejemplares_libro
+                WHERE libro_id = ?
+                ORDER BY numero_ejemplar
+                """)) {
+            ps.setInt(1, libroId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                List<EjemplarLibro> ejemplares = new ArrayList<>();
+                while (rs.next()) {
+                    ejemplares.add(crearObjetoEjemplar(rs));
+                }
+                return ejemplares;
+            }
+        }
+    }
+
+    public Map<Integer, List<EjemplarLibro>> listarPorLibrosIds(Connection conexion, List<Integer> librosIds) throws SQLException {
+        if (librosIds == null || librosIds.isEmpty()) {
+            return Map.of();
+        }
+
+        StringJoiner placeholders = new StringJoiner(", ");
+        for (int i = 0; i < librosIds.size(); i++) {
+            placeholders.add("?");
+        }
+
+        String sql = """
+                SELECT id, libro_id, numero_ejemplar, tipo, estado, plantel, nota
+                FROM ejemplares_libro
+                WHERE libro_id IN (%s)
+                ORDER BY libro_id, numero_ejemplar
+                """.formatted(placeholders);
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            int indice = 1;
+            for (Integer libroId : librosIds) {
+                ps.setInt(indice++, libroId);
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                Map<Integer, List<EjemplarLibro>> ejemplaresPorLibro = new LinkedHashMap<>();
+                while (rs.next()) {
+                    int libroId = rs.getInt("libro_id");
+                    ejemplaresPorLibro.computeIfAbsent(libroId, id -> new ArrayList<>())
+                            .add(crearObjetoEjemplar(rs));
+                }
+                return ejemplaresPorLibro;
+            }
         }
     }
 
@@ -238,7 +277,11 @@ public class EjemplarLibroRepository {
         }
     }
 
-    private EjemplarLibro mapearEjemplar(ResultSet rs) throws SQLException {
+    /**
+     * Crea un nuevo objeto EjemplarLibro a partir de las columnas de la consulta
+     * a la tabla de los ejemplares de la base de datos. 
+    */
+    private EjemplarLibro crearObjetoEjemplar(ResultSet rs) throws SQLException {
         return new EjemplarLibro(
                 rs.getInt("id"),
                 rs.getInt("libro_id"),

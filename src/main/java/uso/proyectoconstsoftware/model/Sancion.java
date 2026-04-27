@@ -1,18 +1,19 @@
 package uso.proyectoconstsoftware.model;
 
+import uso.proyectoconstsoftware.model.estados.EstadoSancion;
 import java.time.LocalDate;
 
 /**
  * Consecuencia de negocio aplicada a un usuario por incumplimientos.
  */
 public class Sancion {
-    private final int id;
-    private final int usuarioId;
-    private final int prestamoId;
-    private final LocalDate fechaInicio;
+    private final int idSancion;
+    private final int idUsuario;
+    private final int idPrestamo;
+    private final LocalDate fechaInicio; //Fecha en la que se devolvió el libro
     private final int dias;
-    private final String motivo;
-    private EstadoSancion estado;
+    private final String motivo; //Nota sobre el motivo de esa sanción
+    private EstadoSancion estado; //ACTIVA, CUMPLIDA
 
     public Sancion(
             int id,
@@ -27,25 +28,25 @@ public class Sancion {
             throw new IllegalArgumentException("Los dias de sancion no pueden ser negativos.");
         }
 
-        this.id = id;
-        this.usuarioId = usuarioId;
-        this.prestamoId = prestamoId;
+        this.idSancion = id;
+        this.idUsuario = usuarioId;
+        this.idPrestamo = prestamoId;
         this.fechaInicio = fechaInicio;
         this.dias = dias;
         this.motivo = motivo;
         this.estado = estado;
     }
 
-    public int getId() {
-        return id;
+    public int getIdSancion() {
+        return idSancion;
     }
 
-    public int getUsuarioId() {
-        return usuarioId;
+    public int getIdUsuario() {
+        return idUsuario;
     }
 
-    public int getPrestamoId() {
-        return prestamoId;
+    public int getIdPrestamo() {
+        return idPrestamo;
     }
 
     public LocalDate getFechaInicio() {
