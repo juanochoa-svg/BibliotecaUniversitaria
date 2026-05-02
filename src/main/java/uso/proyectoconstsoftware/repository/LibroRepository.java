@@ -16,7 +16,7 @@ public class LibroRepository {
                      VALUES (?,?,?,?,?,?)
                      """;
         try(Connection conexion = ConexionBibliotecaBD.obtenerConexion();
-                PreparedStatement ps = conexion.prepareStatement(sql)){
+                PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
     
                 ps.setString(1, libro.getTitulo());
                 ps.setString(2, libro.getAutor());
@@ -26,13 +26,99 @@ public class LibroRepository {
                 ps.setString(6, libro.getRutaPortada());
             
                 int filasEditadas = ps.executeUpdate();
-                return filasEditadas > 0;   
+                
+                if(filasEditadas > 0){
+                    try (ResultSet rs = ps.getGeneratedKeys()) {
+                        if (rs.next()) {
+                            libro.setId(rs.getInt(1));
+                        }
+                    }
+                    return true;
+                }
+                return false;   
         }catch(SQLException e){
             System.out.println("Error al guardar el libro: " + e.getMessage());
             return false;
         }
     }
+    
+    public boolean eliminarLibro(int id){
+        String sql = """
+                     DELETE FROM libros
+                     WHERE id = ?
+                     """;
+        try(Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+                PreparedStatement ps = conexion.prepareStatement(sql)){
+    
+                ps.setInt(1, id);
+                
+                int filasEliminadas = ps.executeUpdate();
+                return filasEliminadas > 0;   
+        }catch(SQLException e){
+            System.out.println("Error al eliminar el libro: " + e.getMessage());
+            return false;
+        }   
+    }
+    
+    public Libro buscarPorId(int id){
+        String sql = """
+                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada
+                     FROM libros
+                     WHERE id = ?
+                     """;
+        try(Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+            PreparedStatement ps = conexion.prepareStatement(sql)){
 
+            ps.setInt(1, id);
+            
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Libro libro = new Libro(
+                        rs.getInt("id"),
+                        rs.getString("titulo"),
+                        rs.getString("autor"),
+                        rs.getString("anio"),
+                        rs.getString("edicion"),
+                        rs.getString("lugar")
+                    );
+
+                    libro.setRutaPortada(rs.getString("ruta_portada"));
+                    return libro;
+                }
+            }
+
+            return null;   
+        }catch(SQLException e){
+            System.out.println("Error al buscar el libro: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public void buscarPorTitulo(){
+    
+    }
+    
+    public void buscarPorAutor(){
+    
+    }
+    
+    public void editarLibros(){
+    
+    }
+    
+    public void mostrarTodos(){
+    
+    }
+    
+    public void agregarEjemplares(){
+    
+    }
+    
+    
+    public void eliminarEjemplares(){
+    
+    }
     
     /*
     private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();

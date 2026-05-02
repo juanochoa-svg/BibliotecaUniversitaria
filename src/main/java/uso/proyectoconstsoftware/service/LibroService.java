@@ -32,6 +32,25 @@ public class LibroService {
           return libroRepository.guardarLibro(libro);
     }
     
+    public boolean eliminarLibro(Libro libro){
+        if(libro == null){
+            throw new IllegalArgumentException("Seleccione un  libro");
+        }
+        
+        if (libro.getId() <= 0) {
+          throw new IllegalArgumentException("El libro seleccionado no tiene un id válido.");
+      }
+
+        return libroRepository.eliminarLibro(libro.getId());
+    }
+    
+    public Libro buscarLibroPorId(int id){
+        if(id <= 0){
+            throw new IllegalArgumentException("Ingrese un id válido.");
+        }
+        return libroRepository.buscarPorId(id);
+    }
+    
     
     
 /*
