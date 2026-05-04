@@ -95,15 +95,81 @@ public class LibroRepository {
         }
     }
 
-    public void buscarPorTitulo(){
-    
+    public List<Libro> buscarPorTitulo(String titulo){
+        String sql = """
+                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada
+                     FROM libros
+                     WHERE titulo ILIKE ?
+                     """;
+        
+        List<Libro> librosTitulosParecidos = new ArrayList<>();
+        try(Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+            PreparedStatement ps = conexion.prepareStatement(sql)){
+
+            ps.setString(1, "%" + titulo + "%");
+            
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Libro libro = new Libro(
+                        rs.getInt("id"),
+                        rs.getString("titulo"),
+                        rs.getString("autor"),
+                        rs.getString("anio"),
+                        rs.getString("edicion"),
+                        rs.getString("lugar")
+                    );
+
+                    libro.setRutaPortada(rs.getString("ruta_portada"));
+                    librosTitulosParecidos.add(libro);
+                }
+            }   
+        }catch(SQLException e){
+            System.out.println("Error al buscar el libro: " + e.getMessage());
+            
+        }
+        
+        return librosTitulosParecidos;
     }
     
-    public void buscarPorAutor(){
-    
+    public List<Libro> buscarPorAutor(String autor){
+        String sql = """
+                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada
+                     FROM libros
+                     WHERE autor ILIKE ?
+                     """;
+        
+        List<Libro> librosAutoresParecidos = new ArrayList<>();
+        try(Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+            PreparedStatement ps = conexion.prepareStatement(sql)){
+
+            ps.setString(1, "%" + autor + "%");
+            
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Libro libro = new Libro(
+                        rs.getInt("id"),
+                        rs.getString("titulo"),
+                        rs.getString("autor"),
+                        rs.getString("anio"),
+                        rs.getString("edicion"),
+                        rs.getString("lugar")
+                    );
+
+                    libro.setRutaPortada(rs.getString("ruta_portada"));
+                    librosAutoresParecidos.add(libro);
+                }
+            }   
+        }catch(SQLException e){
+            System.out.println("Error al buscar el libro: " + e.getMessage());
+            
+        }
+        
+        return librosAutoresParecidos;
     }
     
-    public void editarLibros(){
+    public void editarLibros(Libro libro){
     
     }
     
@@ -111,12 +177,12 @@ public class LibroRepository {
     
     }
     
-    public void agregarEjemplares(){
+    public void agregarEjemplares(Libro libro){
     
     }
     
     
-    public void eliminarEjemplares(){
+    public void eliminarEjemplares(Libro libro){
     
     }
     
