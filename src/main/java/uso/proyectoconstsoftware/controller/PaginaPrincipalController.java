@@ -32,7 +32,7 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import uso.proyectoconstsoftware.model.Libro;
 import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
-import uso.proyectoconstsoftware.repository.LibroRepository;
+import uso.proyectoconstsoftware.service.LibroService;
 
 /**
  * Controla la página pública de consulta del catálogo.
@@ -49,7 +49,7 @@ public class PaginaPrincipalController {
     private static final Map<String, Image> CACHE_IMAGENES = new HashMap<>();
     private static boolean indicePortadasInicializado;
 
-    private final LibroRepository libroRepository = new LibroRepository();
+    private final LibroService libroService = new LibroService();
     private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();
     private final List<Libro> librosCatalogo = new ArrayList<>();
     private final List<Libro> librosFiltrados = new ArrayList<>();
@@ -116,7 +116,7 @@ public class PaginaPrincipalController {
 
     private void cargarLibros() {
         librosCatalogo.clear();
-        librosCatalogo.addAll(libroRepository.listarTodos());
+        librosCatalogo.addAll(libroService.listarTodos());
         plantelesPorLibro = ejemplarLibroRepository.listarPlantelesPorLibro();
         comboAutor.getItems().setAll("Todos");
         librosCatalogo.stream()
@@ -367,6 +367,11 @@ public class PaginaPrincipalController {
     }
 
     private URL buscarPortadaCatalogo(Libro libro) {
+        URL portadaPorRuta = buscarPortadaPorRuta(libro);
+        if (portadaPorRuta != null) {
+            return portadaPorRuta;
+        }
+
         if (libro.getId() <= 0) {
             return null;
         }
@@ -380,6 +385,26 @@ public class PaginaPrincipalController {
         inicializarIndicePortadas();
         String prefijo = String.format("%03d-", libro.getId());
         return PORTADAS_POR_PREFIJO.get(prefijo);
+    }
+
+    private URL buscarPortadaPorRuta(Libro libro) {
+        String rutaPortada = libro.getRutaPortada();
+        if (rutaPortada == null || rutaPortada.isBlank()) {
+            return null;
+        }
+
+        URL recurso = getClass().getResource(rutaPortada);
+        if (recurso != null) {
+            return recurso;
+        }
+
+        int indiceNombre = rutaPortada.lastIndexOf('/');
+        String nombreArchivo = indiceNombre >= 0 ? rutaPortada.substring(indiceNombre + 1) : rutaPortada;
+        if (nombreArchivo.isBlank()) {
+            return null;
+        }
+
+        return getClass().getResource(RUTA_PORTADAS + nombreArchivo);
     }
 
     private void inicializarIndicePortadas() {

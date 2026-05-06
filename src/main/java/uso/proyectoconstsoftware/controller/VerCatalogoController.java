@@ -17,7 +17,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.StackPane;
 import uso.proyectoconstsoftware.model.Libro;
-import uso.proyectoconstsoftware.repository.LibroRepository;
+import uso.proyectoconstsoftware.service.LibroService;
 
 public class VerCatalogoController {
 
@@ -26,7 +26,7 @@ public class VerCatalogoController {
     private static final String CATEGORIA_AUTOR = "Autor";
     private static final String VISTA_INFORMACION_LIBROS = "/uso/proyectoconstsoftware/view/InformacionLibros.fxml";
 
-    private final LibroRepository libroRepository = new LibroRepository();
+    private final LibroService libroService = new LibroService();
 
     @FXML
     private ComboBox<String> comboCategoria;
@@ -78,9 +78,9 @@ public class VerCatalogoController {
         columnaEdicion.setCellValueFactory(new PropertyValueFactory<>("edicion"));
         columnaAnio.setCellValueFactory(new PropertyValueFactory<>("anio"));
         columnaLugar.setCellValueFactory(new PropertyValueFactory<>("lugar"));
-        columnaEjemplaresTotales.setCellValueFactory(new PropertyValueFactory<>("ejemplaresTotales"));
-        columnaPrestados.setCellValueFactory(new PropertyValueFactory<>("prestados"));
-        columnaDisponibles.setCellValueFactory(new PropertyValueFactory<>("disponibles"));
+        columnaEjemplaresTotales.setCellValueFactory(new PropertyValueFactory<>("numeroDeEjemplaresTotales"));
+        columnaPrestados.setCellValueFactory(new PropertyValueFactory<>("numeroDeEjemplaresPrestados"));
+        columnaDisponibles.setCellValueFactory(new PropertyValueFactory<>("numeroDeEjemplaresDisponiblesParaPrestamo"));
 
         botonBuscar.setOnAction(event -> buscar());
         configurarMenuContextual();
@@ -161,9 +161,9 @@ public class VerCatalogoController {
             if (CATEGORIA_ID.equals(categoria)) {
                 buscarPorId(criterio);
             } else if (CATEGORIA_AUTOR.equals(categoria)) {
-                actualizarTabla(libroRepository.buscarPorAutor(criterio));
+                actualizarTabla(libroService.buscarLibroPorAutor(criterio));
             } else {
-                actualizarTabla(libroRepository.buscarPorTitulo(criterio));
+                actualizarTabla(libroService.buscarLibroPorTitulo(criterio));
             }
         } catch (NumberFormatException e) {
             mostrarError("Búsqueda inválida", "El ID debe ser un número.");
@@ -172,7 +172,7 @@ public class VerCatalogoController {
 
     private void buscarPorId(String criterio) {
         int id = Integer.parseInt(criterio);
-        Libro libro = libroRepository.buscarPorId(id);
+        Libro libro = libroService.buscarLibroPorId(id);
         if (libro == null) {
             actualizarTabla(List.of());
             return;
@@ -182,7 +182,7 @@ public class VerCatalogoController {
     }
 
     private void cargarCatalogo() {
-        actualizarTabla(libroRepository.listarTodos());
+        actualizarTabla(libroService.listarTodos());
     }
 
     private void actualizarTabla(List<Libro> libros) {

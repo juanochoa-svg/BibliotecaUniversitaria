@@ -18,6 +18,75 @@ import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
 import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
 
 public class EjemplarLibroRepository {
+    
+    public boolean agregarEjemplar(EjemplarLibro ejemplar) {
+      String sql = """
+                   INSERT INTO ejemplares_libro (libro_id, numero_ejemplar, tipo, estado, plantel, nota)
+                   VALUES (?, ?, ?, ?, ?, ?)
+                   """;
+
+      try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+           PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+          ps.setInt(1, ejemplar.getLibroId());
+          ps.setInt(2, ejemplar.getNumeroEjemplar());
+          ps.setString(3, ejemplar.getTipo().name());
+          ps.setString(4, ejemplar.getEstado().name());
+          ps.setString(5, ejemplar.getPlantel());
+          ps.setString(6, ejemplar.getNota());
+
+          int filasAgregadas = ps.executeUpdate();
+          return filasAgregadas > 0;
+
+      } catch (SQLException e) {
+          System.out.println("Error al agregar el ejemplar: " + e.getMessage());
+          return false;
+      }
+  }
+
+
+    
+    public List<EjemplarLibro> verListaDeEjemplares(int id){
+        String sql = """
+                     SELECT *
+                     FROM ejemplares_libro
+                     WHERE libro_id = ?
+                     ORDER BY numero_ejemplar
+                     """;
+        
+        List<EjemplarLibro> listaDeEjemplares = new ArrayList<>();
+        
+        try (Connection conexion = ConexionBibliotecaBD.obtenerConexion();
+            PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    EjemplarLibro ejemplar = new EjemplarLibro(
+                            rs.getInt("id"),
+                            rs.getInt("libro_id"),
+                            rs.getInt("numero_ejemplar"),
+                            TipoEjemplar.valueOf(rs.getString("tipo")),
+                            EstadoLibro.valueOf(rs.getString("estado")),
+                            rs.getString("plantel"),
+                            rs.getString("nota")
+                    );
+
+                    listaDeEjemplares.add(ejemplar);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Error al listar los ejemplares: " + e.getMessage());
+        }
+        
+        
+
+        return listaDeEjemplares;
+    }
+    
+    /*
 
     public static final String TABLA = "ejemplares_libro";
 
@@ -277,10 +346,7 @@ public class EjemplarLibroRepository {
         }
     }
 
-    /**
-     * Crea un nuevo objeto EjemplarLibro a partir de las columnas de la consulta
-     * a la tabla de los ejemplares de la base de datos. 
-    */
+    
     private EjemplarLibro crearObjetoEjemplar(ResultSet rs) throws SQLException {
         return new EjemplarLibro(
                 rs.getInt("id"),
@@ -292,4 +358,5 @@ public class EjemplarLibroRepository {
                 rs.getString("nota")
         );
     }
+*/
 }

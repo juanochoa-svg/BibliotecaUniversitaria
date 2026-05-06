@@ -7,53 +7,6 @@ import java.util.List;
 
 public class LibroService {
     
-    private final LibroRepository libroRepository = new LibroRepository();
-
-    
-    
-    public boolean registrarLibro(
-              String titulo,
-              String autor,
-              String anio,
-              String edicion,
-              String lugar,
-              String rutaPortada
-    ){
-        if (titulo == null || titulo.isBlank()) {
-              throw new IllegalArgumentException("El título es obligatorio.");
-          }
-
-          if (autor == null || autor.isBlank()) {
-              throw new IllegalArgumentException("El autor es obligatorio.");
-          }
-
-          Libro libro = new Libro(titulo, autor, anio, edicion, lugar);
-          libro.setRutaPortada(rutaPortada);
-          return libroRepository.guardarLibro(libro);
-    }
-    
-    public boolean eliminarLibro(Libro libro){
-        if(libro == null){
-            throw new IllegalArgumentException("Seleccione un  libro");
-        }
-        
-        if (libro.getId() <= 0) {
-          throw new IllegalArgumentException("El libro seleccionado no tiene un id válido.");
-      }
-
-        return libroRepository.eliminarLibro(libro.getId());
-    }
-    
-    public Libro buscarLibroPorId(int id){
-        if(id <= 0){
-            throw new IllegalArgumentException("Ingrese un id válido.");
-        }
-        return libroRepository.buscarPorId(id);
-    }
-    
-    
-    
-/*
     private final LibroRepository libroRepository;
 
     public LibroService() {
@@ -63,41 +16,68 @@ public class LibroService {
     public LibroService(LibroRepository libroRepository) {
         this.libroRepository = libroRepository;
     }
-
     
+    public boolean registrarLibro(
+              String titulo,
+              String autor,
+              String anio,
+              String edicion,
+              String lugar
+    ){
+        return registrarLibro(titulo, autor, anio, edicion, lugar, null);
+    }
 
     public boolean registrarLibro(
-            String titulo,
-            String autor,
-            String anio,
-            String edicion,
-            String lugar
-            ) {
+              String titulo,
+              String autor,
+              String anio,
+              String edicion,
+              String lugar,
+              String rutaPortada
+    ){
         if (titulo == null || titulo.isBlank()) {
-            return false;
+              return false;
         }
 
         if (autor == null || autor.isBlank()) {
-            return false;
+              return false;
         }
 
         Libro libro = new Libro(titulo, autor, anio, edicion, lugar);
-        return libroRepository.guardar(libro);
+        libro.setRutaPortada(rutaPortada);
+        return libroRepository.guardarLibro(libro);
     }
-
-    public Libro obtenerLibroPorId(int id) {
-        if (id <= 0) {
-            return null;
+    
+    public boolean eliminarLibro(Libro libro){
+        if(libro == null){
+            return false;
+        }
+        
+        if (libro.getId() <= 0) {
+            return false;
         }
 
+        return libroRepository.eliminarLibro(libro.getId());
+    }
+
+    public boolean eliminarLibro(int id){
+        if(id <= 0){
+            return false;
+        }
+
+        return libroRepository.eliminarLibro(id);
+    }
+    
+    public Libro buscarLibroPorId(int id){
+        if(id <= 0){
+            return null;
+        }
         return libroRepository.buscarPorId(id);
     }
 
-    public List<Libro> obtenerTodosLosLibros() {
-        return libroRepository.listarTodos();
+    public Libro obtenerLibroPorId(int id){
+        return buscarLibroPorId(id);
     }
-
-    
 
     public boolean actualizarLibro(
             int id,
@@ -105,29 +85,46 @@ public class LibroService {
             String autor,
             String anio,
             String edicion,
-            String lugar) {
-        if (id <= 0) {
-            return false;
-        }
+            String lugar
+    ){
+        return actualizarLibro(id, titulo, autor, anio, edicion, lugar, null);
+    }
 
-        if (titulo == null || titulo.isBlank()) {
-            return false;
-        }
-
-        if (autor == null || autor.isBlank()) {
+    public boolean actualizarLibro(
+            int id,
+            String titulo,
+            String autor,
+            String anio,
+            String edicion,
+            String lugar,
+            String rutaPortada
+    ){
+        if(id <= 0 || titulo == null || titulo.isBlank() || autor == null || autor.isBlank()){
             return false;
         }
 
         Libro libro = new Libro(id, titulo, autor, anio, edicion, lugar);
-        return libroRepository.actualizar(libro);
+        libro.setRutaPortada(rutaPortada);
+        return libroRepository.editarLibro(libro, id);
     }
 
-    public boolean eliminarLibro(int id) {
-        if (id <= 0) {
-            return false;
+    public List<Libro> listarTodos(){
+        return libroRepository.listarTodos();
+    }
+    
+    public List<Libro> buscarLibroPorTitulo(String titulo){
+        if(titulo == null || titulo.isBlank()){
+            throw new IllegalArgumentException("Ingrese el título del libro.");
         }
-
-        return libroRepository.eliminar(id);
+        return libroRepository.buscarPorTitulo(titulo);
     }
-*/
+    
+    public List<Libro> buscarLibroPorAutor(String autor){
+        if(autor == null || autor.isBlank()){
+            throw new IllegalArgumentException("Ingrese el nombre del autor.");
+        }
+        return libroRepository.buscarPorAutor(autor);
+    }
+    
+    
 }

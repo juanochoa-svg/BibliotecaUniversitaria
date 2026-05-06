@@ -13,7 +13,7 @@ public class Libro {
     private String edicion;
     private String lugar;
     private String rutaPortada;
-    private final List<EjemplarLibro> listaDeEjemplares;
+    private List<EjemplarLibro> listaDeEjemplares;
 
     public Libro(String titulo, String autor, String anio, String edicion, String lugar) {
         this(0, titulo, autor, anio, edicion, lugar);
@@ -104,6 +104,7 @@ public class Libro {
 
         listaDeEjemplares.add(ejemplar);
     }
+    
 
     public int getNumeroDeEjemplaresTotales() {
         return listaDeEjemplares.size();

@@ -45,14 +45,14 @@ class LibroServiceTest {
 
     @Test
     void registrarLibroGuardaCuandoLosDatosSonValidos() {
-        when(libroRepository.guardar(any(Libro.class))).thenReturn(true);
+        when(libroRepository.guardarLibro(any(Libro.class))).thenReturn(true);
 
         boolean resultado = libroService.registrarLibro("Clean Code", "Robert Martin", "2008", "1ra", "USA");
 
         assertTrue(resultado);
 
         ArgumentCaptor<Libro> captor = ArgumentCaptor.forClass(Libro.class);
-        verify(libroRepository).guardar(captor.capture());
+        verify(libroRepository).guardarLibro(captor.capture());
 
         Libro libroGuardado = captor.getValue();
         assertEquals("Clean Code", libroGuardado.getTitulo());

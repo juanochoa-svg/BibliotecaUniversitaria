@@ -67,7 +67,7 @@ class LibroRepositoryIT {
     void guardarYBuscarPorIdPersistenElLibro() {
         Libro libro = new Libro("Domain-Driven Design", "Eric Evans", "2003", "1ra", "Boston");
 
-        boolean guardado = libroRepository.guardar(libro);
+        boolean guardado = libroRepository.guardarLibro(libro);
 
         assertTrue(guardado);
         assertTrue(libro.getId() > 0);
@@ -82,20 +82,20 @@ class LibroRepositoryIT {
     @Test
     void listarActualizarYEliminarOperanSobreLaBase() {
         Libro libro = new Libro("Refactoring", "Martin Fowler", "1999", "1ra", "Boston");
-        assertTrue(libroRepository.guardar(libro));
+        assertTrue(libroRepository.guardarLibro(libro));
 
         List<Libro> libros = libroRepository.listarTodos();
         assertEquals(1, libros.size());
 
         Libro libroActualizado = new Libro(libro.getId(), "Refactoring", "Martin Fowler", "2018", "2da", "Boston");
-        assertTrue(libroRepository.actualizar(libroActualizado));
+        assertTrue(libroRepository.editarLibro(libroActualizado, libroActualizado.getId()));
 
         Libro recuperado = libroRepository.buscarPorId(libro.getId());
         assertNotNull(recuperado);
         assertEquals("2018", recuperado.getAnio());
         assertEquals("2da", recuperado.getEdicion());
 
-        assertTrue(libroRepository.eliminar(libro.getId()));
+        assertTrue(libroRepository.eliminarLibro(libro.getId()));
         assertTrue(libroRepository.listarTodos().isEmpty());
     }
 }

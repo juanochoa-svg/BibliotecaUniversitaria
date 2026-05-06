@@ -206,6 +206,11 @@ public class InformacionLibrosController {
     }
 
     private URL buscarPortadaCatalogo(Libro libro) {
+        URL portadaPorRuta = buscarPortadaPorRuta(libro);
+        if (portadaPorRuta != null) {
+            return portadaPorRuta;
+        }
+
         if (libro.getId() <= 0) {
             return null;
         }
@@ -219,6 +224,26 @@ public class InformacionLibrosController {
         inicializarIndicePortadas();
         String prefijo = String.format("%03d-", libro.getId());
         return PORTADAS_POR_PREFIJO.get(prefijo);
+    }
+
+    private URL buscarPortadaPorRuta(Libro libro) {
+        String rutaPortada = libro.getRutaPortada();
+        if (rutaPortada == null || rutaPortada.isBlank()) {
+            return null;
+        }
+
+        URL recurso = getClass().getResource(rutaPortada);
+        if (recurso != null) {
+            return recurso;
+        }
+
+        int indiceNombre = rutaPortada.lastIndexOf('/');
+        String nombreArchivo = indiceNombre >= 0 ? rutaPortada.substring(indiceNombre + 1) : rutaPortada;
+        if (nombreArchivo.isBlank()) {
+            return null;
+        }
+
+        return getClass().getResource(RUTA_PORTADAS + nombreArchivo);
     }
 
     private void inicializarIndicePortadas() {
