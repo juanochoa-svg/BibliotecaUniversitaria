@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Instrucciones para vibecodear Biblioteca Universitaria</title>
+</head>
+<body>
+  <h1>Instrucciones para IA: generar la aplicacion Biblioteca Universitaria</h1>
+  <p>
+    Este documento sirve como especificacion para pedirle a una IA que genere desde cero una aplicacion
+    de escritorio llamada Biblioteca Universitaria. La aplicacion debe administrar catalogo de libros,
+    ejemplares fisicos, usuarios, prestamos, devoluciones y sanciones.
+  </p>
+
+  <h2>1. Objetivo general</h2>
+  <p>
+    Genera una aplicacion Java de escritorio con JavaFX, FXML, Maven, PostgreSQL y JDBC. Debe permitir
+    consultar un catalogo publico de libros y administrar, desde una vista de administrador, libros,
+    ejemplares, usuarios de biblioteca, prestamos activos, devoluciones y sanciones por retraso.
+  </p>
+  <p>
+    El resultado debe ser un proyecto Maven compilable, organizado por paquetes, con separacion clara entre
+    presentacion, servicios, repositorios, modelos de dominio, utilidades e infraestructura.
+  </p>
+
+  <h2>2. Stack tecnico obligatorio</h2>
+  <ul>
+    <li>Lenguaje: Java.</li>
+    <li>UI: JavaFX con archivos FXML.</li>
+    <li>Construccion: Maven.</li>
+    <li>Base de datos: PostgreSQL.</li>
+    <li>Acceso a datos: JDBC con PreparedStatement.</li>
+    <li>Pruebas: JUnit 5 y Mockito.</li>
+    <li>Empaquetado: JAR ejecutable mediante javafx-maven-plugin.</li>
+  </ul>
+
+  <h2>3. Estructura del proyecto</h2>
+  <pre>src/main/java/uso/proyectoconstsoftware/
+  app/
+    BibliotecaUniversitaria.java
+  controller/
+    PaginaPrincipalController.java
+    AdministradorController.java
+    IniciarSesionController.java
+    VerCatalogoController.java
+    InformacionLibrosController.java
+    AgregarLibrosController.java
+    BaseDatosUsuariosController.java
+    AgregarUsuariosController.java
+    RealizarPrestamoController.java
+    PrestamosActualesController.java
+    InformacionPrestamosController.java
+  model/
+    Libro.java
+    EjemplarLibro.java
+    UsuarioBiblioteca.java
+    Prestamo.java
+    Sancion.java
+  model/estados/
+    EstadoLibro.java
+    TipoEjemplar.java
+    EstadoPrestamo.java
+    EstadoSancion.java
+  model/universidad/
+    EstudianteUniversidad.java
+  repository/
+    LibroRepository.java
+    EjemplarLibroRepository.java
+    UsuarioRepository.java
+    PrestamoRepository.java
+    SancionRepository.java
+  repository/universidad/
+    EstudianteRepository.java
+  service/
+    LibroService.java
+    EjemplarLibroService.java
+    RegistroUsuarioService.java
+    PrestamoService.java
+    SancionService.java
+  util/
+    ConexionBD.java
+    ConexionBibliotecaBD.java
+    ConexionUniversidadBD.java
+    Navegador.java
+
+src/main/resources/
+  database.properties
+  uso/proyectoconstsoftware/view/
+    PaginaPrincipal.fxml
+    Administrador.fxml
+    IniciarSesion.fxml
+    VerCatalogo.fxml
+    InformacionLibros.fxml
+    AgregarLibros.fxml
+    BaseDatosUsuarios.fxml
+    AgregarUsuarios.fxml
+    RealizarPrestamo.fxml
+    PrestamosActuales.fxml
+    InformacionPrestamos.fxml
+  uso/proyectoconstsoftware/css/
+    estilos.css
+  uso/proyectoconstsoftware/images/
+    iconos y portadas</pre>
+
+  <h2>4. Arquitectura requerida</h2>
+  <p>
+    Usa una arquitectura por capas. Los controladores JavaFX solo deben manejar eventos de interfaz,
+    lectura de campos, carga de tablas y mensajes visuales. Las reglas de negocio deben vivir en servicios.
+    Los repositorios deben encapsular SQL y mapear ResultSet a modelos. Los modelos deben representar el
+    dominio y contener reglas locales simples.
+  </p>
+  <pre>FXML -> Controller -> Service -> Repository -> PostgreSQL
+                  -> Model / Enums</pre>
+  <ul>
+    <li>No pongas SQL en controladores.</li>
+    <li>No pongas reglas complejas de negocio en FXML ni en controladores.</li>
+    <li>No uses concatenacion de SQL con entradas del usuario; usa PreparedStatement.</li>
+    <li>Valida entradas en servicios y muestra errores amigables desde los controladores.</li>
+    <li>Centraliza navegacion en una clase Navegador.</li>
+  </ul>
+
+  <h2>5. Dominio y clases principales</h2>
+  <h3>5.1 Libro</h3>
+  <p>
+    Representa un titulo del catalogo. Campos: id, titulo, autor, anio, edicion, lugar,
+    rutaPortada y listaDeEjemplares.
+  </p>
+  <p>
+    Metodos: constructores con y sin id, getters y setters, cargarEjemplares, agregarEjemplar,
+    getNumeroDeEjemplaresTotales, getNumeroDeEjemplaresDisponibles,
+    getNumeroDeEjemplaresDisponiblesParaPrestamo, getNumeroDeEjemplaresPrestados,
+    getNumeroDeEjemplaresNoDisponibles, getNumeroDeEjemplaresParaConsulta y
+    getNumeroDeEjemplaresParaPrestamo.
+  </p>
+
+  <h3>5.2 EjemplarLibro</h3>
+  <p>
+    Representa una copia fisica de un libro. Campos: id, libroId, numeroEjemplar, tipo,
+    estado, plantel y nota.
+  </p>
+  <p>
+    Metodos: getters, registrarPrestamo, registrarDevolucion y retirar. registrarPrestamo debe
+    rechazar ejemplares de consulta y ejemplares no disponibles. registrarDevolucion debe rechazar
+    ejemplares que no esten prestados.
+  </p>
+
+  <h3>5.3 UsuarioBiblioteca</h3>
+  <p>
+    Representa a un estudiante registrado en biblioteca. Campos: idUsuarioBiblioteca,
+    idEstudianteUniversidad y matricula. Puede exponer listas de prestamos y sanciones si se necesitan
+    para vistas, pero la regla de maximo de prestamos debe validarse contra prestamos activos persistidos.
+  </p>
+
+  <h3>5.4 Prestamo</h3>
+  <p>
+    Campos: idPrestamo, usuarioId, libroId, numeroDeEjemplar, fechaPrestamo, fechaLimite,
+    fechaDevolucionReal y estado. EstadoPrestamo debe tener ACTIVO, DEVUELTO y VENCIDO.
+  </p>
+  <p>
+    Metodos: getters, estaVencido(LocalDate hoy), registrarDevolucion(LocalDate fechaDevolucion)
+    y marcarComoVencido(LocalDate hoy).
+  </p>
+
+  <h3>5.5 Sancion</h3>
+  <p>
+    Campos: idSancion, idUsuario, idPrestamo, fechaInicio, dias, motivo y estado.
+    EstadoSancion debe tener ACTIVA y CUMPLIDA.
+  </p>
+  <p>
+    Metodos: getters, getFechaFin, estaActiva(LocalDate hoy) y marcarCumplida(LocalDate hoy).
+    La fecha de fin puede calcularse con fechaInicio.plusDays(dias).
+  </p>
+
+  <h3>5.6 EstudianteUniversidad</h3>
+  <p>
+    Modelo de lectura de la base universitaria. Campos: idEstudianteUniversidad, matricula,
+    nombre, apellidoPaterno, apellidoMaterno, plantel, materiasInscritas y correo.
+    Metodo adicional: getNombreCompleto.
+  </p>
+
+  <h2>6. Reglas de negocio obligatorias</h2>
+  <ul>
+    <li>Un usuario puede tener maximo tres prestamos activos al mismo tiempo.</li>
+    <li>La duracion de cada prestamo es de siete dias naturales.</li>
+    <li>Un usuario con al menos una sancion activa no puede pedir nuevos prestamos.</li>
+    <li>Si un usuario devuelve un libro despues de la fecha limite, se crea una sancion de quince dias.</li>
+    <li>Las sanciones pueden solaparse. Cada devolucion tardia crea una sancion nueva, aunque el usuario ya tenga otra sancion activa.</li>
+    <li>Un ejemplar de tipo CONSULTA no puede prestarse.</li>
+    <li>Un ejemplar PRESTADO o NO_DISPONIBLE no puede prestarse.</li>
+    <li>Al prestar un ejemplar, su estado debe pasar a PRESTADO.</li>
+    <li>Al devolver un ejemplar, su estado debe pasar a DISPONIBLE, salvo que haya una regla futura de retiro o dano.</li>
+  </ul>
+
+  <h2>7. Casos de uso</h2>
+  <h3>7.1 Catalogo publico</h3>
+  <ul>
+    <li>Mostrar libros en tarjetas con portada, titulo, autor y disponibilidad.</li>
+    <li>Permitir busqueda por titulo, autor o id.</li>
+    <li>Permitir filtro por biblioteca o plantel si existe informacion de ejemplares.</li>
+    <li>Mostrar detalle del libro con datos bibliograficos y lista de ejemplares.</li>
+  </ul>
+
+  <h3>7.2 Administracion de libros</h3>
+  <ul>
+    <li>Listar libros en tabla.</li>
+    <li>Agregar libro con titulo, autor, anio, edicion, lugar y ruta de portada opcional.</li>
+    <li>Editar libro existente.</li>
+    <li>Eliminar libro por id, idealmente bloqueando eliminacion si tiene prestamos activos.</li>
+    <li>Administrar ejemplares: agregar, listar, retirar y consultar estado.</li>
+  </ul>
+
+  <h3>7.3 Registro de usuarios</h3>
+  <ul>
+    <li>Buscar estudiantes desde la base universitaria por nombre o matricula.</li>
+    <li>Registrar en biblioteca solo estudiantes existentes.</li>
+    <li>Rechazar estudiantes sin materias inscritas.</li>
+    <li>Rechazar matriculas ya registradas en biblioteca.</li>
+  </ul>
+
+  <h3>7.4 Prestamos</h3>
+  <ul>
+    <li>Buscar usuario por matricula.</li>
+    <li>Seleccionar libro y ejemplar disponible para prestamo.</li>
+    <li>Antes de guardar, validar sancion activa, cupo de tres prestamos y disponibilidad del ejemplar.</li>
+    <li>Crear prestamo con fechaPrestamo igual a hoy y fechaLimite igual a hoy mas siete dias.</li>
+    <li>Actualizar estado del ejemplar a PRESTADO.</li>
+  </ul>
+
+  <h3>7.5 Devoluciones</h3>
+  <ul>
+    <li>Buscar prestamo activo por id o por usuario.</li>
+    <li>Registrar fecha real de devolucion.</li>
+    <li>Marcar prestamo como DEVUELTO.</li>
+    <li>Actualizar estado del ejemplar a DISPONIBLE.</li>
+    <li>Si la fecha real es posterior a la fecha limite, crear sancion de quince dias.</li>
+    <li>No impedir la creacion de una sancion por existir otra sancion activa.</li>
+  </ul>
+
+  <h2>8. Servicios esperados</h2>
+  <h3>8.1 LibroService</h3>
+  <pre>public boolean registrarLibro(String titulo, String autor, String anio, String edicion, String lugar);
+public boolean registrarLibro(String titulo, String autor, String anio, String edicion, String lugar, String rutaPortada);
+public boolean eliminarLibro(Libro libro);
+public boolean eliminarLibro(int id);
+public Libro buscarLibroPorId(int id);
+public Libro obtenerLibroPorId(int id);
+public boolean actualizarLibro(int id, String titulo, String autor, String anio, String edicion, String lugar);
+public boolean actualizarLibro(int id, String titulo, String autor, String anio, String edicion, String lugar, String rutaPortada);
+public List&lt;Libro&gt; listarTodos();
+public List&lt;Libro&gt; buscarLibroPorTitulo(String titulo);
+public List&lt;Libro&gt; buscarLibroPorAutor(String autor);</pre>
+
+  <h3>8.2 RegistroUsuarioService</h3>
+  <pre>public List&lt;EstudianteUniversidad&gt; buscarEstudiantesPorNombre(String texto);
+public UsuarioBiblioteca registrarDesdeMatricula(String matricula);
+public UsuarioBiblioteca registrarDesdeEstudiante(EstudianteUniversidad estudiante);</pre>
+
+  <h3>8.3 PrestamoService</h3>
+  <pre>private static final int MAX_PRESTAMOS_ACTIVOS = 3;
+private static final int DIAS_PRESTAMO = 7;
+
+public Prestamo registrarPrestamo(String matricula, int libroId, int numeroDeEjemplar);
+public Prestamo devolverLibro(int prestamoId);
+public List&lt;Prestamo&gt; listarPrestamosActivos();
+public List&lt;Prestamo&gt; listarPrestamosActivosPorUsuario(int usuarioId);
+public boolean usuarioTieneSancionActiva(int usuarioId);
+public void marcarPrestamosVencidos(LocalDate fecha);</pre>
+
+  <h3>8.4 SancionService</h3>
+  <pre>private static final int DIAS_SANCION_RETRASO = 15;
+
+public boolean usuarioEstaSancionado(int usuarioId, LocalDate fecha);
+public List&lt;Sancion&gt; obtenerSancionesActivas(int usuarioId, LocalDate fecha);
+public Sancion crearSancionPorRetraso(Prestamo prestamo, LocalDate fechaDevolucion);
+public void actualizarSancionesCumplidas(LocalDate fecha);</pre>
+
+  <h2>9. Repositorios esperados</h2>
+  <h3>9.1 PrestamoRepository</h3>
+  <pre>public Prestamo guardar(Prestamo prestamo);
+public Optional&lt;Prestamo&gt; buscarPorId(int idPrestamo);
+public boolean actualizar(Prestamo prestamo);
+public List&lt;Prestamo&gt; buscarActivos();
+public List&lt;Prestamo&gt; buscarActivosPorUsuario(int usuarioId);
+public int contarActivosPorUsuario(int usuarioId);
+public List&lt;Prestamo&gt; buscarVencidosActivos(LocalDate fecha);
+public boolean existePrestamoActivoDeEjemplar(int libroId, int numeroDeEjemplar);
+public boolean registrarDevolucion(int prestamoId, LocalDate fechaDevolucion, EstadoPrestamo estadoFinal);</pre>
+
+  <h3>9.2 SancionRepository</h3>
+  <pre>public Sancion guardar(Sancion sancion);
+public Optional&lt;Sancion&gt; buscarPorId(int idSancion);
+public List&lt;Sancion&gt; buscarPorUsuario(int usuarioId);
+public List&lt;Sancion&gt; buscarActivasPorUsuario(int usuarioId, LocalDate fecha);
+public boolean existeActivaPorUsuario(int usuarioId, LocalDate fecha);
+public List&lt;Sancion&gt; buscarVencidasNoCumplidas(LocalDate fecha);
+public boolean marcarCumplida(int idSancion, LocalDate fecha);</pre>
+
+  <h3>9.3 Otros repositorios</h3>
+  <ul>
+    <li>LibroRepository: guardarLibro, eliminarLibro, buscarPorId, buscarPorTitulo, buscarPorAutor, editarLibro y listarTodos.</li>
+    <li>EjemplarLibroRepository: agregarEjemplar, verListaDeEjemplares, buscarPorLibroYNumero, actualizarEstado, listarDisponiblesParaPrestamo.</li>
+    <li>UsuarioRepository: guardar, buscarPorId, buscarPorMatricula, existePorMatricula y listarTodos.</li>
+    <li>EstudianteRepository: listarTodos, buscarPorId, buscarPorMatricula y buscarPorNombre.</li>
+  </ul>
+
+  <h2>10. Esquema de base de datos recomendado</h2>
+  <pre>CREATE TABLE libros (
+  id SERIAL PRIMARY KEY,
+  titulo VARCHAR(255) NOT NULL,
+  autor VARCHAR(255) NOT NULL,
+  anio VARCHAR(20),
+  edicion VARCHAR(120),
+  lugar VARCHAR(160),
+  ruta_portada VARCHAR(500)
+);
+
+CREATE TABLE ejemplares_libro (
+  id SERIAL PRIMARY KEY,
+  libro_id INTEGER NOT NULL REFERENCES libros(id) ON DELETE CASCADE,
+  numero_ejemplar INTEGER NOT NULL,
+  tipo VARCHAR(30) NOT NULL CHECK (tipo IN ('CONSULTA', 'PRESTAMO')),
+  estado VARCHAR(30) NOT NULL CHECK (estado IN ('PRESTADO', 'DISPONIBLE', 'NO_DISPONIBLE')),
+  plantel VARCHAR(120) NOT NULL,
+  nota VARCHAR(255),
+  UNIQUE (libro_id, numero_ejemplar)
+);
+
+CREATE TABLE usuarios_biblioteca (
+  id SERIAL PRIMARY KEY,
+  estudiante_id_universidad INTEGER NOT NULL,
+  matricula VARCHAR(20) NOT NULL UNIQUE,
+  activo BOOLEAN NOT NULL DEFAULT TRUE,
+  fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE prestamos (
+  id SERIAL PRIMARY KEY,
+  usuario_id INTEGER NOT NULL REFERENCES usuarios_biblioteca(id),
+  libro_id INTEGER NOT NULL REFERENCES libros(id),
+  numero_ejemplar INTEGER NOT NULL,
+  fecha_prestamo DATE NOT NULL,
+  fecha_limite DATE NOT NULL,
+  fecha_devolucion_real DATE,
+  estado VARCHAR(30) NOT NULL CHECK (estado IN ('ACTIVO', 'DEVUELTO', 'VENCIDO'))
+);
+
+CREATE TABLE sanciones (
+  id SERIAL PRIMARY KEY,
+  usuario_id INTEGER NOT NULL REFERENCES usuarios_biblioteca(id),
+  prestamo_id INTEGER NOT NULL REFERENCES prestamos(id),
+  fecha_inicio DATE NOT NULL,
+  dias INTEGER NOT NULL CHECK (dias &gt;= 0),
+  motivo VARCHAR(255) NOT NULL,
+  estado VARCHAR(30) NOT NULL CHECK (estado IN ('ACTIVA', 'CUMPLIDA'))
+);</pre>
+
+  <p>
+    Agrega indices por campos consultados con frecuencia: matricula, libro_id, usuario_id, estado,
+    fecha_limite, fecha_inicio.
+  </p>
+
+  <h2>11. Flujo exacto de registrar prestamo</h2>
+  <pre>1. Recibir matricula, libroId y numeroDeEjemplar.
+2. Buscar usuario por matricula. Si no existe, lanzar IllegalArgumentException.
+3. Consultar si el usuario tiene sancion activa hoy. Si tiene, rechazar prestamo.
+4. Contar prestamos activos del usuario. Si tiene 3 o mas, rechazar prestamo.
+5. Buscar libro por id. Si no existe, rechazar.
+6. Buscar ejemplar por libroId y numeroDeEjemplar.
+7. Validar que el ejemplar sea de tipo PRESTAMO y estado DISPONIBLE.
+8. Validar que no exista prestamo activo para ese ejemplar.
+9. Crear Prestamo ACTIVO con fechaPrestamo = hoy y fechaLimite = hoy.plusDays(7).
+10. Guardar prestamo.
+11. Actualizar ejemplar a PRESTADO.
+12. Devolver prestamo persistido.</pre>
+
+  <h2>12. Flujo exacto de devolver libro</h2>
+  <pre>1. Recibir prestamoId.
+2. Buscar prestamo por id. Si no existe, lanzar IllegalArgumentException.
+3. Validar que el prestamo este ACTIVO o VENCIDO, pero no DEVUELTO.
+4. Definir hoy como fecha de devolucion.
+5. Calcular devueltoConRetraso = hoy.isAfter(prestamo.getFechaLimite()).
+6. Registrar devolucion en el prestamo y marcar estado DEVUELTO.
+7. Actualizar prestamo en base de datos.
+8. Actualizar ejemplar a DISPONIBLE.
+9. Si devueltoConRetraso es true, crear una sancion nueva de 15 dias.
+10. No revisar si ya hay sanciones activas para decidir crear la sancion.
+11. Devolver prestamo actualizado.</pre>
+
+  <h2>13. Interfaz grafica</h2>
+  <p>
+    La interfaz debe sentirse como una herramienta administrativa universitaria: clara, sobria y facil de escanear.
+    Usa tablas para listas de datos, formularios compactos para altas y ediciones, botones claros para acciones,
+    y alertas JavaFX para errores o confirmaciones.
+  </p>
+  <ul>
+    <li>PaginaPrincipal: catalogo publico con buscador, filtros, tarjetas y paginacion.</li>
+    <li>IniciarSesion: pantalla simple para entrar al panel de administrador.</li>
+    <li>Administrador: layout con menu lateral y contenedor central para cargar vistas.</li>
+    <li>VerCatalogo: tabla de libros con busqueda y accion para ver detalle.</li>
+    <li>InformacionLibros: detalle del libro, portada y tabla de ejemplares.</li>
+    <li>AgregarLibros: formulario para registrar libros.</li>
+    <li>BaseDatosUsuarios: tabla de usuarios registrados.</li>
+    <li>AgregarUsuarios: busqueda de estudiantes y registro en biblioteca.</li>
+    <li>RealizarPrestamo: formulario de matricula, libro, ejemplar y confirmacion de prestamo.</li>
+    <li>PrestamosActuales: tabla de prestamos activos y vencidos.</li>
+    <li>InformacionPrestamos: detalle o historial de prestamos y devoluciones.</li>
+  </ul>
+
+  <h2>14. Validaciones y errores</h2>
+  <ul>
+    <li>Rechaza campos obligatorios vacios.</li>
+    <li>Rechaza ids menores o iguales a cero.</li>
+    <li>Muestra mensajes claros: usuario no existe, libro no existe, ejemplar no disponible, usuario sancionado, maximo de prestamos alcanzado.</li>
+    <li>En repositorios, convierte SQLException en IllegalStateException para errores criticos o devuelve false/lista vacia cuando el contrato lo especifique.</li>
+    <li>No ocultes errores silenciosamente durante operaciones criticas de prestamo, devolucion o sancion.</li>
+  </ul>
+
+  <h2>15. Pruebas minimas obligatorias</h2>
+  <ul>
+    <li>LibroService registra libro valido.</li>
+    <li>LibroService rechaza titulo vacio o autor vacio.</li>
+    <li>RegistroUsuarioService rechaza estudiante inexistente.</li>
+    <li>RegistroUsuarioService rechaza estudiante sin materias inscritas.</li>
+    <li>PrestamoService permite el primer, segundo y tercer prestamo activo.</li>
+    <li>PrestamoService rechaza el cuarto prestamo activo.</li>
+    <li>PrestamoService rechaza prestamo si hay sancion activa.</li>
+    <li>PrestamoService crea prestamo con fecha limite siete dias despues.</li>
+    <li>PrestamoService al devolver tarde crea sancion de quince dias.</li>
+    <li>PrestamoService al devolver dos libros tarde crea dos sanciones independientes y solapadas.</li>
+    <li>SancionService indica usuario sancionado si existe al menos una sancion activa.</li>
+    <li>SancionService marca sanciones vencidas como cumplidas.</li>
+  </ul>
+
+  <h2>16. Criterios de aceptacion</h2>
+  <ul>
+    <li>El proyecto compila con Maven.</li>
+    <li>La aplicacion inicia con JavaFX y carga PaginaPrincipal.fxml.</li>
+    <li>Se puede registrar un libro y consultarlo en catalogo.</li>
+    <li>Se puede registrar un usuario de biblioteca desde un estudiante existente.</li>
+    <li>Se puede prestar un ejemplar disponible a un usuario sin sanciones y con menos de tres prestamos activos.</li>
+    <li>Se bloquea el cuarto prestamo activo del mismo usuario.</li>
+    <li>Se bloquean nuevos prestamos cuando el usuario tiene sancion activa.</li>
+    <li>Una devolucion tardia crea una sancion de quince dias.</li>
+    <li>Dos devoluciones tardias en fechas distintas crean dos sanciones con fechas de fin distintas.</li>
+    <li>Los repositorios no pierden datos al reiniciar la aplicacion porque usan PostgreSQL.</li>
+  </ul>
+
+  <h2>17. Prompt maestro sugerido</h2>
+  <pre>Actua como un ingeniero senior Java. Genera una aplicacion Maven de escritorio llamada
+BibliotecaUniversitaria usando JavaFX, FXML, PostgreSQL, JDBC, JUnit 5 y Mockito.
+
+Implementa una arquitectura por capas:
+controller -> service -> repository -> model.
+
+La aplicacion debe administrar catalogo de libros, ejemplares fisicos, usuarios de biblioteca,
+prestamos, devoluciones y sanciones.
+
+Respeta estas reglas:
+- Maximo tres prestamos activos por usuario.
+- Cada prestamo dura siete dias.
+- Si una devolucion ocurre despues de la fecha limite, crea una sancion de quince dias.
+- Un usuario con cualquier sancion activa no puede pedir nuevos prestamos.
+- Las sanciones pueden solaparse: cada devolucion tardia crea una nueva sancion aunque ya exista otra activa.
+- Los ejemplares de consulta no se prestan.
+- Un ejemplar prestado o no disponible no se presta.
+
+Crea modelos, enums, repositorios JDBC, servicios con reglas de negocio, controladores JavaFX,
+vistas FXML, CSS, database.properties, pom.xml y pruebas unitarias.
+
+No pongas SQL en controladores. No pongas reglas de negocio complejas en controladores.
+Usa PreparedStatement. Agrega validaciones y mensajes claros.
+Entrega codigo compilable y pruebas para las reglas criticas de prestamos y sanciones.</pre>
+
+  <h2>18. Orden recomendado para que la IA implemente</h2>
+  <ol>
+    <li>Crear pom.xml con dependencias y plugins.</li>
+    <li>Crear modelos y enums.</li>
+    <li>Crear utilidades de conexion y navegacion.</li>
+    <li>Crear esquema SQL y repositorios JDBC.</li>
+    <li>Crear servicios y reglas de negocio.</li>
+    <li>Crear pruebas unitarias de servicios.</li>
+    <li>Crear FXML y controladores.</li>
+    <li>Crear CSS y recursos visuales basicos.</li>
+    <li>Ejecutar mvn test.</li>
+    <li>Ejecutar mvn javafx:run y corregir errores de integracion.</li>
+  </ol>
+</body>
+</html>

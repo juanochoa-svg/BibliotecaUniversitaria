@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="577.0" prefWidth="740.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="577.0" prefWidth="740.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uso.proyectoconstsoftware.controller.PrestamosActualesController">
    <children>
       <VBox layoutX="14.0" layoutY="14.0" prefHeight="372.0" prefWidth="528.0" spacing="10.0" style="-fx-background-color: #f5ebe0;" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="14.0">
          <children>
@@ -23,17 +23,18 @@
             </Label>
             <FlowPane hgap="8.0" vgap="8.0">
                <children>
-                  <TextField prefWidth="200.0" promptText="Buscar usuario" />
-                  <TextField prefWidth="180.0" promptText="Buscar libro" />
-                  <Button mnemonicParsing="false" text="Filtrar" />
+                  <TextField fx:id="campoBuscarUsuario" onAction="#filtrar" prefWidth="200.0" promptText="Buscar usuario" />
+                  <TextField fx:id="campoBuscarLibro" onAction="#filtrar" prefWidth="180.0" promptText="Buscar libro" />
+                  <Button mnemonicParsing="false" onAction="#filtrar" text="Filtrar" />
                </children>
             </FlowPane>
-            <TableView maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="500.0" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaPrestamos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="500.0" VBox.vgrow="ALWAYS">
                <columns>
-                  <TableColumn prefWidth="150.0" text="Usuario" />
-                  <TableColumn prefWidth="170.0" text="Libro" />
-                  <TableColumn prefWidth="90.0" text="Salida" />
-                  <TableColumn prefWidth="90.0" text="Límite" />
+                  <TableColumn fx:id="columnaUsuario" prefWidth="180.0" text="Usuario" />
+                  <TableColumn fx:id="columnaLibro" prefWidth="210.0" text="Libro" />
+                  <TableColumn fx:id="columnaSalida" prefWidth="90.0" text="Salida" />
+                  <TableColumn fx:id="columnaLimite" prefWidth="90.0" text="Límite" />
+                  <TableColumn fx:id="columnaEstado" prefWidth="100.0" text="Estado" />
                </columns>
             </TableView>
          </children>

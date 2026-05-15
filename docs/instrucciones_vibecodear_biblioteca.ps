@@ -1,0 +1,874 @@
+%!PS-Adobe-3.0
+%%BoundingBox: 0 0 612 792
+%%Pages: (atend)
+%%EndComments
+%%Page: 1 1
+/Helvetica-Bold findfont 18 scalefont setfont
+54 738 moveto (Instrucciones para IA: generar la aplicacion Biblioteca) show
+/Helvetica-Bold findfont 18 scalefont setfont
+54 714 moveto (Universitaria) show
+/Helvetica findfont 9 scalefont setfont
+54 678 moveto (Este documento sirve como especificacion para pedirle a una IA que genere desde cero una) show
+/Helvetica findfont 9 scalefont setfont
+54 666 moveto (aplicacion de escritorio llamada Biblioteca Universitaria. La aplicacion debe administrar) show
+/Helvetica findfont 9 scalefont setfont
+54 654 moveto (catalogo de libros, ejemplares fisicos, usuarios, prestamos, devoluciones y sanciones.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 630 moveto (1. Objetivo general) show
+/Helvetica findfont 9 scalefont setfont
+54 604 moveto (Genera una aplicacion Java de escritorio con JavaFX, FXML, Maven, PostgreSQL y JDBC. Debe) show
+/Helvetica findfont 9 scalefont setfont
+54 592 moveto (permitir consultar un catalogo publico de libros y administrar, desde una vista de) show
+/Helvetica findfont 9 scalefont setfont
+54 580 moveto (administrador, libros, ejemplares, usuarios de biblioteca, prestamos activos, devoluciones y) show
+/Helvetica findfont 9 scalefont setfont
+54 568 moveto (sanciones por retraso.) show
+/Helvetica findfont 9 scalefont setfont
+54 550 moveto (El resultado debe ser un proyecto Maven compilable, organizado por paquetes, con separacion) show
+/Helvetica findfont 9 scalefont setfont
+54 538 moveto (clara entre presentacion, servicios, repositorios, modelos de dominio, utilidades e) show
+/Helvetica findfont 9 scalefont setfont
+54 526 moveto (infraestructura.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 502 moveto (2. Stack tecnico obligatorio) show
+/Helvetica findfont 9 scalefont setfont
+54 476 moveto (- Lenguaje: Java.) show
+/Helvetica findfont 9 scalefont setfont
+54 458 moveto (- UI: JavaFX con archivos FXML.) show
+/Helvetica findfont 9 scalefont setfont
+54 440 moveto (- Construccion: Maven.) show
+/Helvetica findfont 9 scalefont setfont
+54 422 moveto (- Base de datos: PostgreSQL.) show
+/Helvetica findfont 9 scalefont setfont
+54 404 moveto (- Acceso a datos: JDBC con PreparedStatement.) show
+/Helvetica findfont 9 scalefont setfont
+54 386 moveto (- Pruebas: JUnit 5 y Mockito.) show
+/Helvetica findfont 9 scalefont setfont
+54 368 moveto (- Empaquetado: JAR ejecutable mediante javafx-maven-plugin.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 344 moveto (3. Estructura del proyecto) show
+/Courier findfont 8 scalefont setfont
+54 318 moveto (src/main/java/uso/proyectoconstsoftware/) show
+/Courier findfont 8 scalefont setfont
+54 308 moveto (  app/) show
+/Courier findfont 8 scalefont setfont
+54 298 moveto (    BibliotecaUniversitaria.java) show
+/Courier findfont 8 scalefont setfont
+54 288 moveto (  controller/) show
+/Courier findfont 8 scalefont setfont
+54 278 moveto (    PaginaPrincipalController.java) show
+/Courier findfont 8 scalefont setfont
+54 268 moveto (    AdministradorController.java) show
+/Courier findfont 8 scalefont setfont
+54 258 moveto (    IniciarSesionController.java) show
+/Courier findfont 8 scalefont setfont
+54 248 moveto (    VerCatalogoController.java) show
+/Courier findfont 8 scalefont setfont
+54 238 moveto (    InformacionLibrosController.java) show
+/Courier findfont 8 scalefont setfont
+54 228 moveto (    AgregarLibrosController.java) show
+/Courier findfont 8 scalefont setfont
+54 218 moveto (    BaseDatosUsuariosController.java) show
+/Courier findfont 8 scalefont setfont
+54 208 moveto (    AgregarUsuariosController.java) show
+/Courier findfont 8 scalefont setfont
+54 198 moveto (    RealizarPrestamoController.java) show
+/Courier findfont 8 scalefont setfont
+54 188 moveto (    PrestamosActualesController.java) show
+/Courier findfont 8 scalefont setfont
+54 178 moveto (    InformacionPrestamosController.java) show
+/Courier findfont 8 scalefont setfont
+54 168 moveto (  model/) show
+/Courier findfont 8 scalefont setfont
+54 158 moveto (    Libro.java) show
+/Courier findfont 8 scalefont setfont
+54 148 moveto (    EjemplarLibro.java) show
+/Courier findfont 8 scalefont setfont
+54 138 moveto (    UsuarioBiblioteca.java) show
+/Courier findfont 8 scalefont setfont
+54 128 moveto (    Prestamo.java) show
+/Courier findfont 8 scalefont setfont
+54 118 moveto (    Sancion.java) show
+/Courier findfont 8 scalefont setfont
+54 108 moveto (  model/estados/) show
+/Courier findfont 8 scalefont setfont
+54 98 moveto (    EstadoLibro.java) show
+/Courier findfont 8 scalefont setfont
+54 88 moveto (    TipoEjemplar.java) show
+/Courier findfont 8 scalefont setfont
+54 78 moveto (    EstadoPrestamo.java) show
+/Courier findfont 8 scalefont setfont
+54 68 moveto (    EstadoSancion.java) show
+showpage
+%%Page: 2 2
+/Courier findfont 8 scalefont setfont
+54 738 moveto (  model/universidad/) show
+/Courier findfont 8 scalefont setfont
+54 728 moveto (    EstudianteUniversidad.java) show
+/Courier findfont 8 scalefont setfont
+54 718 moveto (  repository/) show
+/Courier findfont 8 scalefont setfont
+54 708 moveto (    LibroRepository.java) show
+/Courier findfont 8 scalefont setfont
+54 698 moveto (    EjemplarLibroRepository.java) show
+/Courier findfont 8 scalefont setfont
+54 688 moveto (    UsuarioRepository.java) show
+/Courier findfont 8 scalefont setfont
+54 678 moveto (    PrestamoRepository.java) show
+/Courier findfont 8 scalefont setfont
+54 668 moveto (    SancionRepository.java) show
+/Courier findfont 8 scalefont setfont
+54 658 moveto (  repository/universidad/) show
+/Courier findfont 8 scalefont setfont
+54 648 moveto (    EstudianteRepository.java) show
+/Courier findfont 8 scalefont setfont
+54 638 moveto (  service/) show
+/Courier findfont 8 scalefont setfont
+54 628 moveto (    LibroService.java) show
+/Courier findfont 8 scalefont setfont
+54 618 moveto (    EjemplarLibroService.java) show
+/Courier findfont 8 scalefont setfont
+54 608 moveto (    RegistroUsuarioService.java) show
+/Courier findfont 8 scalefont setfont
+54 598 moveto (    PrestamoService.java) show
+/Courier findfont 8 scalefont setfont
+54 588 moveto (    SancionService.java) show
+/Courier findfont 8 scalefont setfont
+54 578 moveto (  util/) show
+/Courier findfont 8 scalefont setfont
+54 568 moveto (    ConexionBD.java) show
+/Courier findfont 8 scalefont setfont
+54 558 moveto (    ConexionBibliotecaBD.java) show
+/Courier findfont 8 scalefont setfont
+54 548 moveto (    ConexionUniversidadBD.java) show
+/Courier findfont 8 scalefont setfont
+54 538 moveto (    Navegador.java) show
+/Courier findfont 8 scalefont setfont
+54 528 moveto () show
+/Courier findfont 8 scalefont setfont
+54 518 moveto (src/main/resources/) show
+/Courier findfont 8 scalefont setfont
+54 508 moveto (  database.properties) show
+/Courier findfont 8 scalefont setfont
+54 498 moveto (  uso/proyectoconstsoftware/view/) show
+/Courier findfont 8 scalefont setfont
+54 488 moveto (    PaginaPrincipal.fxml) show
+/Courier findfont 8 scalefont setfont
+54 478 moveto (    Administrador.fxml) show
+/Courier findfont 8 scalefont setfont
+54 468 moveto (    IniciarSesion.fxml) show
+/Courier findfont 8 scalefont setfont
+54 458 moveto (    VerCatalogo.fxml) show
+/Courier findfont 8 scalefont setfont
+54 448 moveto (    InformacionLibros.fxml) show
+/Courier findfont 8 scalefont setfont
+54 438 moveto (    AgregarLibros.fxml) show
+/Courier findfont 8 scalefont setfont
+54 428 moveto (    BaseDatosUsuarios.fxml) show
+/Courier findfont 8 scalefont setfont
+54 418 moveto (    AgregarUsuarios.fxml) show
+/Courier findfont 8 scalefont setfont
+54 408 moveto (    RealizarPrestamo.fxml) show
+/Courier findfont 8 scalefont setfont
+54 398 moveto (    PrestamosActuales.fxml) show
+/Courier findfont 8 scalefont setfont
+54 388 moveto (    InformacionPrestamos.fxml) show
+/Courier findfont 8 scalefont setfont
+54 378 moveto (  uso/proyectoconstsoftware/css/) show
+/Courier findfont 8 scalefont setfont
+54 368 moveto (    estilos.css) show
+/Courier findfont 8 scalefont setfont
+54 358 moveto (  uso/proyectoconstsoftware/images/) show
+/Courier findfont 8 scalefont setfont
+54 348 moveto (    iconos y portadas) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 326 moveto (4. Arquitectura requerida) show
+/Helvetica findfont 9 scalefont setfont
+54 300 moveto (Usa una arquitectura por capas. Los controladores JavaFX solo deben manejar eventos de) show
+/Helvetica findfont 9 scalefont setfont
+54 288 moveto (interfaz, lectura de campos, carga de tablas y mensajes visuales. Las reglas de negocio) show
+/Helvetica findfont 9 scalefont setfont
+54 276 moveto (deben vivir en servicios. Los repositorios deben encapsular SQL y mapear ResultSet a) show
+/Helvetica findfont 9 scalefont setfont
+54 264 moveto (modelos. Los modelos deben representar el dominio y contener reglas locales simples.) show
+/Courier findfont 8 scalefont setfont
+54 246 moveto (FXML -> Controller -> Service -> Repository -> PostgreSQL) show
+/Courier findfont 8 scalefont setfont
+54 236 moveto (                  -> Model / Enums) show
+/Helvetica findfont 9 scalefont setfont
+54 220 moveto (- No pongas SQL en controladores.) show
+/Helvetica findfont 9 scalefont setfont
+54 202 moveto (- No pongas reglas complejas de negocio en FXML ni en controladores.) show
+/Helvetica findfont 9 scalefont setfont
+54 184 moveto (- No uses concatenacion de SQL con entradas del usuario; usa PreparedStatement.) show
+/Helvetica findfont 9 scalefont setfont
+54 166 moveto (- Valida entradas en servicios y muestra errores amigables desde los controladores.) show
+/Helvetica findfont 9 scalefont setfont
+54 148 moveto (- Centraliza navegacion en una clase Navegador.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 124 moveto (5. Dominio y clases principales) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 92 moveto (5.1 Libro) show
+/Helvetica findfont 9 scalefont setfont
+54 70 moveto (Representa un titulo del catalogo. Campos: id, titulo, autor, anio, edicion, lugar,) show
+showpage
+%%Page: 3 3
+/Helvetica findfont 9 scalefont setfont
+54 738 moveto (rutaPortada y listaDeEjemplares.) show
+/Helvetica findfont 9 scalefont setfont
+54 720 moveto (Metodos: constructores con y sin id, getters y setters, cargarEjemplares, agregarEjemplar,) show
+/Helvetica findfont 9 scalefont setfont
+54 708 moveto (getNumeroDeEjemplaresTotales, getNumeroDeEjemplaresDisponibles,) show
+/Helvetica findfont 9 scalefont setfont
+54 696 moveto (getNumeroDeEjemplaresDisponiblesParaPrestamo, getNumeroDeEjemplaresPrestados,) show
+/Helvetica findfont 9 scalefont setfont
+54 684 moveto (getNumeroDeEjemplaresNoDisponibles, getNumeroDeEjemplaresParaConsulta y) show
+/Helvetica findfont 9 scalefont setfont
+54 672 moveto (getNumeroDeEjemplaresParaPrestamo.) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 648 moveto (5.2 EjemplarLibro) show
+/Helvetica findfont 9 scalefont setfont
+54 626 moveto (Representa una copia fisica de un libro. Campos: id, libroId, numeroEjemplar, tipo, estado,) show
+/Helvetica findfont 9 scalefont setfont
+54 614 moveto (plantel y nota.) show
+/Helvetica findfont 9 scalefont setfont
+54 596 moveto (Metodos: getters, registrarPrestamo, registrarDevolucion y retirar. registrarPrestamo debe) show
+/Helvetica findfont 9 scalefont setfont
+54 584 moveto (rechazar ejemplares de consulta y ejemplares no disponibles. registrarDevolucion debe) show
+/Helvetica findfont 9 scalefont setfont
+54 572 moveto (rechazar ejemplares que no esten prestados.) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 548 moveto (5.3 UsuarioBiblioteca) show
+/Helvetica findfont 9 scalefont setfont
+54 526 moveto (Representa a un estudiante registrado en biblioteca. Campos: idUsuarioBiblioteca,) show
+/Helvetica findfont 9 scalefont setfont
+54 514 moveto (idEstudianteUniversidad y matricula. Puede exponer listas de prestamos y sanciones si se) show
+/Helvetica findfont 9 scalefont setfont
+54 502 moveto (necesitan para vistas, pero la regla de maximo de prestamos debe validarse contra prestamos) show
+/Helvetica findfont 9 scalefont setfont
+54 490 moveto (activos persistidos.) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 466 moveto (5.4 Prestamo) show
+/Helvetica findfont 9 scalefont setfont
+54 444 moveto (Campos: idPrestamo, usuarioId, libroId, numeroDeEjemplar, fechaPrestamo, fechaLimite,) show
+/Helvetica findfont 9 scalefont setfont
+54 432 moveto (fechaDevolucionReal y estado. EstadoPrestamo debe tener ACTIVO, DEVUELTO y VENCIDO.) show
+/Helvetica findfont 9 scalefont setfont
+54 414 moveto (Metodos: getters, estaVencido\(LocalDate hoy\), registrarDevolucion\(LocalDate fechaDevolucion\)) show
+/Helvetica findfont 9 scalefont setfont
+54 402 moveto (y marcarComoVencido\(LocalDate hoy\).) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 378 moveto (5.5 Sancion) show
+/Helvetica findfont 9 scalefont setfont
+54 356 moveto (Campos: idSancion, idUsuario, idPrestamo, fechaInicio, dias, motivo y estado. EstadoSancion) show
+/Helvetica findfont 9 scalefont setfont
+54 344 moveto (debe tener ACTIVA y CUMPLIDA.) show
+/Helvetica findfont 9 scalefont setfont
+54 326 moveto (Metodos: getters, getFechaFin, estaActiva\(LocalDate hoy\) y marcarCumplida\(LocalDate hoy\). La) show
+/Helvetica findfont 9 scalefont setfont
+54 314 moveto (fecha de fin puede calcularse con fechaInicio.plusDays\(dias\).) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 290 moveto (5.6 EstudianteUniversidad) show
+/Helvetica findfont 9 scalefont setfont
+54 268 moveto (Modelo de lectura de la base universitaria. Campos: idEstudianteUniversidad, matricula,) show
+/Helvetica findfont 9 scalefont setfont
+54 256 moveto (nombre, apellidoPaterno, apellidoMaterno, plantel, materiasInscritas y correo. Metodo) show
+/Helvetica findfont 9 scalefont setfont
+54 244 moveto (adicional: getNombreCompleto.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 220 moveto (6. Reglas de negocio obligatorias) show
+/Helvetica findfont 9 scalefont setfont
+54 194 moveto (- Un usuario puede tener maximo tres prestamos activos al mismo tiempo.) show
+/Helvetica findfont 9 scalefont setfont
+54 176 moveto (- La duracion de cada prestamo es de siete dias naturales.) show
+/Helvetica findfont 9 scalefont setfont
+54 158 moveto (- Un usuario con al menos una sancion activa no puede pedir nuevos prestamos.) show
+/Helvetica findfont 9 scalefont setfont
+54 140 moveto (- Si un usuario devuelve un libro despues de la fecha limite, se crea una sancion de) show
+/Helvetica findfont 9 scalefont setfont
+54 128 moveto (  quince dias.) show
+/Helvetica findfont 9 scalefont setfont
+54 110 moveto (- Las sanciones pueden solaparse. Cada devolucion tardia crea una sancion nueva, aunque) show
+/Helvetica findfont 9 scalefont setfont
+54 98 moveto (  el usuario ya tenga otra sancion activa.) show
+/Helvetica findfont 9 scalefont setfont
+54 80 moveto (- Un ejemplar de tipo CONSULTA no puede prestarse.) show
+showpage
+%%Page: 4 4
+/Helvetica findfont 9 scalefont setfont
+54 738 moveto (- Un ejemplar PRESTADO o NO_DISPONIBLE no puede prestarse.) show
+/Helvetica findfont 9 scalefont setfont
+54 720 moveto (- Al prestar un ejemplar, su estado debe pasar a PRESTADO.) show
+/Helvetica findfont 9 scalefont setfont
+54 702 moveto (- Al devolver un ejemplar, su estado debe pasar a DISPONIBLE, salvo que haya una regla) show
+/Helvetica findfont 9 scalefont setfont
+54 690 moveto (  futura de retiro o dano.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 666 moveto (7. Casos de uso) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 634 moveto (7.1 Catalogo publico) show
+/Helvetica findfont 9 scalefont setfont
+54 612 moveto (- Mostrar libros en tarjetas con portada, titulo, autor y disponibilidad.) show
+/Helvetica findfont 9 scalefont setfont
+54 594 moveto (- Permitir busqueda por titulo, autor o id.) show
+/Helvetica findfont 9 scalefont setfont
+54 576 moveto (- Permitir filtro por biblioteca o plantel si existe informacion de ejemplares.) show
+/Helvetica findfont 9 scalefont setfont
+54 558 moveto (- Mostrar detalle del libro con datos bibliograficos y lista de ejemplares.) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 534 moveto (7.2 Administracion de libros) show
+/Helvetica findfont 9 scalefont setfont
+54 512 moveto (- Listar libros en tabla.) show
+/Helvetica findfont 9 scalefont setfont
+54 494 moveto (- Agregar libro con titulo, autor, anio, edicion, lugar y ruta de portada opcional.) show
+/Helvetica findfont 9 scalefont setfont
+54 476 moveto (- Editar libro existente.) show
+/Helvetica findfont 9 scalefont setfont
+54 458 moveto (- Eliminar libro por id, idealmente bloqueando eliminacion si tiene prestamos activos.) show
+/Helvetica findfont 9 scalefont setfont
+54 440 moveto (- Administrar ejemplares: agregar, listar, retirar y consultar estado.) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 416 moveto (7.3 Registro de usuarios) show
+/Helvetica findfont 9 scalefont setfont
+54 394 moveto (- Buscar estudiantes desde la base universitaria por nombre o matricula.) show
+/Helvetica findfont 9 scalefont setfont
+54 376 moveto (- Registrar en biblioteca solo estudiantes existentes.) show
+/Helvetica findfont 9 scalefont setfont
+54 358 moveto (- Rechazar estudiantes sin materias inscritas.) show
+/Helvetica findfont 9 scalefont setfont
+54 340 moveto (- Rechazar matriculas ya registradas en biblioteca.) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 316 moveto (7.4 Prestamos) show
+/Helvetica findfont 9 scalefont setfont
+54 294 moveto (- Buscar usuario por matricula.) show
+/Helvetica findfont 9 scalefont setfont
+54 276 moveto (- Seleccionar libro y ejemplar disponible para prestamo.) show
+/Helvetica findfont 9 scalefont setfont
+54 258 moveto (- Antes de guardar, validar sancion activa, cupo de tres prestamos y disponibilidad del) show
+/Helvetica findfont 9 scalefont setfont
+54 246 moveto (  ejemplar.) show
+/Helvetica findfont 9 scalefont setfont
+54 228 moveto (- Crear prestamo con fechaPrestamo igual a hoy y fechaLimite igual a hoy mas siete dias.) show
+/Helvetica findfont 9 scalefont setfont
+54 210 moveto (- Actualizar estado del ejemplar a PRESTADO.) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 186 moveto (7.5 Devoluciones) show
+/Helvetica findfont 9 scalefont setfont
+54 164 moveto (- Buscar prestamo activo por id o por usuario.) show
+/Helvetica findfont 9 scalefont setfont
+54 146 moveto (- Registrar fecha real de devolucion.) show
+/Helvetica findfont 9 scalefont setfont
+54 128 moveto (- Marcar prestamo como DEVUELTO.) show
+/Helvetica findfont 9 scalefont setfont
+54 110 moveto (- Actualizar estado del ejemplar a DISPONIBLE.) show
+/Helvetica findfont 9 scalefont setfont
+54 92 moveto (- Si la fecha real es posterior a la fecha limite, crear sancion de quince dias.) show
+/Helvetica findfont 9 scalefont setfont
+54 74 moveto (- No impedir la creacion de una sancion por existir otra sancion activa.) show
+showpage
+%%Page: 5 5
+/Helvetica-Bold findfont 14 scalefont setfont
+54 732 moveto (8. Servicios esperados) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 700 moveto (8.1 LibroService) show
+/Courier findfont 8 scalefont setfont
+54 678 moveto (public boolean registrarLibro\(String titulo, String autor, String anio, String) show
+/Courier findfont 8 scalefont setfont
+54 668 moveto (edicion, String lugar\);) show
+/Courier findfont 8 scalefont setfont
+54 658 moveto (public boolean registrarLibro\(String titulo, String autor, String anio, String) show
+/Courier findfont 8 scalefont setfont
+54 648 moveto (edicion, String lugar, String rutaPortada\);) show
+/Courier findfont 8 scalefont setfont
+54 638 moveto (public boolean eliminarLibro\(Libro libro\);) show
+/Courier findfont 8 scalefont setfont
+54 628 moveto (public boolean eliminarLibro\(int id\);) show
+/Courier findfont 8 scalefont setfont
+54 618 moveto (public Libro buscarLibroPorId\(int id\);) show
+/Courier findfont 8 scalefont setfont
+54 608 moveto (public Libro obtenerLibroPorId\(int id\);) show
+/Courier findfont 8 scalefont setfont
+54 598 moveto (public boolean actualizarLibro\(int id, String titulo, String autor, String) show
+/Courier findfont 8 scalefont setfont
+54 588 moveto (anio, String edicion, String lugar\);) show
+/Courier findfont 8 scalefont setfont
+54 578 moveto (public boolean actualizarLibro\(int id, String titulo, String autor, String) show
+/Courier findfont 8 scalefont setfont
+54 568 moveto (anio, String edicion, String lugar, String rutaPortada\);) show
+/Courier findfont 8 scalefont setfont
+54 558 moveto (public List<Libro> listarTodos\(\);) show
+/Courier findfont 8 scalefont setfont
+54 548 moveto (public List<Libro> buscarLibroPorTitulo\(String titulo\);) show
+/Courier findfont 8 scalefont setfont
+54 538 moveto (public List<Libro> buscarLibroPorAutor\(String autor\);) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 516 moveto (8.2 RegistroUsuarioService) show
+/Courier findfont 8 scalefont setfont
+54 494 moveto (public List<EstudianteUniversidad> buscarEstudiantesPorNombre\(String texto\);) show
+/Courier findfont 8 scalefont setfont
+54 484 moveto (public UsuarioBiblioteca registrarDesdeMatricula\(String matricula\);) show
+/Courier findfont 8 scalefont setfont
+54 474 moveto (public UsuarioBiblioteca registrarDesdeEstudiante\(EstudianteUniversidad) show
+/Courier findfont 8 scalefont setfont
+54 464 moveto (estudiante\);) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 442 moveto (8.3 PrestamoService) show
+/Courier findfont 8 scalefont setfont
+54 420 moveto (private static final int MAX_PRESTAMOS_ACTIVOS = 3;) show
+/Courier findfont 8 scalefont setfont
+54 410 moveto (private static final int DIAS_PRESTAMO = 7;) show
+/Courier findfont 8 scalefont setfont
+54 400 moveto () show
+/Courier findfont 8 scalefont setfont
+54 390 moveto (public Prestamo registrarPrestamo\(String matricula, int libroId, int) show
+/Courier findfont 8 scalefont setfont
+54 380 moveto (numeroDeEjemplar\);) show
+/Courier findfont 8 scalefont setfont
+54 370 moveto (public Prestamo devolverLibro\(int prestamoId\);) show
+/Courier findfont 8 scalefont setfont
+54 360 moveto (public List<Prestamo> listarPrestamosActivos\(\);) show
+/Courier findfont 8 scalefont setfont
+54 350 moveto (public List<Prestamo> listarPrestamosActivosPorUsuario\(int usuarioId\);) show
+/Courier findfont 8 scalefont setfont
+54 340 moveto (public boolean usuarioTieneSancionActiva\(int usuarioId\);) show
+/Courier findfont 8 scalefont setfont
+54 330 moveto (public void marcarPrestamosVencidos\(LocalDate fecha\);) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 308 moveto (8.4 SancionService) show
+/Courier findfont 8 scalefont setfont
+54 286 moveto (private static final int DIAS_SANCION_RETRASO = 15;) show
+/Courier findfont 8 scalefont setfont
+54 276 moveto () show
+/Courier findfont 8 scalefont setfont
+54 266 moveto (public boolean usuarioEstaSancionado\(int usuarioId, LocalDate fecha\);) show
+/Courier findfont 8 scalefont setfont
+54 256 moveto (public List<Sancion> obtenerSancionesActivas\(int usuarioId, LocalDate fecha\);) show
+/Courier findfont 8 scalefont setfont
+54 246 moveto (public Sancion crearSancionPorRetraso\(Prestamo prestamo, LocalDate) show
+/Courier findfont 8 scalefont setfont
+54 236 moveto (fechaDevolucion\);) show
+/Courier findfont 8 scalefont setfont
+54 226 moveto (public void actualizarSancionesCumplidas\(LocalDate fecha\);) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 204 moveto (9. Repositorios esperados) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 172 moveto (9.1 PrestamoRepository) show
+/Courier findfont 8 scalefont setfont
+54 150 moveto (public Prestamo guardar\(Prestamo prestamo\);) show
+/Courier findfont 8 scalefont setfont
+54 140 moveto (public Optional<Prestamo> buscarPorId\(int idPrestamo\);) show
+/Courier findfont 8 scalefont setfont
+54 130 moveto (public boolean actualizar\(Prestamo prestamo\);) show
+/Courier findfont 8 scalefont setfont
+54 120 moveto (public List<Prestamo> buscarActivos\(\);) show
+/Courier findfont 8 scalefont setfont
+54 110 moveto (public List<Prestamo> buscarActivosPorUsuario\(int usuarioId\);) show
+/Courier findfont 8 scalefont setfont
+54 100 moveto (public int contarActivosPorUsuario\(int usuarioId\);) show
+/Courier findfont 8 scalefont setfont
+54 90 moveto (public List<Prestamo> buscarVencidosActivos\(LocalDate fecha\);) show
+/Courier findfont 8 scalefont setfont
+54 80 moveto (public boolean existePrestamoActivoDeEjemplar\(int libroId, int) show
+/Courier findfont 8 scalefont setfont
+54 70 moveto (numeroDeEjemplar\);) show
+showpage
+%%Page: 6 6
+/Courier findfont 8 scalefont setfont
+54 738 moveto (public boolean registrarDevolucion\(int prestamoId, LocalDate fechaDevolucion,) show
+/Courier findfont 8 scalefont setfont
+54 728 moveto (EstadoPrestamo estadoFinal\);) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 706 moveto (9.2 SancionRepository) show
+/Courier findfont 8 scalefont setfont
+54 684 moveto (public Sancion guardar\(Sancion sancion\);) show
+/Courier findfont 8 scalefont setfont
+54 674 moveto (public Optional<Sancion> buscarPorId\(int idSancion\);) show
+/Courier findfont 8 scalefont setfont
+54 664 moveto (public List<Sancion> buscarPorUsuario\(int usuarioId\);) show
+/Courier findfont 8 scalefont setfont
+54 654 moveto (public List<Sancion> buscarActivasPorUsuario\(int usuarioId, LocalDate fecha\);) show
+/Courier findfont 8 scalefont setfont
+54 644 moveto (public boolean existeActivaPorUsuario\(int usuarioId, LocalDate fecha\);) show
+/Courier findfont 8 scalefont setfont
+54 634 moveto (public List<Sancion> buscarVencidasNoCumplidas\(LocalDate fecha\);) show
+/Courier findfont 8 scalefont setfont
+54 624 moveto (public boolean marcarCumplida\(int idSancion, LocalDate fecha\);) show
+/Helvetica-Bold findfont 11 scalefont setfont
+54 602 moveto (9.3 Otros repositorios) show
+/Helvetica findfont 9 scalefont setfont
+54 580 moveto (- LibroRepository: guardarLibro, eliminarLibro, buscarPorId, buscarPorTitulo,) show
+/Helvetica findfont 9 scalefont setfont
+54 568 moveto (  buscarPorAutor, editarLibro y listarTodos.) show
+/Helvetica findfont 9 scalefont setfont
+54 550 moveto (- EjemplarLibroRepository: agregarEjemplar, verListaDeEjemplares, buscarPorLibroYNumero,) show
+/Helvetica findfont 9 scalefont setfont
+54 538 moveto (  actualizarEstado, listarDisponiblesParaPrestamo.) show
+/Helvetica findfont 9 scalefont setfont
+54 520 moveto (- UsuarioRepository: guardar, buscarPorId, buscarPorMatricula, existePorMatricula y) show
+/Helvetica findfont 9 scalefont setfont
+54 508 moveto (  listarTodos.) show
+/Helvetica findfont 9 scalefont setfont
+54 490 moveto (- EstudianteRepository: listarTodos, buscarPorId, buscarPorMatricula y buscarPorNombre.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 466 moveto (10. Esquema de base de datos recomendado) show
+/Courier findfont 8 scalefont setfont
+54 440 moveto (CREATE TABLE libros \() show
+/Courier findfont 8 scalefont setfont
+54 430 moveto (  id SERIAL PRIMARY KEY,) show
+/Courier findfont 8 scalefont setfont
+54 420 moveto (  titulo VARCHAR\(255\) NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 410 moveto (  autor VARCHAR\(255\) NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 400 moveto (  anio VARCHAR\(20\),) show
+/Courier findfont 8 scalefont setfont
+54 390 moveto (  edicion VARCHAR\(120\),) show
+/Courier findfont 8 scalefont setfont
+54 380 moveto (  lugar VARCHAR\(160\),) show
+/Courier findfont 8 scalefont setfont
+54 370 moveto (  ruta_portada VARCHAR\(500\)) show
+/Courier findfont 8 scalefont setfont
+54 360 moveto (\);) show
+/Courier findfont 8 scalefont setfont
+54 350 moveto () show
+/Courier findfont 8 scalefont setfont
+54 340 moveto (CREATE TABLE ejemplares_libro \() show
+/Courier findfont 8 scalefont setfont
+54 330 moveto (  id SERIAL PRIMARY KEY,) show
+/Courier findfont 8 scalefont setfont
+54 320 moveto (  libro_id INTEGER NOT NULL REFERENCES libros\(id\) ON DELETE CASCADE,) show
+/Courier findfont 8 scalefont setfont
+54 310 moveto (  numero_ejemplar INTEGER NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 300 moveto (  tipo VARCHAR\(30\) NOT NULL CHECK \(tipo IN \('CONSULTA', 'PRESTAMO'\)\),) show
+/Courier findfont 8 scalefont setfont
+54 290 moveto (  estado VARCHAR\(30\) NOT NULL CHECK \(estado IN \('PRESTADO', 'DISPONIBLE',) show
+/Courier findfont 8 scalefont setfont
+54 280 moveto ('NO_DISPONIBLE'\)\),) show
+/Courier findfont 8 scalefont setfont
+54 270 moveto (  plantel VARCHAR\(120\) NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 260 moveto (  nota VARCHAR\(255\),) show
+/Courier findfont 8 scalefont setfont
+54 250 moveto (  UNIQUE \(libro_id, numero_ejemplar\)) show
+/Courier findfont 8 scalefont setfont
+54 240 moveto (\);) show
+/Courier findfont 8 scalefont setfont
+54 230 moveto () show
+/Courier findfont 8 scalefont setfont
+54 220 moveto (CREATE TABLE usuarios_biblioteca \() show
+/Courier findfont 8 scalefont setfont
+54 210 moveto (  id SERIAL PRIMARY KEY,) show
+/Courier findfont 8 scalefont setfont
+54 200 moveto (  estudiante_id_universidad INTEGER NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 190 moveto (  matricula VARCHAR\(20\) NOT NULL UNIQUE,) show
+/Courier findfont 8 scalefont setfont
+54 180 moveto (  activo BOOLEAN NOT NULL DEFAULT TRUE,) show
+/Courier findfont 8 scalefont setfont
+54 170 moveto (  fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE) show
+/Courier findfont 8 scalefont setfont
+54 160 moveto (\);) show
+/Courier findfont 8 scalefont setfont
+54 150 moveto () show
+/Courier findfont 8 scalefont setfont
+54 140 moveto (CREATE TABLE prestamos \() show
+/Courier findfont 8 scalefont setfont
+54 130 moveto (  id SERIAL PRIMARY KEY,) show
+/Courier findfont 8 scalefont setfont
+54 120 moveto (  usuario_id INTEGER NOT NULL REFERENCES usuarios_biblioteca\(id\),) show
+/Courier findfont 8 scalefont setfont
+54 110 moveto (  libro_id INTEGER NOT NULL REFERENCES libros\(id\),) show
+/Courier findfont 8 scalefont setfont
+54 100 moveto (  numero_ejemplar INTEGER NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 90 moveto (  fecha_prestamo DATE NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 80 moveto (  fecha_limite DATE NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 70 moveto (  fecha_devolucion_real DATE,) show
+showpage
+%%Page: 7 7
+/Courier findfont 8 scalefont setfont
+54 738 moveto (  estado VARCHAR\(30\) NOT NULL CHECK \(estado IN \('ACTIVO', 'DEVUELTO',) show
+/Courier findfont 8 scalefont setfont
+54 728 moveto ('VENCIDO'\)\)) show
+/Courier findfont 8 scalefont setfont
+54 718 moveto (\);) show
+/Courier findfont 8 scalefont setfont
+54 708 moveto () show
+/Courier findfont 8 scalefont setfont
+54 698 moveto (CREATE TABLE sanciones \() show
+/Courier findfont 8 scalefont setfont
+54 688 moveto (  id SERIAL PRIMARY KEY,) show
+/Courier findfont 8 scalefont setfont
+54 678 moveto (  usuario_id INTEGER NOT NULL REFERENCES usuarios_biblioteca\(id\),) show
+/Courier findfont 8 scalefont setfont
+54 668 moveto (  prestamo_id INTEGER NOT NULL REFERENCES prestamos\(id\),) show
+/Courier findfont 8 scalefont setfont
+54 658 moveto (  fecha_inicio DATE NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 648 moveto (  dias INTEGER NOT NULL CHECK \(dias >= 0\),) show
+/Courier findfont 8 scalefont setfont
+54 638 moveto (  motivo VARCHAR\(255\) NOT NULL,) show
+/Courier findfont 8 scalefont setfont
+54 628 moveto (  estado VARCHAR\(30\) NOT NULL CHECK \(estado IN \('ACTIVA', 'CUMPLIDA'\)\)) show
+/Courier findfont 8 scalefont setfont
+54 618 moveto (\);) show
+/Helvetica findfont 9 scalefont setfont
+54 602 moveto (Agrega indices por campos consultados con frecuencia: matricula, libro_id, usuario_id,) show
+/Helvetica findfont 9 scalefont setfont
+54 590 moveto (estado, fecha_limite, fecha_inicio.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 566 moveto (11. Flujo exacto de registrar prestamo) show
+/Courier findfont 8 scalefont setfont
+54 540 moveto (1. Recibir matricula, libroId y numeroDeEjemplar.) show
+/Courier findfont 8 scalefont setfont
+54 530 moveto (2. Buscar usuario por matricula. Si no existe, lanzar) show
+/Courier findfont 8 scalefont setfont
+54 520 moveto (IllegalArgumentException.) show
+/Courier findfont 8 scalefont setfont
+54 510 moveto (3. Consultar si el usuario tiene sancion activa hoy. Si tiene, rechazar) show
+/Courier findfont 8 scalefont setfont
+54 500 moveto (prestamo.) show
+/Courier findfont 8 scalefont setfont
+54 490 moveto (4. Contar prestamos activos del usuario. Si tiene 3 o mas, rechazar prestamo.) show
+/Courier findfont 8 scalefont setfont
+54 480 moveto (5. Buscar libro por id. Si no existe, rechazar.) show
+/Courier findfont 8 scalefont setfont
+54 470 moveto (6. Buscar ejemplar por libroId y numeroDeEjemplar.) show
+/Courier findfont 8 scalefont setfont
+54 460 moveto (7. Validar que el ejemplar sea de tipo PRESTAMO y estado DISPONIBLE.) show
+/Courier findfont 8 scalefont setfont
+54 450 moveto (8. Validar que no exista prestamo activo para ese ejemplar.) show
+/Courier findfont 8 scalefont setfont
+54 440 moveto (9. Crear Prestamo ACTIVO con fechaPrestamo = hoy y fechaLimite =) show
+/Courier findfont 8 scalefont setfont
+54 430 moveto (hoy.plusDays\(7\).) show
+/Courier findfont 8 scalefont setfont
+54 420 moveto (10. Guardar prestamo.) show
+/Courier findfont 8 scalefont setfont
+54 410 moveto (11. Actualizar ejemplar a PRESTADO.) show
+/Courier findfont 8 scalefont setfont
+54 400 moveto (12. Devolver prestamo persistido.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 378 moveto (12. Flujo exacto de devolver libro) show
+/Courier findfont 8 scalefont setfont
+54 352 moveto (1. Recibir prestamoId.) show
+/Courier findfont 8 scalefont setfont
+54 342 moveto (2. Buscar prestamo por id. Si no existe, lanzar IllegalArgumentException.) show
+/Courier findfont 8 scalefont setfont
+54 332 moveto (3. Validar que el prestamo este ACTIVO o VENCIDO, pero no DEVUELTO.) show
+/Courier findfont 8 scalefont setfont
+54 322 moveto (4. Definir hoy como fecha de devolucion.) show
+/Courier findfont 8 scalefont setfont
+54 312 moveto (5. Calcular devueltoConRetraso = hoy.isAfter\(prestamo.getFechaLimite\(\)\).) show
+/Courier findfont 8 scalefont setfont
+54 302 moveto (6. Registrar devolucion en el prestamo y marcar estado DEVUELTO.) show
+/Courier findfont 8 scalefont setfont
+54 292 moveto (7. Actualizar prestamo en base de datos.) show
+/Courier findfont 8 scalefont setfont
+54 282 moveto (8. Actualizar ejemplar a DISPONIBLE.) show
+/Courier findfont 8 scalefont setfont
+54 272 moveto (9. Si devueltoConRetraso es true, crear una sancion nueva de 15 dias.) show
+/Courier findfont 8 scalefont setfont
+54 262 moveto (10. No revisar si ya hay sanciones activas para decidir crear la sancion.) show
+/Courier findfont 8 scalefont setfont
+54 252 moveto (11. Devolver prestamo actualizado.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 230 moveto (13. Interfaz grafica) show
+/Helvetica findfont 9 scalefont setfont
+54 204 moveto (La interfaz debe sentirse como una herramienta administrativa universitaria: clara, sobria y) show
+/Helvetica findfont 9 scalefont setfont
+54 192 moveto (facil de escanear. Usa tablas para listas de datos, formularios compactos para altas y) show
+/Helvetica findfont 9 scalefont setfont
+54 180 moveto (ediciones, botones claros para acciones, y alertas JavaFX para errores o confirmaciones.) show
+/Helvetica findfont 9 scalefont setfont
+54 162 moveto (- PaginaPrincipal: catalogo publico con buscador, filtros, tarjetas y paginacion.) show
+/Helvetica findfont 9 scalefont setfont
+54 144 moveto (- IniciarSesion: pantalla simple para entrar al panel de administrador.) show
+/Helvetica findfont 9 scalefont setfont
+54 126 moveto (- Administrador: layout con menu lateral y contenedor central para cargar vistas.) show
+/Helvetica findfont 9 scalefont setfont
+54 108 moveto (- VerCatalogo: tabla de libros con busqueda y accion para ver detalle.) show
+/Helvetica findfont 9 scalefont setfont
+54 90 moveto (- InformacionLibros: detalle del libro, portada y tabla de ejemplares.) show
+/Helvetica findfont 9 scalefont setfont
+54 72 moveto (- AgregarLibros: formulario para registrar libros.) show
+showpage
+%%Page: 8 8
+/Helvetica findfont 9 scalefont setfont
+54 738 moveto (- BaseDatosUsuarios: tabla de usuarios registrados.) show
+/Helvetica findfont 9 scalefont setfont
+54 720 moveto (- AgregarUsuarios: busqueda de estudiantes y registro en biblioteca.) show
+/Helvetica findfont 9 scalefont setfont
+54 702 moveto (- RealizarPrestamo: formulario de matricula, libro, ejemplar y confirmacion de prestamo.) show
+/Helvetica findfont 9 scalefont setfont
+54 684 moveto (- PrestamosActuales: tabla de prestamos activos y vencidos.) show
+/Helvetica findfont 9 scalefont setfont
+54 666 moveto (- InformacionPrestamos: detalle o historial de prestamos y devoluciones.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 642 moveto (14. Validaciones y errores) show
+/Helvetica findfont 9 scalefont setfont
+54 616 moveto (- Rechaza campos obligatorios vacios.) show
+/Helvetica findfont 9 scalefont setfont
+54 598 moveto (- Rechaza ids menores o iguales a cero.) show
+/Helvetica findfont 9 scalefont setfont
+54 580 moveto (- Muestra mensajes claros: usuario no existe, libro no existe, ejemplar no disponible,) show
+/Helvetica findfont 9 scalefont setfont
+54 568 moveto (  usuario sancionado, maximo de prestamos alcanzado.) show
+/Helvetica findfont 9 scalefont setfont
+54 550 moveto (- En repositorios, convierte SQLException en IllegalStateException para errores criticos) show
+/Helvetica findfont 9 scalefont setfont
+54 538 moveto (  o devuelve false/lista vacia cuando el contrato lo especifique.) show
+/Helvetica findfont 9 scalefont setfont
+54 520 moveto (- No ocultes errores silenciosamente durante operaciones criticas de prestamo,) show
+/Helvetica findfont 9 scalefont setfont
+54 508 moveto (  devolucion o sancion.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 484 moveto (15. Pruebas minimas obligatorias) show
+/Helvetica findfont 9 scalefont setfont
+54 458 moveto (- LibroService registra libro valido.) show
+/Helvetica findfont 9 scalefont setfont
+54 440 moveto (- LibroService rechaza titulo vacio o autor vacio.) show
+/Helvetica findfont 9 scalefont setfont
+54 422 moveto (- RegistroUsuarioService rechaza estudiante inexistente.) show
+/Helvetica findfont 9 scalefont setfont
+54 404 moveto (- RegistroUsuarioService rechaza estudiante sin materias inscritas.) show
+/Helvetica findfont 9 scalefont setfont
+54 386 moveto (- PrestamoService permite el primer, segundo y tercer prestamo activo.) show
+/Helvetica findfont 9 scalefont setfont
+54 368 moveto (- PrestamoService rechaza el cuarto prestamo activo.) show
+/Helvetica findfont 9 scalefont setfont
+54 350 moveto (- PrestamoService rechaza prestamo si hay sancion activa.) show
+/Helvetica findfont 9 scalefont setfont
+54 332 moveto (- PrestamoService crea prestamo con fecha limite siete dias despues.) show
+/Helvetica findfont 9 scalefont setfont
+54 314 moveto (- PrestamoService al devolver tarde crea sancion de quince dias.) show
+/Helvetica findfont 9 scalefont setfont
+54 296 moveto (- PrestamoService al devolver dos libros tarde crea dos sanciones independientes y) show
+/Helvetica findfont 9 scalefont setfont
+54 284 moveto (  solapadas.) show
+/Helvetica findfont 9 scalefont setfont
+54 266 moveto (- SancionService indica usuario sancionado si existe al menos una sancion activa.) show
+/Helvetica findfont 9 scalefont setfont
+54 248 moveto (- SancionService marca sanciones vencidas como cumplidas.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 224 moveto (16. Criterios de aceptacion) show
+/Helvetica findfont 9 scalefont setfont
+54 198 moveto (- El proyecto compila con Maven.) show
+/Helvetica findfont 9 scalefont setfont
+54 180 moveto (- La aplicacion inicia con JavaFX y carga PaginaPrincipal.fxml.) show
+/Helvetica findfont 9 scalefont setfont
+54 162 moveto (- Se puede registrar un libro y consultarlo en catalogo.) show
+/Helvetica findfont 9 scalefont setfont
+54 144 moveto (- Se puede registrar un usuario de biblioteca desde un estudiante existente.) show
+/Helvetica findfont 9 scalefont setfont
+54 126 moveto (- Se puede prestar un ejemplar disponible a un usuario sin sanciones y con menos de tres) show
+/Helvetica findfont 9 scalefont setfont
+54 114 moveto (  prestamos activos.) show
+/Helvetica findfont 9 scalefont setfont
+54 96 moveto (- Se bloquea el cuarto prestamo activo del mismo usuario.) show
+/Helvetica findfont 9 scalefont setfont
+54 78 moveto (- Se bloquean nuevos prestamos cuando el usuario tiene sancion activa.) show
+showpage
+%%Page: 9 9
+/Helvetica findfont 9 scalefont setfont
+54 738 moveto (- Una devolucion tardia crea una sancion de quince dias.) show
+/Helvetica findfont 9 scalefont setfont
+54 720 moveto (- Dos devoluciones tardias en fechas distintas crean dos sanciones con fechas de fin) show
+/Helvetica findfont 9 scalefont setfont
+54 708 moveto (  distintas.) show
+/Helvetica findfont 9 scalefont setfont
+54 690 moveto (- Los repositorios no pierden datos al reiniciar la aplicacion porque usan PostgreSQL.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 666 moveto (17. Prompt maestro sugerido) show
+/Courier findfont 8 scalefont setfont
+54 640 moveto (Actua como un ingeniero senior Java. Genera una aplicacion Maven de escritorio) show
+/Courier findfont 8 scalefont setfont
+54 630 moveto (llamada) show
+/Courier findfont 8 scalefont setfont
+54 620 moveto (BibliotecaUniversitaria usando JavaFX, FXML, PostgreSQL, JDBC, JUnit 5 y) show
+/Courier findfont 8 scalefont setfont
+54 610 moveto (Mockito.) show
+/Courier findfont 8 scalefont setfont
+54 600 moveto () show
+/Courier findfont 8 scalefont setfont
+54 590 moveto (Implementa una arquitectura por capas:) show
+/Courier findfont 8 scalefont setfont
+54 580 moveto (controller -> service -> repository -> model.) show
+/Courier findfont 8 scalefont setfont
+54 570 moveto () show
+/Courier findfont 8 scalefont setfont
+54 560 moveto (La aplicacion debe administrar catalogo de libros, ejemplares fisicos,) show
+/Courier findfont 8 scalefont setfont
+54 550 moveto (usuarios de biblioteca,) show
+/Courier findfont 8 scalefont setfont
+54 540 moveto (prestamos, devoluciones y sanciones.) show
+/Courier findfont 8 scalefont setfont
+54 530 moveto () show
+/Courier findfont 8 scalefont setfont
+54 520 moveto (Respeta estas reglas:) show
+/Courier findfont 8 scalefont setfont
+54 510 moveto (- Maximo tres prestamos activos por usuario.) show
+/Courier findfont 8 scalefont setfont
+54 500 moveto (- Cada prestamo dura siete dias.) show
+/Courier findfont 8 scalefont setfont
+54 490 moveto (- Si una devolucion ocurre despues de la fecha limite, crea una sancion de) show
+/Courier findfont 8 scalefont setfont
+54 480 moveto (quince dias.) show
+/Courier findfont 8 scalefont setfont
+54 470 moveto (- Un usuario con cualquier sancion activa no puede pedir nuevos prestamos.) show
+/Courier findfont 8 scalefont setfont
+54 460 moveto (- Las sanciones pueden solaparse: cada devolucion tardia crea una nueva) show
+/Courier findfont 8 scalefont setfont
+54 450 moveto (sancion aunque ya exista otra activa.) show
+/Courier findfont 8 scalefont setfont
+54 440 moveto (- Los ejemplares de consulta no se prestan.) show
+/Courier findfont 8 scalefont setfont
+54 430 moveto (- Un ejemplar prestado o no disponible no se presta.) show
+/Courier findfont 8 scalefont setfont
+54 420 moveto () show
+/Courier findfont 8 scalefont setfont
+54 410 moveto (Crea modelos, enums, repositorios JDBC, servicios con reglas de negocio,) show
+/Courier findfont 8 scalefont setfont
+54 400 moveto (controladores JavaFX,) show
+/Courier findfont 8 scalefont setfont
+54 390 moveto (vistas FXML, CSS, database.properties, pom.xml y pruebas unitarias.) show
+/Courier findfont 8 scalefont setfont
+54 380 moveto () show
+/Courier findfont 8 scalefont setfont
+54 370 moveto (No pongas SQL en controladores. No pongas reglas de negocio complejas en) show
+/Courier findfont 8 scalefont setfont
+54 360 moveto (controladores.) show
+/Courier findfont 8 scalefont setfont
+54 350 moveto (Usa PreparedStatement. Agrega validaciones y mensajes claros.) show
+/Courier findfont 8 scalefont setfont
+54 340 moveto (Entrega codigo compilable y pruebas para las reglas criticas de prestamos y) show
+/Courier findfont 8 scalefont setfont
+54 330 moveto (sanciones.) show
+/Helvetica-Bold findfont 14 scalefont setfont
+54 308 moveto (18. Orden recomendado para que la IA implemente) show
+/Helvetica findfont 9 scalefont setfont
+54 282 moveto (- Crear pom.xml con dependencias y plugins.) show
+/Helvetica findfont 9 scalefont setfont
+54 264 moveto (- Crear modelos y enums.) show
+/Helvetica findfont 9 scalefont setfont
+54 246 moveto (- Crear utilidades de conexion y navegacion.) show
+/Helvetica findfont 9 scalefont setfont
+54 228 moveto (- Crear esquema SQL y repositorios JDBC.) show
+/Helvetica findfont 9 scalefont setfont
+54 210 moveto (- Crear servicios y reglas de negocio.) show
+/Helvetica findfont 9 scalefont setfont
+54 192 moveto (- Crear pruebas unitarias de servicios.) show
+/Helvetica findfont 9 scalefont setfont
+54 174 moveto (- Crear FXML y controladores.) show
+/Helvetica findfont 9 scalefont setfont
+54 156 moveto (- Crear CSS y recursos visuales basicos.) show
+/Helvetica findfont 9 scalefont setfont
+54 138 moveto (- Ejecutar mvn test.) show
+/Helvetica findfont 9 scalefont setfont
+54 120 moveto (- Ejecutar mvn javafx:run y corregir errores de integracion.) show
+showpage
+%%Pages: 9
+%%EOF

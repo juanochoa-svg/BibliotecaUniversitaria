@@ -5,6 +5,7 @@ import java.net.URL;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,6 +32,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import uso.proyectoconstsoftware.model.Libro;
+import uso.proyectoconstsoftware.model.EjemplarLibro;
+import uso.proyectoconstsoftware.model.estados.Planteles;
 import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
 import uso.proyectoconstsoftware.service.LibroService;
 
@@ -97,7 +100,14 @@ public class PaginaPrincipalController {
     public void initialize() {
         menu1.getItems().setAll("Título", "Autor");
         menu1.getSelectionModel().select("Título");
-        menu2.getItems().setAll("Todas", "San Lorenzo Tezonco", "Cuautepec", "Centro Histórico", "Del Valle", "Casa Libertad");
+        menu2.getItems().setAll(
+                "Todas",
+                "San Lorenzo Tezonco",
+                "Cuautepec",
+                "Centro Histórico",
+                "Del Valle",
+                "Casa Libertad"
+        );
         menu2.getSelectionModel().select("Todas");
         comboEstado.getItems().setAll("Todos", "Disponible", "No disponible");
         comboEstado.getSelectionModel().select("Todos");
@@ -117,7 +127,7 @@ public class PaginaPrincipalController {
     private void cargarLibros() {
         librosCatalogo.clear();
         librosCatalogo.addAll(libroService.listarTodos());
-        plantelesPorLibro = ejemplarLibroRepository.listarPlantelesPorLibro();
+        plantelesPorLibro = cargarPlantelesPorLibro(librosCatalogo);
         comboAutor.getItems().setAll("Todos");
         librosCatalogo.stream()
                 .map(Libro::getAutor)
@@ -194,6 +204,17 @@ public class PaginaPrincipalController {
         return plantelesPorLibro.getOrDefault(libro.getId(), Set.of())
                 .stream()
                 .anyMatch(plantel -> textoNormalizado(plantel).contains(textoNormalizado(biblioteca)));
+    }
+
+    private Map<Integer, Set<String>> cargarPlantelesPorLibro(List<Libro> libros) {
+        Map<Integer, Set<String>> planteles = new HashMap<>();
+        for (Libro libro : libros) {
+            for (EjemplarLibro ejemplar : ejemplarLibroRepository.verListaDeEjemplares(libro.getId())) {
+                planteles.computeIfAbsent(libro.getId(), id -> new HashSet<>())
+                        .add(ejemplar.getPlantel().name());
+            }
+        }
+        return planteles;
     }
 
     private void mostrarPagina() {

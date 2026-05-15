@@ -1,6 +1,7 @@
 package uso.proyectoconstsoftware.controller;
 
 import java.io.IOException;
+import java.io.File;
 import java.net.URL;
 import java.text.Normalizer;
 import java.util.HashMap;
@@ -10,18 +11,33 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.FileChooser;
+import javafx.stage.Window;
 import uso.proyectoconstsoftware.model.EjemplarLibro;
 import uso.proyectoconstsoftware.model.estados.EstadoLibro;
 import uso.proyectoconstsoftware.model.Libro;
+import uso.proyectoconstsoftware.model.estados.Planteles;
 import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
 import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
+import uso.proyectoconstsoftware.service.LibroService;
 
 public class InformacionLibrosController {
 
@@ -33,12 +49,24 @@ public class InformacionLibrosController {
     private static boolean indicePortadasInicializado;
 
     private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();
+    private final LibroService libroService = new LibroService();
 
     private StackPane contenedorVista;
     private Runnable accionRegresar;
+    private Libro libroActual;
+    private boolean modoAdministrador;
 
     @FXML
     private ImageView imagenPortada;
+    
+    @FXML
+    private Button botonCambiarPortada;
+
+    @FXML
+    private Button botonEditarInformacion;
+
+    @FXML
+    private Button botonAgregarEjemplar;
 
     @FXML
     private Label etiquetaTitulo;
@@ -101,6 +129,7 @@ public class InformacionLibrosController {
         columnaPlantelEjemplar.setCellValueFactory(new PropertyValueFactory<>("plantel"));
         columnaEstadoEjemplar.setCellValueFactory(new PropertyValueFactory<>("estado"));
         columnaNotaEjemplar.setCellValueFactory(new PropertyValueFactory<>("nota"));
+        configurarMenuEjemplares();
     }
 
     public void setContenedorVista(StackPane contenedorVista) {
@@ -118,7 +147,13 @@ public class InformacionLibrosController {
         etiquetaRetirados.setManaged(mostrar);
     }
 
+    public void setModoAdministrador(boolean modoAdministrador) {
+        this.modoAdministrador = modoAdministrador;
+        actualizarAccionesAdministrador();
+    }
+
     public void mostrarLibro(Libro libro) {
+        this.libroActual = libro;
         etiquetaId.setText(String.valueOf(libro.getId()));
         etiquetaTitulo.setText(valor(libro.getTitulo()));
         etiquetaAutor.setText(valor(libro.getAutor()));
@@ -126,7 +161,7 @@ public class InformacionLibrosController {
         etiquetaEdicion.setText(valor(libro.getEdicion()));
         etiquetaLugar.setText(valor(libro.getLugar()));
 
-        List<EjemplarLibro> ejemplares = ejemplarLibroRepository.listarPorLibroId(libro.getId());
+        List<EjemplarLibro> ejemplares = ejemplarLibroRepository.verListaDeEjemplares(libro.getId());
         int ejemplaresTotales = ejemplares.size();
         long soloConsulta = ejemplares.stream()
                 .filter(ejemplar -> ejemplar.getTipo() == TipoEjemplar.CONSULTA)
@@ -151,6 +186,7 @@ public class InformacionLibrosController {
 
         tablaEjemplares.setItems(FXCollections.observableArrayList(crearFilasEjemplares(ejemplares)));
         imagenPortada.setImage(cargarPortada(libro));
+        actualizarAccionesAdministrador();
     }
 
     @FXML
@@ -165,19 +201,135 @@ public class InformacionLibrosController {
         }
 
         try {
-            Parent vista = FXMLLoader.load(getClass().getResource(VISTA_CATALOGO));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(VISTA_CATALOGO));
+            Parent vista = loader.load();
+            Object controller = loader.getController();
+            if (controller instanceof VerCatalogoController verCatalogoController) {
+                verCatalogoController.setModoAdministrador(modoAdministrador);
+            }
             contenedorVista.getChildren().setAll(vista);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    @FXML
+    private void cambiarPortada() {
+        if (!modoAdministrador || libroActual == null) {
+            return;
+        }
+
+        FileChooser selector = new FileChooser();
+        selector.setTitle("Seleccionar portada");
+        selector.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Imagenes", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp")
+        );
+
+        Window ventana = imagenPortada.getScene() == null ? null : imagenPortada.getScene().getWindow();
+        File archivo = selector.showOpenDialog(ventana);
+        if (archivo == null) {
+            return;
+        }
+
+        boolean actualizado = libroService.actualizarLibro(
+                libroActual.getId(),
+                libroActual.getTitulo(),
+                libroActual.getAutor(),
+                libroActual.getAnio(),
+                libroActual.getEdicion(),
+                libroActual.getLugar(),
+                archivo.toURI().toString()
+        );
+
+        if (!actualizado) {
+            mostrarAlerta(Alert.AlertType.ERROR, "No fue posible cambiar la portada.");
+            return;
+        }
+
+        libroActual.setRutaPortada(archivo.toURI().toString());
+        imagenPortada.setImage(new Image(archivo.toURI().toString(), true));
+    }
+
+    @FXML
+    private void editarInformacion() {
+        if (!modoAdministrador || libroActual == null) {
+            return;
+        }
+
+        Dialog<ButtonType> dialogo = new Dialog<>();
+        dialogo.setTitle("Editar información");
+        dialogo.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        TextField campoTitulo = new TextField(libroActual.getTitulo());
+        TextField campoAutor = new TextField(libroActual.getAutor());
+        TextField campoAnio = new TextField(libroActual.getAnio());
+        TextField campoEdicion = new TextField(libroActual.getEdicion());
+        TextField campoLugar = new TextField(libroActual.getLugar());
+
+        GridPane formulario = new GridPane();
+        formulario.setHgap(10);
+        formulario.setVgap(10);
+        formulario.addRow(0, new Label("Titulo:"), campoTitulo);
+        formulario.addRow(1, new Label("Autor:"), campoAutor);
+        formulario.addRow(2, new Label("Anio:"), campoAnio);
+        formulario.addRow(3, new Label("Edicion:"), campoEdicion);
+        formulario.addRow(4, new Label("Lugar:"), campoLugar);
+        dialogo.getDialogPane().setContent(formulario);
+
+        dialogo.showAndWait()
+                .filter(respuesta -> respuesta == ButtonType.OK)
+                .ifPresent(respuesta -> guardarInformacionEditada(
+                        campoTitulo.getText(),
+                        campoAutor.getText(),
+                        campoAnio.getText(),
+                        campoEdicion.getText(),
+                        campoLugar.getText()
+                ));
+    }
+
+    @FXML
+    private void agregarEjemplar() {
+        if (!modoAdministrador || libroActual == null) {
+            return;
+        }
+
+        Dialog<ButtonType> dialogo = new Dialog<>();
+        dialogo.setTitle("Agregar ejemplar");
+        dialogo.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        ComboBox<TipoEjemplar> comboTipo = new ComboBox<>(FXCollections.observableArrayList(TipoEjemplar.values()));
+        comboTipo.getSelectionModel().select(TipoEjemplar.PRESTAMO);
+        ComboBox<Planteles> comboPlantel = new ComboBox<>(FXCollections.observableArrayList(Planteles.values()));
+        comboPlantel.getSelectionModel().select(obtenerPlantelLibro());
+        TextField campoNota = new TextField();
+        campoNota.setPromptText("Nota opcional");
+
+        GridPane formulario = new GridPane();
+        formulario.setHgap(10);
+        formulario.setVgap(10);
+        formulario.addRow(0, new Label("Tipo de ejemplar:"), comboTipo);
+        formulario.addRow(1, new Label("Plantel:"), comboPlantel);
+        formulario.addRow(2, new Label("Nota:"), campoNota);
+        dialogo.getDialogPane().setContent(formulario);
+
+        dialogo.showAndWait()
+                .filter(respuesta -> respuesta == ButtonType.OK)
+                .ifPresent(respuesta -> guardarNuevoEjemplar(
+                        comboTipo.getValue(),
+                        comboPlantel.getValue(),
+                        campoNota.getText()
+                ));
+    }
+
     private List<EjemplarFila> crearFilasEjemplares(List<EjemplarLibro> ejemplares) {
         return ejemplares.stream()
                 .map(ejemplar -> new EjemplarFila(
+                        ejemplar.getId(),
                         String.valueOf(ejemplar.getNumeroEjemplar()),
+                        ejemplar.getTipo(),
                         textoTipo(ejemplar.getTipo()),
-                        valor(ejemplar.getPlantel()),
+                        ejemplar.getPlantel(),
+                        valor(ejemplar.getPlantel().name()),
                         textoEstado(ejemplar.getEstado()),
                         valor(ejemplar.getNota())
                 ))
@@ -230,6 +382,18 @@ public class InformacionLibrosController {
         String rutaPortada = libro.getRutaPortada();
         if (rutaPortada == null || rutaPortada.isBlank()) {
             return null;
+        }
+
+        try {
+            if (rutaPortada.startsWith("file:")) {
+                return java.net.URI.create(rutaPortada).toURL();
+            }
+
+            File archivo = new File(rutaPortada);
+            if (archivo.exists()) {
+                return archivo.toURI().toURL();
+            }
+        } catch (Exception ignored) {
         }
 
         URL recurso = getClass().getResource(rutaPortada);
@@ -317,27 +481,232 @@ public class InformacionLibrosController {
         return normalizado.isBlank() ? "libro" : normalizado;
     }
 
+    private void actualizarAccionesAdministrador() {
+        if (botonCambiarPortada == null || botonEditarInformacion == null || botonAgregarEjemplar == null) {
+            return;
+        }
+
+        botonCambiarPortada.setVisible(modoAdministrador);
+        botonCambiarPortada.setManaged(modoAdministrador);
+        botonEditarInformacion.setVisible(modoAdministrador);
+        botonEditarInformacion.setManaged(modoAdministrador);
+        botonAgregarEjemplar.setVisible(modoAdministrador);
+        botonAgregarEjemplar.setManaged(modoAdministrador);
+    }
+
+    private void guardarInformacionEditada(
+            String titulo,
+            String autor,
+            String anio,
+            String edicion,
+            String lugar
+    ) {
+        boolean actualizado = libroService.actualizarLibro(
+                libroActual.getId(),
+                titulo,
+                autor,
+                anio,
+                edicion,
+                lugar,
+                libroActual.getRutaPortada()
+        );
+
+        if (!actualizado) {
+            mostrarAlerta(Alert.AlertType.ERROR, "No fue posible editar la informacion del libro.");
+            return;
+        }
+
+        Libro libroActualizado = libroService.buscarLibroPorId(libroActual.getId());
+        if (libroActualizado != null) {
+            mostrarLibro(libroActualizado);
+        }
+    }
+
+    private void guardarNuevoEjemplar(TipoEjemplar tipo, Planteles plantel, String nota) {
+        List<EjemplarLibro> ejemplares = ejemplarLibroRepository.verListaDeEjemplares(libroActual.getId());
+        int numeroEjemplar = ejemplares.stream()
+                .mapToInt(EjemplarLibro::getNumeroEjemplar)
+                .max()
+                .orElse(0) + 1;
+
+        EjemplarLibro nuevoEjemplar = new EjemplarLibro(
+                0,
+                libroActual.getId(),
+                numeroEjemplar,
+                tipo,
+                EstadoLibro.DISPONIBLE,
+                plantel,
+                nota == null || nota.isBlank() ? null : nota.trim()
+        );
+
+        if (!ejemplarLibroRepository.agregarEjemplar(nuevoEjemplar)) {
+            mostrarAlerta(Alert.AlertType.ERROR, "No fue posible agregar el ejemplar.");
+            return;
+        }
+
+        mostrarLibro(libroActual);
+    }
+
+    private Planteles obtenerPlantelLibro() {
+        String lugar = libroActual.getLugar();
+        if (lugar != null) {
+            String normalizado = normalizarNombre(lugar).replace("-", "_").toUpperCase();
+            for (Planteles plantel : Planteles.values()) {
+                if (plantel.name().equals(normalizado)) {
+                    return plantel;
+                }
+            }
+        }
+
+        return Planteles.CENTRO_HISTORICO;
+    }
+
+    private void mostrarAlerta(Alert.AlertType tipo, String mensaje) {
+        Alert alerta = new Alert(tipo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
+
+    private void configurarMenuEjemplares() {
+        tablaEjemplares.setRowFactory(tabla -> {
+            TableRow<EjemplarFila> fila = new TableRow<>();
+            MenuItem opcionEliminar = new MenuItem("Eliminar ejemplar");
+            MenuItem opcionEditar = new MenuItem("Editar ejemplar");
+            ContextMenu menu = new ContextMenu(opcionEliminar, opcionEditar);
+
+            opcionEliminar.setOnAction(event -> eliminarEjemplar(fila.getItem()));
+            opcionEditar.setOnAction(event -> editarEjemplar(fila.getItem()));
+
+            fila.setOnContextMenuRequested(event -> {
+                if (!modoAdministrador || fila.isEmpty()) {
+                    return;
+                }
+
+                menu.show(fila, event.getScreenX(), event.getScreenY());
+                event.consume();
+            });
+
+            return fila;
+        });
+    }
+
+    private void eliminarEjemplar(EjemplarFila fila) {
+        if (fila == null) {
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Estás seguro que quieres eliminar este ejemplar?");
+        ButtonType aceptar = new ButtonType("Aceptar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmacion.getButtonTypes().setAll(aceptar, cancelar);
+        confirmacion.showAndWait()
+                .filter(respuesta -> respuesta == aceptar)
+                .ifPresent(respuesta -> {
+                    if (!ejemplarLibroRepository.eliminarEjemplar(fila.getId())) {
+                        mostrarAlerta(Alert.AlertType.ERROR, "No fue posible eliminar el ejemplar.");
+                        return;
+                    }
+
+                    mostrarLibro(libroActual);
+                });
+    }
+
+    private void editarEjemplar(EjemplarFila fila) {
+        if (fila == null) {
+            return;
+        }
+
+        Dialog<ButtonType> dialogo = new Dialog<>();
+        dialogo.setTitle("Editar ejemplar");
+        dialogo.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        ComboBox<TipoEjemplar> comboTipo = new ComboBox<>(FXCollections.observableArrayList(TipoEjemplar.values()));
+        comboTipo.getSelectionModel().select(fila.getTipoEjemplar());
+        ComboBox<Planteles> comboPlantel = new ComboBox<>(FXCollections.observableArrayList(Planteles.values()));
+        comboPlantel.getSelectionModel().select(fila.getPlantelEjemplar());
+        TextField campoNota = new TextField("Sin información".equals(fila.getNota()) ? "" : fila.getNota());
+        campoNota.setPromptText("Nota opcional");
+
+        GridPane formulario = new GridPane();
+        formulario.setHgap(10);
+        formulario.setVgap(10);
+        formulario.addRow(0, new Label("Tipo de ejemplar:"), comboTipo);
+        formulario.addRow(1, new Label("Plantel:"), comboPlantel);
+        formulario.addRow(2, new Label("Nota:"), campoNota);
+        dialogo.getDialogPane().setContent(formulario);
+
+        dialogo.showAndWait()
+                .filter(respuesta -> respuesta == ButtonType.OK)
+                .ifPresent(respuesta -> {
+                    String nota = campoNota.getText() == null || campoNota.getText().isBlank()
+                            ? null
+                            : campoNota.getText().trim();
+
+                    if (!ejemplarLibroRepository.editarEjemplar(
+                            fila.getId(),
+                            comboTipo.getValue(),
+                            comboPlantel.getValue(),
+                            nota
+                    )) {
+                        mostrarAlerta(Alert.AlertType.ERROR, "No fue posible editar el ejemplar.");
+                        return;
+                    }
+
+                    mostrarLibro(libroActual);
+                });
+    }
+
     public static class EjemplarFila {
+        private final int id;
         private final SimpleStringProperty numero;
+        private final TipoEjemplar tipoEjemplar;
         private final SimpleStringProperty tipo;
+        private final Planteles plantelEjemplar;
         private final SimpleStringProperty plantel;
         private final SimpleStringProperty estado;
         private final SimpleStringProperty nota;
 
-        public EjemplarFila(String numero, String tipo, String plantel, String estado, String nota) {
+        public EjemplarFila(
+                int id,
+                String numero,
+                TipoEjemplar tipoEjemplar,
+                String tipo,
+                Planteles plantelEjemplar,
+                String plantel,
+                String estado,
+                String nota
+        ) {
+            this.id = id;
             this.numero = new SimpleStringProperty(numero);
+            this.tipoEjemplar = tipoEjemplar;
             this.tipo = new SimpleStringProperty(tipo);
+            this.plantelEjemplar = plantelEjemplar;
             this.plantel = new SimpleStringProperty(plantel);
             this.estado = new SimpleStringProperty(estado);
             this.nota = new SimpleStringProperty(nota);
+        }
+
+        public int getId() {
+            return id;
         }
 
         public String getNumero() {
             return numero.get();
         }
 
+        public TipoEjemplar getTipoEjemplar() {
+            return tipoEjemplar;
+        }
+
         public String getTipo() {
             return tipo.get();
+        }
+
+        public Planteles getPlantelEjemplar() {
+            return plantelEjemplar;
         }
 
         public String getPlantel() {

@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
@@ -17,6 +19,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.StackPane;
 import uso.proyectoconstsoftware.model.Libro;
+import uso.proyectoconstsoftware.model.estados.EstadoLibro;
+import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
 import uso.proyectoconstsoftware.service.LibroService;
 
 public class VerCatalogoController {
@@ -27,6 +31,8 @@ public class VerCatalogoController {
     private static final String VISTA_INFORMACION_LIBROS = "/uso/proyectoconstsoftware/view/InformacionLibros.fxml";
 
     private final LibroService libroService = new LibroService();
+    private final EjemplarLibroRepository ejemplarLibroRepository = new EjemplarLibroRepository();
+    private boolean modoAdministrador;
 
     @FXML
     private ComboBox<String> comboCategoria;
@@ -87,10 +93,15 @@ public class VerCatalogoController {
         cargarCatalogo();
     }
 
+    public void setModoAdministrador(boolean modoAdministrador) {
+        this.modoAdministrador = modoAdministrador;
+    }
+
     private void configurarMenuContextual() {
         tablaLibros.setRowFactory(tabla -> {
             TableRow<Libro> fila = new TableRow<>();
             MenuItem opcionInformacion = new MenuItem("Ver información del libro");
+            MenuItem opcionEliminar = new MenuItem("Eliminar libro");
 
             opcionInformacion.setOnAction(event -> {
                 Libro libro = fila.getItem();
@@ -100,7 +111,18 @@ public class VerCatalogoController {
                 }
             });
 
+            opcionEliminar.setOnAction(event -> {
+                Libro libro = fila.getItem();
+                if (libro != null) {
+                    tablaLibros.getSelectionModel().select(libro);
+                    eliminarLibro(libro);
+                }
+            });
+
             ContextMenu menu = new ContextMenu(opcionInformacion);
+            if (modoAdministrador) {
+                menu.getItems().add(opcionEliminar);
+            }
             fila.contextMenuProperty().bind(
                     javafx.beans.binding.Bindings.when(fila.emptyProperty())
                             .then((ContextMenu) null)
@@ -111,6 +133,36 @@ public class VerCatalogoController {
         });
     }
 
+    private void eliminarLibro(Libro libro) {
+        libro.cargarEjemplares(ejemplarLibroRepository.verListaDeEjemplares(libro.getId()));
+
+        boolean tienePrestados = libro.getListaDeEjemplares().stream()
+                .anyMatch(ejemplar -> ejemplar.getEstado() == EstadoLibro.PRESTADO);
+
+        if (tienePrestados) {
+            mostrarError("No se puede eliminar", "El libro tiene ejemplares prestados.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Estás seguro que quieres eliminar este libro?");
+        ButtonType aceptar = new ButtonType("Aceptar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType cancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmacion.getButtonTypes().setAll(aceptar, cancelar);
+
+        confirmacion.showAndWait()
+                .filter(respuesta -> respuesta == aceptar)
+                .ifPresent(respuesta -> {
+                    if (!libroService.eliminarLibro(libro)) {
+                        mostrarError("No se pudo eliminar", "Verifica que el libro no tenga ejemplares asociados.");
+                        return;
+                    }
+
+                    cargarCatalogo();
+                });
+    }
+
     private void mostrarInformacionLibro(Libro libro) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VISTA_INFORMACION_LIBROS));
@@ -119,6 +171,7 @@ public class VerCatalogoController {
             StackPane contenedor = buscarContenedorVista();
 
             controller.setContenedorVista(contenedor);
+            controller.setModoAdministrador(modoAdministrador);
             controller.mostrarLibro(libro);
 
             if (contenedor != null) {
@@ -186,6 +239,7 @@ public class VerCatalogoController {
     }
 
     private void actualizarTabla(List<Libro> libros) {
+        libros.forEach(libro -> libro.cargarEjemplares(ejemplarLibroRepository.verListaDeEjemplares(libro.getId())));
         tablaLibros.setItems(FXCollections.observableArrayList(libros));
     }
 

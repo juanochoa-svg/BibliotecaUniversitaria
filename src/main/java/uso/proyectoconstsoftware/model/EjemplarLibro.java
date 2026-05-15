@@ -2,6 +2,7 @@ package uso.proyectoconstsoftware.model;
 
 import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
 import uso.proyectoconstsoftware.model.estados.EstadoLibro;
+import uso.proyectoconstsoftware.model.estados.Planteles;
 
 /**
  * Representa una copia fisica de un titulo dentro de una biblioteca.
@@ -12,7 +13,7 @@ public class EjemplarLibro {
     private int numeroEjemplar;
     private TipoEjemplar tipo; //De consulta o de préstamo
     private EstadoLibro estado; //Prestado, Disponible, No disponible
-    private String plantel;
+    private Planteles plantel;
     private String nota;
 
     public EjemplarLibro(
@@ -21,7 +22,7 @@ public class EjemplarLibro {
             int numeroEjemplar,
             TipoEjemplar tipo,
             EstadoLibro estado,
-            String plantel,
+            Planteles plantel,
             String nota) {
         this.id = id;
         this.libroId = libroId;
@@ -52,7 +53,7 @@ public class EjemplarLibro {
         return estado;
     }
 
-    public String getPlantel() {
+    public Planteles getPlantel() {
         return plantel;
     }
 

@@ -11,16 +11,19 @@ uso/proyectoconstsoftware/model/Libro.class
 uso/proyectoconstsoftware/model/universidad/EstudianteUniversidad.class
 uso/proyectoconstsoftware/repository/PrestamoRepository.class
 uso/proyectoconstsoftware/service/EjemplarLibroService.class
+uso/proyectoconstsoftware/controller/PrestamosActualesController.class
 uso/proyectoconstsoftware/model/Sancion.class
 uso/proyectoconstsoftware/controller/BaseDatosUsuariosController$UsuarioRegistradoFila.class
 uso/proyectoconstsoftware/controller/VerCatalogoController.class
 uso/proyectoconstsoftware/controller/InformacionLibrosController$EjemplarFila.class
 uso/proyectoconstsoftware/repository/SancionRepository.class
 uso/proyectoconstsoftware/controller/IniciarSesionController.class
+uso/proyectoconstsoftware/model/estados/Planteles.class
 uso/proyectoconstsoftware/repository/EjemplarLibroRepository.class
 uso/proyectoconstsoftware/model/EjemplarLibro.class
 uso/proyectoconstsoftware/repository/LibroRepository.class
 uso/proyectoconstsoftware/util/ConexionBibliotecaBD.class
+uso/proyectoconstsoftware/controller/RealizarPrestamoController.class
 uso/proyectoconstsoftware/repository/universidad/EstudianteRepository.class
 uso/proyectoconstsoftware/controller/BaseDatosUsuariosController.class
 uso/proyectoconstsoftware/model/UsuarioBiblioteca.class
@@ -29,6 +32,7 @@ uso/proyectoconstsoftware/app/BibliotecaUniversitaria.class
 uso/proyectoconstsoftware/util/Navegador.class
 uso/proyectoconstsoftware/controller/AgregarUsuariosController.class
 uso/proyectoconstsoftware/repository/UsuarioRepository.class
+uso/proyectoconstsoftware/controller/PrestamosActualesController$PrestamoActualFila.class
 uso/proyectoconstsoftware/service/LibroService.class
 uso/proyectoconstsoftware/controller/InformacionLibrosController.class
 uso/proyectoconstsoftware/controller/AgregarLibrosController.class

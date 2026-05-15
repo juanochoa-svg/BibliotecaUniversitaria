@@ -14,9 +14,11 @@
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/estados/EstadoSancion.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/PrestamoRepository.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/EjemplarLibro.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/estados/Planteles.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/estados/EstadoPrestamo.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/service/LibroService.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/UsuarioBiblioteca.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/RealizarPrestamoController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/app/BibliotecaUniversitaria.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/AgregarUsuariosController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/util/ConexionBibliotecaBD.java
@@ -29,5 +31,6 @@
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/InformacionLibrosController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/VerCatalogoController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/PaginaPrincipalController.java
+/home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/controller/PrestamosActualesController.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/repository/SancionRepository.java
 /home/juan/Proyectoconstsoftware/src/main/java/uso/proyectoconstsoftware/model/estados/EstadoLibro.java

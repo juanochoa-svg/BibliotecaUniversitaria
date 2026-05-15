@@ -33,6 +33,7 @@
                   <VBox alignment="TOP_CENTER" minWidth="165.0" prefWidth="185.0" spacing="12.0" styleClass="book-cover-panel">
                      <children>
                         <ImageView fx:id="imagenPortada" fitHeight="235.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true" />
+                        <Button fx:id="botonCambiarPortada" managed="false" mnemonicParsing="false" onAction="#cambiarPortada" styleClass="secondary-button" text="Cambiar portada" visible="false" />
                         <GridPane hgap="8.0" prefWidth="165.0" vgap="8.0">
                            <children>
                               <Label styleClass="book-info-muted" text="Total de ejemplares:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
@@ -67,6 +68,7 @@
                      <children>
                         <GridPane hgap="12.0" styleClass="book-detail-panel" vgap="10.0">
                            <children>
+                              <Button fx:id="botonEditarInformacion" managed="false" mnemonicParsing="false" onAction="#editarInformacion" styleClass="secondary-button" text="Editar información" visible="false" GridPane.columnIndex="1" GridPane.halignment="RIGHT" />
                               <Label styleClass="book-field-label" text="Título:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                               <Label fx:id="etiquetaTitulo" maxWidth="1.7976931348623157E308" styleClass="book-field-value" text="Sin información" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                               <Label styleClass="book-field-label" text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
@@ -98,7 +100,12 @@
                         </GridPane>
                         <VBox spacing="8.0" VBox.vgrow="ALWAYS">
                            <children>
-                              <Label styleClass="book-subtitle" text="Información de ejemplares" />
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label styleClass="book-subtitle" text="Información de ejemplares" />
+                                    <Button fx:id="botonAgregarEjemplar" managed="false" mnemonicParsing="false" onAction="#agregarEjemplar" styleClass="secondary-button" text="Agregar ejemplar" visible="false" />
+                                 </children>
+                              </HBox>
                               <TableView fx:id="tablaEjemplares" editable="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="320.0" VBox.vgrow="ALWAYS">
                                  <columns>
                                     <TableColumn fx:id="columnaNumeroEjemplar" prefWidth="70.0" text="No." />

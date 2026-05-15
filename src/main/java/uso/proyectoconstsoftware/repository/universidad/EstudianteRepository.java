@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import uso.proyectoconstsoftware.model.universidad.EstudianteUniversidad;
+import uso.proyectoconstsoftware.model.estados.Planteles;
 import uso.proyectoconstsoftware.util.ConexionUniversidadBD;
 
 /**
@@ -29,7 +30,7 @@ public class EstudianteRepository {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                estudiantes.add(mapear(rs));
+                estudiantes.add(crearObjetoEstudianteUniversidad(rs));
             }
         } catch (SQLException e) {
             throw new IllegalStateException("No fue posible listar estudiantes.", e);
@@ -51,7 +52,7 @@ public class EstudianteRepository {
             ps.setInt(1, idUniversidad);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return Optional.of(mapear(rs));
+                    return Optional.of(crearObjetoEstudianteUniversidad(rs));
                 }
             }
         } catch (SQLException e) {
@@ -74,7 +75,7 @@ public class EstudianteRepository {
             ps.setString(1, matricula);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return Optional.of(mapear(rs));
+                    return Optional.of(crearObjetoEstudianteUniversidad(rs));
                 }
             }
         } catch (SQLException e) {
@@ -104,7 +105,7 @@ public class EstudianteRepository {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    estudiantes.add(mapear(rs));
+                    estudiantes.add(crearObjetoEstudianteUniversidad(rs));
                 }
             }
         } catch (SQLException e) {
@@ -114,14 +115,14 @@ public class EstudianteRepository {
         return estudiantes;
     }
 
-    private EstudianteUniversidad mapear(ResultSet rs) throws SQLException {
+    private EstudianteUniversidad crearObjetoEstudianteUniversidad(ResultSet rs) throws SQLException {
         return new EstudianteUniversidad(
                 rs.getInt("id"),
                 rs.getString("matricula"),
                 rs.getString("nombre"),
                 rs.getString("apellido_paterno"),
                 rs.getString("apellido_materno"),
-                rs.getString("plantel"),
+                Planteles.valueOf(rs.getString("plantel")),
                 rs.getInt("materias_inscritas"),
                 rs.getString("correo")
         );

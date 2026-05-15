@@ -2,13 +2,10 @@ package uso.proyectoconstsoftware.repository;
 
 import uso.proyectoconstsoftware.model.Libro;
 import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
-import uso.proyectoconstsoftware.model.EjemplarLibro;
-import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
-import uso.proyectoconstsoftware.model.estados.EstadoLibro;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+
 
 public class LibroRepository {
     
@@ -76,17 +73,8 @@ public class LibroRepository {
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    Libro libro = new Libro(
-                        rs.getInt("id"),
-                        rs.getString("titulo"),
-                        rs.getString("autor"),
-                        rs.getString("anio"),
-                        rs.getString("edicion"),
-                        rs.getString("lugar")
-                    );
-
-                    libro.setRutaPortada(rs.getString("ruta_portada"));
-                    return libro;
+                    
+                    return crearObjetoLibro(rs);
                 }
             }
 
@@ -113,17 +101,8 @@ public class LibroRepository {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Libro libro = new Libro(
-                        rs.getInt("id"),
-                        rs.getString("titulo"),
-                        rs.getString("autor"),
-                        rs.getString("anio"),
-                        rs.getString("edicion"),
-                        rs.getString("lugar")
-                    );
-
-                    libro.setRutaPortada(rs.getString("ruta_portada"));
-                    librosTitulosParecidos.add(libro);
+                    
+                    librosTitulosParecidos.add(crearObjetoLibro(rs));
                 }
             }   
         }catch(SQLException e){
@@ -150,17 +129,7 @@ public class LibroRepository {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Libro libro = new Libro(
-                        rs.getInt("id"),
-                        rs.getString("titulo"),
-                        rs.getString("autor"),
-                        rs.getString("anio"),
-                        rs.getString("edicion"),
-                        rs.getString("lugar")
-                    );
-
-                    libro.setRutaPortada(rs.getString("ruta_portada"));
-                    librosAutoresParecidos.add(libro);
+                    librosAutoresParecidos.add(crearObjetoLibro(rs));
                 }
             }   
         }catch(SQLException e){
@@ -218,17 +187,7 @@ public class LibroRepository {
             PreparedStatement ps = conexion.prepareStatement(sql);
             ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Libro libro = new Libro(
-                        rs.getInt("id"),
-                        rs.getString("titulo"),
-                        rs.getString("autor"),
-                        rs.getString("anio"),
-                        rs.getString("edicion"),
-                        rs.getString("lugar")
-                    );
-
-                    libro.setRutaPortada(rs.getString("ruta_portada"));
-                    listaDeLibros.add(libro);
+                    listaDeLibros.add(crearObjetoLibro(rs));
                 } 
         }catch(SQLException e){
             System.out.println("Error al listar los libros: " + e.getMessage());
@@ -237,5 +196,18 @@ public class LibroRepository {
         
         return listaDeLibros;
     } 
+    
+    private Libro crearObjetoLibro(ResultSet rs) throws SQLException {
+        Libro libro = new Libro(
+                        rs.getInt("id"),
+                        rs.getString("titulo"),
+                        rs.getString("autor"),
+                        rs.getString("anio"),
+                        rs.getString("edicion"),
+                        rs.getString("lugar")
+                    );
+        libro.setRutaPortada(rs.getString("ruta_portada"));
+        return libro;
+    }
 }
 

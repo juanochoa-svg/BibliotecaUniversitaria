@@ -65,7 +65,12 @@ public class AdministradorController {
      */
     private void cargarVista(String rutaFXML) {
         try {
-            Parent vista = FXMLLoader.load(getClass().getResource(rutaFXML));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFXML));
+            Parent vista = loader.load();
+            Object controller = loader.getController();
+            if (controller instanceof VerCatalogoController verCatalogoController) {
+                verCatalogoController.setModoAdministrador(true);
+            }
             contenedorVista.getChildren().setAll(vista);
         } catch (IOException e) {
             e.printStackTrace();

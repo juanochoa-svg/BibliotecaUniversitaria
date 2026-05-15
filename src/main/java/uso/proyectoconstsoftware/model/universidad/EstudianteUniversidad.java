@@ -1,4 +1,5 @@
 package uso.proyectoconstsoftware.model.universidad;
+import uso.proyectoconstsoftware.model.estados.Planteles;
 
 /**
  * Representa al estudiante tal como existe en la base institucional.
@@ -9,7 +10,7 @@ public class EstudianteUniversidad {
     private final String nombre;
     private final String apellidoPaterno;
     private final String apellidoMaterno;
-    private final String plantel;
+    private final Planteles plantel;
     private final int materiasInscritas;
     private final String correo;
 
@@ -19,7 +20,7 @@ public class EstudianteUniversidad {
             String nombre,
             String apellidoPaterno,
             String apellidoMaterno,
-            String plantel,
+            Planteles plantel,
             int materiasInscritas,
             String correo
     ) {
@@ -53,7 +54,7 @@ public class EstudianteUniversidad {
         return apellidoMaterno;
     }
 
-    public String getPlantel() {
+    public Planteles getPlantel() {
         return plantel;
     }
 
