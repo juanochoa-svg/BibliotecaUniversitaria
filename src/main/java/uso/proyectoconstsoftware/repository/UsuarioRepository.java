@@ -16,6 +16,13 @@ import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
  */
 public class UsuarioRepository {
 
+    /**
+     * Guarda el registro indicado en la base de datos.
+     *
+     * @param usuario usuario usado por la operacion.
+     *
+     * @return resultado de la operacion.
+     */
     public UsuarioBiblioteca guardar(UsuarioBiblioteca usuario) {
         String sql = """
                 INSERT INTO usuarios_biblioteca (estudiante_id_universidad, matricula)
@@ -52,9 +59,17 @@ public class UsuarioRepository {
         }
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param id identificador del registro.
+     *
+     * @return contenedor Optional con el registro encontrado, o vacio si no existe.
+     */
     public Optional<UsuarioBiblioteca> buscarPorId(int id) {
         String sql = """
-                SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro
+                SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro,
+                       prestamos_totales, prestamos_activos, prestamos_vencidos, sanciones_activas
                 FROM usuarios_biblioteca
                 WHERE id = ?
                 """;
@@ -78,9 +93,17 @@ public class UsuarioRepository {
         return Optional.empty();
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param matricula matricula del estudiante.
+     *
+     * @return contenedor Optional con el registro encontrado, o vacio si no existe.
+     */
     public Optional<UsuarioBiblioteca> buscarPorMatricula(String matricula) {
         String sql = """
-                SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro
+                SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro,
+                       prestamos_totales, prestamos_activos, prestamos_vencidos, sanciones_activas
                 FROM usuarios_biblioteca
                 WHERE matricula = ?
                 """;
@@ -104,6 +127,13 @@ public class UsuarioRepository {
         return Optional.empty();
     }
 
+    /**
+     * Indica si se cumple la condicion evaluada por este metodo.
+     *
+     * @param matricula matricula del estudiante.
+     *
+     * @return true si la operacion se completo correctamente; false en caso contrario.
+     */
     public boolean existePorMatricula(String matricula) {
         String sql = "SELECT 1 FROM usuarios_biblioteca WHERE matricula = ?";
 
@@ -121,9 +151,15 @@ public class UsuarioRepository {
         }
     }
 
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<UsuarioBiblioteca> listarTodos() {
         String sql = """
-                SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro
+                SELECT id, estudiante_id_universidad, matricula, activo, fecha_registro,
+                       prestamos_totales, prestamos_activos, prestamos_vencidos, sanciones_activas
                 FROM usuarios_biblioteca
                 ORDER BY fecha_registro DESC, id DESC
                 """;
@@ -147,6 +183,13 @@ public class UsuarioRepository {
         return usuarios;
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @param conexion conexion JDBC activa.
+     *
+     * @throws SQLException si ocurre una condicion invalida durante la operacion.
+     */
     private void asegurarTablaUsuarios(Connection conexion) throws SQLException {
         try (Statement statement = conexion.createStatement()) {
             statement.execute("""
@@ -155,8 +198,19 @@ public class UsuarioRepository {
                         estudiante_id_universidad INTEGER NOT NULL,
                         matricula VARCHAR(20) NOT NULL UNIQUE,
                         activo BOOLEAN NOT NULL DEFAULT TRUE,
-                        fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE
+                        fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE,
+                        prestamos_totales INTEGER NOT NULL DEFAULT 0,
+                        prestamos_activos INTEGER NOT NULL DEFAULT 0,
+                        prestamos_vencidos INTEGER NOT NULL DEFAULT 0,
+                        sanciones_activas INTEGER NOT NULL DEFAULT 0
                     )
+                    """);
+            statement.execute("""
+                    ALTER TABLE usuarios_biblioteca
+                        ADD COLUMN IF NOT EXISTS prestamos_totales INTEGER NOT NULL DEFAULT 0,
+                        ADD COLUMN IF NOT EXISTS prestamos_activos INTEGER NOT NULL DEFAULT 0,
+                        ADD COLUMN IF NOT EXISTS prestamos_vencidos INTEGER NOT NULL DEFAULT 0,
+                        ADD COLUMN IF NOT EXISTS sanciones_activas INTEGER NOT NULL DEFAULT 0
                     """);
             statement.execute("""
                     CREATE INDEX IF NOT EXISTS idx_usuarios_biblioteca_matricula
@@ -169,11 +223,27 @@ public class UsuarioRepository {
         }
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @param rs resultado JDBC que contiene los datos a mapear.
+     *
+     * @return resultado de la operacion.
+     *
+     * @throws SQLException si ocurre una condicion invalida durante la operacion.
+     */
     private UsuarioBiblioteca mapear(ResultSet rs) throws SQLException {
-        return new UsuarioBiblioteca(
+        UsuarioBiblioteca usuario = new UsuarioBiblioteca(
                 rs.getInt("id"),
                 rs.getInt("estudiante_id_universidad"),
                 rs.getString("matricula")
         );
+        usuario.setContadores(
+                rs.getInt("prestamos_totales"),
+                rs.getInt("prestamos_activos"),
+                rs.getInt("prestamos_vencidos"),
+                rs.getInt("sanciones_activas")
+        );
+        return usuario;
     }
 }

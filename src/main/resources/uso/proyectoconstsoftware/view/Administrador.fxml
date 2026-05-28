@@ -54,7 +54,7 @@
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#consultarUsuarios" prefHeight="36.0" styleClass="botones-laterales" text="Gestión de Usuarios" textFill="WHITE" />
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#realizarPrestamo" prefHeight="36.0" styleClass="botones-laterales" text="Realizar Préstamo" textFill="WHITE" />
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#consultarPrestamosActuales" prefHeight="36.0" styleClass="botones-laterales" text="Préstamos Actuales" textFill="WHITE" />
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#verInformacionPrestamos" prefHeight="36.0" styleClass="botones-laterales" text="Reportes" textFill="WHITE" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#verInformacionPrestamos" prefHeight="36.0" styleClass="botones-laterales" text="Sanciones" textFill="WHITE" />
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#agregarUsuarios" prefHeight="36.0" styleClass="botones-laterales" text="Agregar Usuarios" textFill="WHITE" />
             <ImageView fitHeight="89.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
                <image>

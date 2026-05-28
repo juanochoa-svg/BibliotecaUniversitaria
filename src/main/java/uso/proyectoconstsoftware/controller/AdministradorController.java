@@ -77,41 +77,65 @@ public class AdministradorController {
         }
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     */
     @FXML
     private void verCatalogo() {
         cargarVista(VISTA_CATALOGO);
     }
 
+    /**
+     * Agrega el elemento indicado.
+     */
     @FXML
     private void agregarTitulos() {
         cargarVista(VISTA_AGREGAR_LIBROS);
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     */
     @FXML
     private void verInformacionPrestamos() {
         cargarVista(VISTA_INFO_PRESTAMOS);
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     */
     @FXML
     private void consultarUsuarios() {
         cargarVista(VISTA_USUARIOS);
     }
 
+    /**
+     * Agrega el elemento indicado.
+     */
     @FXML
     private void agregarUsuarios() {
         cargarVista(VISTA_AGREGAR_USUARIOS);
     }
 
+    /**
+     * Actualiza la informacion del registro indicado.
+     */
     @FXML
     private void editarUsuarios() {
         cargarVista(VISTA_EDITAR_USUARIOS);
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     */
     @FXML
     private void consultarPrestamosActuales() {
         cargarVista(VISTA_PRESTAMOS_ACTUALES);
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     */
     @FXML
     private void realizarPrestamo() {
         cargarVista(VISTA_REALIZAR_PRESTAMO);

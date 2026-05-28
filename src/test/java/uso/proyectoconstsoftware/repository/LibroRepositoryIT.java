@@ -49,7 +49,10 @@ class LibroRepositoryIT {
                         anio VARCHAR(50),
                         edicion VARCHAR(50),
                         lugar VARCHAR(255),
-                        ruta_portada VARCHAR(500)
+                        ruta_portada VARCHAR(500),
+                        ejemplares_totales INTEGER NOT NULL DEFAULT 0,
+                        ejemplares_prestados INTEGER NOT NULL DEFAULT 0,
+                        ejemplares_disponibles INTEGER NOT NULL DEFAULT 0
                     )
                     """);
         }

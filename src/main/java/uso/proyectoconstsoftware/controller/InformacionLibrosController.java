@@ -39,6 +39,9 @@ import uso.proyectoconstsoftware.model.estados.TipoEjemplar;
 import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
 import uso.proyectoconstsoftware.service.LibroService;
 
+/**
+ * Controlador JavaFX de la vista asociada a InformacionLibrosController.
+ */
 public class InformacionLibrosController {
 
     private static final String VISTA_CATALOGO = "/uso/proyectoconstsoftware/view/VerCatalogo.fxml";
@@ -122,6 +125,9 @@ public class InformacionLibrosController {
     @FXML
     private TableColumn<EjemplarFila, String> columnaNotaEjemplar;
 
+    /**
+     * Inicializa los controles y datos de la vista despues de cargar el FXML.
+     */
     @FXML
     public void initialize() {
         columnaNumeroEjemplar.setCellValueFactory(new PropertyValueFactory<>("numero"));
@@ -132,14 +138,29 @@ public class InformacionLibrosController {
         configurarMenuEjemplares();
     }
 
+    /**
+     * Actualiza el valor de contenedorVista.
+     *
+     * @param contenedorVista valor de contenedorVista usado por la operacion.
+     */
     public void setContenedorVista(StackPane contenedorVista) {
         this.contenedorVista = contenedorVista;
     }
 
+    /**
+     * Actualiza el valor de accionRegresar.
+     *
+     * @param accionRegresar valor de accionRegresar usado por la operacion.
+     */
     public void setAccionRegresar(Runnable accionRegresar) {
         this.accionRegresar = accionRegresar;
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param mostrar valor de mostrar usado por la operacion.
+     */
     public void mostrarRetirados(boolean mostrar) {
         etiquetaRetiradosTitulo.setVisible(mostrar);
         etiquetaRetiradosTitulo.setManaged(mostrar);
@@ -147,11 +168,21 @@ public class InformacionLibrosController {
         etiquetaRetirados.setManaged(mostrar);
     }
 
+    /**
+     * Actualiza el valor de modoAdministrador.
+     *
+     * @param modoAdministrador valor de modoAdministrador usado por la operacion.
+     */
     public void setModoAdministrador(boolean modoAdministrador) {
         this.modoAdministrador = modoAdministrador;
         actualizarAccionesAdministrador();
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param libro libro usado por la operacion.
+     */
     public void mostrarLibro(Libro libro) {
         this.libroActual = libro;
         etiquetaId.setText(String.valueOf(libro.getId()));
@@ -189,6 +220,9 @@ public class InformacionLibrosController {
         actualizarAccionesAdministrador();
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     */
     @FXML
     private void regresarCatalogo() {
         if (accionRegresar != null) {
@@ -213,6 +247,9 @@ public class InformacionLibrosController {
         }
     }
 
+    /**
+     * Cambia el estado o la vista solicitada.
+     */
     @FXML
     private void cambiarPortada() {
         if (!modoAdministrador || libroActual == null) {
@@ -250,6 +287,9 @@ public class InformacionLibrosController {
         imagenPortada.setImage(new Image(archivo.toURI().toString(), true));
     }
 
+    /**
+     * Actualiza la informacion del registro indicado.
+     */
     @FXML
     private void editarInformacion() {
         if (!modoAdministrador || libroActual == null) {
@@ -287,6 +327,9 @@ public class InformacionLibrosController {
                 ));
     }
 
+    /**
+     * Agrega el elemento indicado.
+     */
     @FXML
     private void agregarEjemplar() {
         if (!modoAdministrador || libroActual == null) {
@@ -321,6 +364,13 @@ public class InformacionLibrosController {
                 ));
     }
 
+    /**
+     * Construye un objeto a partir de los datos recibidos.
+     *
+     * @param ejemplares valor de ejemplares usado por la operacion.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     private List<EjemplarFila> crearFilasEjemplares(List<EjemplarLibro> ejemplares) {
         return ejemplares.stream()
                 .map(ejemplar -> new EjemplarFila(
@@ -336,6 +386,13 @@ public class InformacionLibrosController {
                 .toList();
     }
 
+    /**
+     * Carga la informacion necesaria para continuar el flujo.
+     *
+     * @param libro libro usado por la operacion.
+     *
+     * @return resultado de la operacion.
+     */
     private Image cargarPortada(Libro libro) {
         URL portada = buscarPortadaCatalogo(libro);
         if (portada == null) {
@@ -357,6 +414,13 @@ public class InformacionLibrosController {
         return imagen;
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param libro libro usado por la operacion.
+     *
+     * @return resultado de la operacion.
+     */
     private URL buscarPortadaCatalogo(Libro libro) {
         URL portadaPorRuta = buscarPortadaPorRuta(libro);
         if (portadaPorRuta != null) {
@@ -378,6 +442,13 @@ public class InformacionLibrosController {
         return PORTADAS_POR_PREFIJO.get(prefijo);
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param libro libro usado por la operacion.
+     *
+     * @return resultado de la operacion.
+     */
     private URL buscarPortadaPorRuta(Libro libro) {
         String rutaPortada = libro.getRutaPortada();
         if (rutaPortada == null || rutaPortada.isBlank()) {
@@ -410,6 +481,9 @@ public class InformacionLibrosController {
         return getClass().getResource(RUTA_PORTADAS + nombreArchivo);
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     */
     private void inicializarIndicePortadas() {
         if (indicePortadasInicializado) {
             return;
@@ -443,10 +517,24 @@ public class InformacionLibrosController {
         }
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @param texto texto usado como criterio de busqueda.
+     *
+     * @return texto resultante.
+     */
     private String valor(String texto) {
         return texto == null || texto.isBlank() ? "Sin información" : texto;
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @param tipo tipo de ejemplar.
+     *
+     * @return texto resultante.
+     */
     private String textoTipo(TipoEjemplar tipo) {
         if (tipo == TipoEjemplar.CONSULTA) {
             return "Consulta";
@@ -455,6 +543,13 @@ public class InformacionLibrosController {
         return "Préstamo";
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @param estado estado que se aplicara o consultara.
+     *
+     * @return texto resultante.
+     */
     private String textoEstado(EstadoLibro estado) {
         if (estado == EstadoLibro.PRESTADO) {
             return "Prestado";
@@ -467,6 +562,13 @@ public class InformacionLibrosController {
         return "Disponible";
     }
 
+    /**
+     * Normaliza el texto para comparaciones consistentes.
+     *
+     * @param texto texto usado como criterio de busqueda.
+     *
+     * @return texto resultante.
+     */
     private String normalizarNombre(String texto) {
         String normalizado = Normalizer.normalize(valor(texto), Normalizer.Form.NFKD)
                 .replaceAll("\\p{M}", "")
@@ -481,6 +583,9 @@ public class InformacionLibrosController {
         return normalizado.isBlank() ? "libro" : normalizado;
     }
 
+    /**
+     * Actualiza la informacion indicada.
+     */
     private void actualizarAccionesAdministrador() {
         if (botonCambiarPortada == null || botonEditarInformacion == null || botonAgregarEjemplar == null) {
             return;
@@ -494,6 +599,15 @@ public class InformacionLibrosController {
         botonAgregarEjemplar.setManaged(modoAdministrador);
     }
 
+    /**
+     * Guarda el registro indicado en la base de datos.
+     *
+     * @param titulo titulo del libro.
+     * @param autor autor del libro.
+     * @param anio anio de publicacion.
+     * @param edicion edicion del libro.
+     * @param lugar lugar de publicacion.
+     */
     private void guardarInformacionEditada(
             String titulo,
             String autor,
@@ -522,6 +636,13 @@ public class InformacionLibrosController {
         }
     }
 
+    /**
+     * Guarda el registro indicado en la base de datos.
+     *
+     * @param tipo tipo de ejemplar.
+     * @param plantel plantel universitario asociado.
+     * @param nota nota descriptiva del ejemplar.
+     */
     private void guardarNuevoEjemplar(TipoEjemplar tipo, Planteles plantel, String nota) {
         List<EjemplarLibro> ejemplares = ejemplarLibroRepository.verListaDeEjemplares(libroActual.getId());
         int numeroEjemplar = ejemplares.stream()
@@ -547,6 +668,11 @@ public class InformacionLibrosController {
         mostrarLibro(libroActual);
     }
 
+    /**
+     * Obtiene el dato solicitado.
+     *
+     * @return resultado de la operacion.
+     */
     private Planteles obtenerPlantelLibro() {
         String lugar = libroActual.getLugar();
         if (lugar != null) {
@@ -561,6 +687,12 @@ public class InformacionLibrosController {
         return Planteles.CENTRO_HISTORICO;
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param tipo tipo de ejemplar.
+     * @param mensaje mensaje mostrado al usuario.
+     */
     private void mostrarAlerta(Alert.AlertType tipo, String mensaje) {
         Alert alerta = new Alert(tipo);
         alerta.setHeaderText(null);
@@ -568,6 +700,9 @@ public class InformacionLibrosController {
         alerta.showAndWait();
     }
 
+    /**
+     * Configura controles, listeners o dependencias de la vista.
+     */
     private void configurarMenuEjemplares() {
         tablaEjemplares.setRowFactory(tabla -> {
             TableRow<EjemplarFila> fila = new TableRow<>();
@@ -591,6 +726,11 @@ public class InformacionLibrosController {
         });
     }
 
+    /**
+     * Elimina el registro indicado.
+     *
+     * @param fila valor de fila usado por la operacion.
+     */
     private void eliminarEjemplar(EjemplarFila fila) {
         if (fila == null) {
             return;
@@ -614,6 +754,11 @@ public class InformacionLibrosController {
                 });
     }
 
+    /**
+     * Actualiza la informacion del registro indicado.
+     *
+     * @param fila valor de fila usado por la operacion.
+     */
     private void editarEjemplar(EjemplarFila fila) {
         if (fila == null) {
             return;
@@ -669,6 +814,18 @@ public class InformacionLibrosController {
         private final SimpleStringProperty estado;
         private final SimpleStringProperty nota;
 
+        /**
+         * Crea una instancia de EjemplarFila con los datos proporcionados.
+         *
+         * @param id identificador del registro.
+         * @param numero valor de numero usado por la operacion.
+         * @param tipoEjemplar valor de tipoEjemplar usado por la operacion.
+         * @param tipo tipo de ejemplar.
+         * @param plantelEjemplar valor de plantelEjemplar usado por la operacion.
+         * @param plantel plantel universitario asociado.
+         * @param estado estado que se aplicara o consultara.
+         * @param nota nota descriptiva del ejemplar.
+         */
         public EjemplarFila(
                 int id,
                 String numero,
@@ -689,34 +846,74 @@ public class InformacionLibrosController {
             this.nota = new SimpleStringProperty(nota);
         }
 
+        /**
+         * Obtiene el valor de id.
+         *
+         * @return valor numerico solicitado.
+         */
         public int getId() {
             return id;
         }
 
+        /**
+         * Obtiene el valor de numero.
+         *
+         * @return texto resultante.
+         */
         public String getNumero() {
             return numero.get();
         }
 
+        /**
+         * Obtiene el valor de tipoEjemplar.
+         *
+         * @return resultado de la operacion.
+         */
         public TipoEjemplar getTipoEjemplar() {
             return tipoEjemplar;
         }
 
+        /**
+         * Obtiene el valor de tipo.
+         *
+         * @return texto resultante.
+         */
         public String getTipo() {
             return tipo.get();
         }
 
+        /**
+         * Obtiene el valor de plantelEjemplar.
+         *
+         * @return resultado de la operacion.
+         */
         public Planteles getPlantelEjemplar() {
             return plantelEjemplar;
         }
 
+        /**
+         * Obtiene el valor de plantel.
+         *
+         * @return texto resultante.
+         */
         public String getPlantel() {
             return plantel.get();
         }
 
+        /**
+         * Obtiene el valor de estado.
+         *
+         * @return texto resultante.
+         */
         public String getEstado() {
             return estado.get();
         }
 
+        /**
+         * Obtiene el valor de nota.
+         *
+         * @return texto resultante.
+         */
         public String getNota() {
             return nota.get();
         }

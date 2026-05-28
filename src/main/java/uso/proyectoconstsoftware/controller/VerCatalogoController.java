@@ -23,10 +23,13 @@ import uso.proyectoconstsoftware.model.estados.EstadoLibro;
 import uso.proyectoconstsoftware.repository.EjemplarLibroRepository;
 import uso.proyectoconstsoftware.service.LibroService;
 
+/**
+ * Controlador JavaFX de la vista asociada a VerCatalogoController.
+ */
 public class VerCatalogoController {
 
     private static final String CATEGORIA_ID = "ID";
-    private static final String CATEGORIA_TITULO = "Titulo";
+    private static final String CATEGORIA_TITULO = "Título";
     private static final String CATEGORIA_AUTOR = "Autor";
     private static final String VISTA_INFORMACION_LIBROS = "/uso/proyectoconstsoftware/view/InformacionLibros.fxml";
 
@@ -73,6 +76,9 @@ public class VerCatalogoController {
     @FXML
     private TableColumn<Libro, Integer> columnaDisponibles;
 
+    /**
+     * Inicializa los controles y datos de la vista despues de cargar el FXML.
+     */
     @FXML
     public void initialize() {
         comboCategoria.setItems(FXCollections.observableArrayList(CATEGORIA_ID, CATEGORIA_TITULO, CATEGORIA_AUTOR));
@@ -93,10 +99,18 @@ public class VerCatalogoController {
         cargarCatalogo();
     }
 
+    /**
+     * Actualiza el valor de modoAdministrador.
+     *
+     * @param modoAdministrador valor de modoAdministrador usado por la operacion.
+     */
     public void setModoAdministrador(boolean modoAdministrador) {
         this.modoAdministrador = modoAdministrador;
     }
 
+    /**
+     * Configura controles, listeners o dependencias de la vista.
+     */
     private void configurarMenuContextual() {
         tablaLibros.setRowFactory(tabla -> {
             TableRow<Libro> fila = new TableRow<>();
@@ -133,6 +147,11 @@ public class VerCatalogoController {
         });
     }
 
+    /**
+     * Elimina el registro indicado.
+     *
+     * @param libro libro usado por la operacion.
+     */
     private void eliminarLibro(Libro libro) {
         libro.cargarEjemplares(ejemplarLibroRepository.verListaDeEjemplares(libro.getId()));
 
@@ -163,6 +182,11 @@ public class VerCatalogoController {
                 });
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param libro libro usado por la operacion.
+     */
     private void mostrarInformacionLibro(Libro libro) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VISTA_INFORMACION_LIBROS));
@@ -183,6 +207,11 @@ public class VerCatalogoController {
         }
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @return resultado de la operacion.
+     */
     private StackPane buscarContenedorVista() {
         javafx.scene.Node nodo = tablaLibros;
         while (nodo != null) {
@@ -199,6 +228,9 @@ public class VerCatalogoController {
         return (StackPane) tablaLibros.getScene().lookup("#contenedorVista");
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     */
     @FXML
     private void buscar() {
         String texto = campoBusqueda.getText();
@@ -223,6 +255,11 @@ public class VerCatalogoController {
         }
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param criterio valor de criterio usado por la operacion.
+     */
     private void buscarPorId(String criterio) {
         int id = Integer.parseInt(criterio);
         Libro libro = libroService.buscarLibroPorId(id);
@@ -234,15 +271,28 @@ public class VerCatalogoController {
         actualizarTabla(List.of(libro));
     }
 
+    /**
+     * Carga la informacion necesaria para continuar el flujo.
+     */
     private void cargarCatalogo() {
         actualizarTabla(libroService.listarTodos());
     }
 
+    /**
+     * Actualiza la informacion indicada.
+     *
+     * @param libros valor de libros usado por la operacion.
+     */
     private void actualizarTabla(List<Libro> libros) {
-        libros.forEach(libro -> libro.cargarEjemplares(ejemplarLibroRepository.verListaDeEjemplares(libro.getId())));
         tablaLibros.setItems(FXCollections.observableArrayList(libros));
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param titulo titulo del libro.
+     * @param mensaje mensaje mostrado al usuario.
+     */
     private void mostrarError(String titulo, String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
         alerta.setTitle(titulo);

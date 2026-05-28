@@ -21,6 +21,9 @@ import uso.proyectoconstsoftware.repository.UsuarioRepository;
 import uso.proyectoconstsoftware.repository.universidad.EstudianteRepository;
 import uso.proyectoconstsoftware.service.PrestamoService;
 
+/**
+ * Controlador JavaFX de la vista asociada a RealizarPrestamoController.
+ */
 public class RealizarPrestamoController {
     @FXML
     private TextField campoMatricula;
@@ -73,6 +76,9 @@ public class RealizarPrestamoController {
     private Libro libroSeleccionado;
     private EjemplarLibro ejemplarSeleccionado;
 
+    /**
+     * Inicializa los controles y datos de la vista despues de cargar el FXML.
+     */
     @FXML
     private void initialize() {
         limpiarDatosUsuario();
@@ -80,6 +86,9 @@ public class RealizarPrestamoController {
         actualizarBotonRegistrar();
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     */
     @FXML
     private void buscarUsuario() {
         usuarioSeleccionado = null;
@@ -87,7 +96,7 @@ public class RealizarPrestamoController {
 
         String matricula = campoMatricula.getText() == null ? "" : campoMatricula.getText().trim();
         if (matricula.isBlank()) {
-            etiquetaMensaje.setText("Ingresa una matricula.");
+            etiquetaMensaje.setText("Ingresa una matrícula.");
             actualizarBotonRegistrar();
             return;
         }
@@ -100,8 +109,8 @@ public class RealizarPrestamoController {
         }
 
         if (usuario.isEmpty()) {
-            etiquetaEstadoUsuario.setText("Estado: No registrado en biblioteca");
-            etiquetaMensaje.setText("El estudiante no esta registrado como usuario de biblioteca.");
+            etiquetaEstadoUsuario.setText("Estado: No registrado en la biblioteca");
+            etiquetaMensaje.setText("El estudiante no está registrado como usuario de la biblioteca.");
             actualizarBotonRegistrar();
             return;
         }
@@ -111,13 +120,20 @@ public class RealizarPrestamoController {
         etiquetaEstadoUsuario.setText("Estado: Registrado");
         etiquetaPrestamosActivos.setText(
                 "Prestamos Activos: "
-                + prestamoService.listarPrestamosActivosDeUnUsuario(usuarioSeleccionado.getIdUsuarioBiblioteca()).size()
+                + usuarioSeleccionado.getPrestamosActivos()
         );
-        etiquetaSancion.setText("Sancion: Sin sancion registrada");
+        etiquetaSancion.setText(
+                usuarioSeleccionado.getSancionesActivas() > 0
+                        ? "Sanción: Con sanción activa"
+                        : "Sanción: Sin sanción registrada"
+        );
         etiquetaMensaje.setText("Usuario seleccionado.");
         actualizarBotonRegistrar();
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     */
     @FXML
     private void buscarLibro() {
         libroSeleccionado = null;
@@ -128,7 +144,7 @@ public class RealizarPrestamoController {
         Integer numeroEjemplar = leerEntero(campoNumeroEjemplar.getText());
 
         if (libroId == null || numeroEjemplar == null) {
-            etiquetaMensaje.setText("Ingresa un ID de libro y numero de ejemplar validos.");
+            etiquetaMensaje.setText("Ingresa un ID de libro y número de ejemplar válidos.");
             actualizarBotonRegistrar();
             return;
         }
@@ -142,10 +158,10 @@ public class RealizarPrestamoController {
 
         libroSeleccionado = libro;
         etiquetaLibroId.setText("ID: " + libro.getId());
-        etiquetaTitulo.setText("Titulo: " + libro.getTitulo());
+        etiquetaTitulo.setText("Título: " + libro.getTitulo());
         etiquetaAutor.setText("Autor: " + libro.getAutor());
-        etiquetaEdicion.setText("Edicion: " + libro.getEdicion());
-        etiquetaAnio.setText("Anio: " + libro.getAnio());
+        etiquetaEdicion.setText("Edición: " + libro.getEdicion());
+        etiquetaAnio.setText("Año: " + libro.getAnio());
         etiquetaLugar.setText("Lugar: " + libro.getLugar());
 
         for (EjemplarLibro ejemplar : ejemplarLibroRepository.verListaDeEjemplares(libroId)) {
@@ -171,7 +187,7 @@ public class RealizarPrestamoController {
         if (ejemplarSeleccionado.getTipo() != TipoEjemplar.PRESTAMO) {
             etiquetaMensaje.setText("El ejemplar es de consulta y no se puede prestar.");
         } else if (ejemplarSeleccionado.getEstado() != EstadoLibro.DISPONIBLE) {
-            etiquetaMensaje.setText("El ejemplar no esta disponible para prestamo.");
+            etiquetaMensaje.setText("El ejemplar no está disponible para préstamo.");
         } else {
             etiquetaMensaje.setText("Libro y ejemplar seleccionados.");
         }
@@ -179,6 +195,9 @@ public class RealizarPrestamoController {
         actualizarBotonRegistrar();
     }
 
+    /**
+     * Registra la operacion solicitada en el dominio.
+     */
     @FXML
     private void registrarPrestamo() {
         if (!puedeRegistrarPrestamo()) {
@@ -205,39 +224,57 @@ public class RealizarPrestamoController {
 
         ejemplarSeleccionado.registrarPrestamo();
         ejemplarLibroRepository.modificarEstadoEjemplar(ejemplarSeleccionado.getId(), ejemplarSeleccionado.getEstado());
-        mostrarAlerta(Alert.AlertType.INFORMATION, "Prestamo registrado correctamente.");
+        mostrarAlerta(Alert.AlertType.INFORMATION, "Préstamo registrado correctamente.");
         buscarUsuario();
         buscarLibro();
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param estudiante valor de estudiante usado por la operacion.
+     */
     private void mostrarDatosEstudiante(EstudianteUniversidad estudiante) {
         etiquetaNombre.setText("Nombre(s): " + estudiante.getNombre());
         etiquetaApellidoPaterno.setText("Apellido Paterno: " + estudiante.getApellidoPaterno());
         etiquetaApellidoMaterno.setText("Apellido Materno: " + estudiante.getApellidoMaterno());
-        etiquetaMatricula.setText("Matricula: " + estudiante.getMatricula());
+        etiquetaMatricula.setText("Matrícula: " + estudiante.getMatricula());
     }
 
+    /**
+     * Limpia el estado visual o los campos de captura.
+     */
     private void limpiarDatosUsuario() {
         etiquetaUsuarioId.setText("ID:");
         etiquetaNombre.setText("Nombre(s):");
         etiquetaApellidoPaterno.setText("Apellido Paterno:");
         etiquetaApellidoMaterno.setText("Apellido Materno:");
-        etiquetaMatricula.setText("Matricula:");
+        etiquetaMatricula.setText("Matrícula:");
         etiquetaEstadoUsuario.setText("Estado:");
-        etiquetaPrestamosActivos.setText("Prestamos Activos:");
-        etiquetaSancion.setText("Sancion:");
+        etiquetaPrestamosActivos.setText("Préstamos Activos:");
+        etiquetaSancion.setText("Sanción:");
     }
 
+    /**
+     * Limpia el estado visual o los campos de captura.
+     */
     private void limpiarDatosLibro() {
         etiquetaLibroId.setText("ID:");
         etiquetaTitulo.setText("Titulo:");
         etiquetaAutor.setText("Autor:");
         etiquetaEdicion.setText("Edicion:");
-        etiquetaAnio.setText("Anio:");
+        etiquetaAnio.setText("Año:");
         etiquetaLugar.setText("Lugar:");
         etiquetaEjemplar.setText("Ejemplar:");
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @param texto texto usado como criterio de busqueda.
+     *
+     * @return valor numerico solicitado.
+     */
     private Integer leerEntero(String texto) {
         if (texto == null || texto.trim().isBlank()) {
             return null;
@@ -250,6 +287,11 @@ public class RealizarPrestamoController {
         }
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @return true si la operacion se completo correctamente; false en caso contrario.
+     */
     private boolean puedeRegistrarPrestamo() {
         return usuarioSeleccionado != null
                 && libroSeleccionado != null
@@ -258,12 +300,21 @@ public class RealizarPrestamoController {
                 && ejemplarSeleccionado.getEstado() == EstadoLibro.DISPONIBLE;
     }
 
+    /**
+     * Actualiza la informacion indicada.
+     */
     private void actualizarBotonRegistrar() {
         boolean visible = puedeRegistrarPrestamo();
         botonRegistrarPrestamo.setVisible(visible);
         botonRegistrarPrestamo.setManaged(visible);
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param tipo tipo de ejemplar.
+     * @param mensaje mensaje mostrado al usuario.
+     */
     private void mostrarAlerta(Alert.AlertType tipo, String mensaje) {
         Alert alerta = new Alert(tipo);
         alerta.setHeaderText(null);

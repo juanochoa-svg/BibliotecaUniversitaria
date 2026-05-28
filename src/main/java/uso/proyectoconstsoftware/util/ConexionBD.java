@@ -7,6 +7,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
+/**
+ * Utilidad base para crear conexiones JDBC usando la configuracion del proyecto.
+ */
 public class ConexionBD {
 
     // El archivo en resources permite definir una configuración local por defecto.
@@ -14,9 +17,27 @@ public class ConexionBD {
     private static final Properties PROPIEDADES = cargarPropiedades();
 
     // Evita crear objetos de esta clase.
+    /**
+     * Crea una instancia de ConexionBD con los datos proporcionados.
+     */
     private ConexionBD() {
     }
 
+    /**
+     * Obtiene el dato solicitado.
+     *
+     * @param claveUrl valor de claveUrl usado por la operacion.
+     * @param claveEntornoUrl valor de claveEntornoUrl usado por la operacion.
+     * @param claveUsuario valor de claveUsuario usado por la operacion.
+     * @param claveEntornoUsuario valor de claveEntornoUsuario usado por la operacion.
+     * @param clavePassword valor de clavePassword usado por la operacion.
+     * @param claveEntornoPassword valor de claveEntornoPassword usado por la operacion.
+     * @param urlPorDefecto valor de urlPorDefecto usado por la operacion.
+     *
+     * @return resultado de la operacion.
+     *
+     * @throws SQLException si ocurre una condicion invalida durante la operacion.
+     */
     public static Connection obtenerConexion(
             String claveUrl,
             String claveEntornoUrl,
@@ -44,6 +65,11 @@ public class ConexionBD {
         return DriverManager.getConnection(url, propiedadesConexion);
     }
 
+    /**
+     * Carga la informacion necesaria para continuar el flujo.
+     *
+     * @return resultado de la operacion.
+     */
     private static Properties cargarPropiedades() {
         Properties propiedades = new Properties();
 
@@ -59,6 +85,15 @@ public class ConexionBD {
         return propiedades;
     }
 
+    /**
+     * Obtiene el dato solicitado.
+     *
+     * @param clavePropiedad valor de clavePropiedad usado por la operacion.
+     * @param claveEntorno valor de claveEntorno usado por la operacion.
+     * @param valorPorDefecto valor de valorPorDefecto usado por la operacion.
+     *
+     * @return texto resultante.
+     */
     private static String obtenerConfiguracion(String clavePropiedad, String claveEntorno, String valorPorDefecto) {
         String valorSistema = System.getProperty(clavePropiedad);
         if (valorSistema != null && !valorSistema.isBlank()) {

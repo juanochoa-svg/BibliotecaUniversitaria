@@ -16,6 +16,17 @@ public class EjemplarLibro {
     private Planteles plantel;
     private String nota;
 
+    /**
+     * Crea una instancia de EjemplarLibro con los datos proporcionados.
+     *
+     * @param id identificador del registro.
+     * @param libroId valor de libroId usado por la operacion.
+     * @param numeroEjemplar valor de numeroEjemplar usado por la operacion.
+     * @param tipo tipo de ejemplar.
+     * @param estado estado que se aplicara o consultara.
+     * @param plantel plantel universitario asociado.
+     * @param nota nota descriptiva del ejemplar.
+     */
     public EjemplarLibro(
             int id,
             int libroId,
@@ -33,34 +44,74 @@ public class EjemplarLibro {
         this.nota = nota;
     }
 
+    /**
+     * Obtiene el valor de id.
+     *
+     * @return valor numerico solicitado.
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Obtiene el valor de libroId.
+     *
+     * @return valor numerico solicitado.
+     */
     public int getLibroId() {
         return libroId;
     }
 
+    /**
+     * Obtiene el valor de numeroEjemplar.
+     *
+     * @return valor numerico solicitado.
+     */
     public int getNumeroEjemplar() {
         return numeroEjemplar;
     }
 
+    /**
+     * Obtiene el valor de tipo.
+     *
+     * @return resultado de la operacion.
+     */
     public TipoEjemplar getTipo() {
         return tipo;
     }
 
+    /**
+     * Obtiene el valor de estado.
+     *
+     * @return resultado de la operacion.
+     */
     public EstadoLibro getEstado() {
         return estado;
     }
 
+    /**
+     * Obtiene el valor de plantel.
+     *
+     * @return resultado de la operacion.
+     */
     public Planteles getPlantel() {
         return plantel;
     }
 
+    /**
+     * Obtiene el valor de nota.
+     *
+     * @return texto resultante.
+     */
     public String getNota() {
         return nota;
     }
 
+    /**
+     * Registra la operacion solicitada en el dominio.
+     *
+     * @return resultado de la operacion.
+     */
     public EstadoLibro registrarPrestamo() {
         if (tipo != TipoEjemplar.PRESTAMO) {
             throw new IllegalStateException("Ejemplar de consulta. No disponible para préstamo.");
@@ -74,6 +125,11 @@ public class EjemplarLibro {
         return getEstado();
     }
 
+    /**
+     * Registra la operacion solicitada en el dominio.
+     *
+     * @return resultado de la operacion.
+     */
     public EstadoLibro registrarDevolucion() {
         if (estado != EstadoLibro.PRESTADO) {
             throw new IllegalStateException("Este ejemplar no ha sido prestado.");
@@ -83,6 +139,11 @@ public class EjemplarLibro {
         return getEstado();
     }
 
+    /**
+     * Retira el elemento del flujo disponible.
+     *
+     * @return resultado de la operacion.
+     */
     public EstadoLibro retirar() {
         if (estado == EstadoLibro.PRESTADO) {
             throw new IllegalStateException("Ejemplar en préstamo. No se puede retirar.");

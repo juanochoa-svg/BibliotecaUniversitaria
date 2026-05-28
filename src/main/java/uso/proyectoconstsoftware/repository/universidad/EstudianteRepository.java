@@ -5,8 +5,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.StringJoiner;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import uso.proyectoconstsoftware.model.universidad.EstudianteUniversidad;
 import uso.proyectoconstsoftware.model.estados.Planteles;
 import uso.proyectoconstsoftware.util.ConexionUniversidadBD;
@@ -16,11 +21,16 @@ import uso.proyectoconstsoftware.util.ConexionUniversidadBD;
  */
 public class EstudianteRepository {
 
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<EstudianteUniversidad> listarTodos() {
         String sql = """
                 SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
                 FROM estudiantes
-                ORDER BY apellido_paterno, apellido_materno, nombre
+                ORDER BY id
                 """;
 
         List<EstudianteUniversidad> estudiantes = new ArrayList<>();
@@ -39,6 +49,13 @@ public class EstudianteRepository {
         return estudiantes;
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param idUniversidad valor de idUniversidad usado por la operacion.
+     *
+     * @return contenedor Optional con el registro encontrado, o vacio si no existe.
+     */
     public Optional<EstudianteUniversidad> buscarPorId(int idUniversidad) {
         String sql = """
                 SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
@@ -62,6 +79,61 @@ public class EstudianteRepository {
         return Optional.empty();
     }
 
+    public Map<Integer, EstudianteUniversidad> buscarPorIds(Collection<Integer> idsUniversidad) {
+        if (idsUniversidad == null || idsUniversidad.isEmpty()) {
+            return Map.of();
+        }
+
+        List<Integer> ids = idsUniversidad.stream()
+                .filter(id -> id != null && id > 0)
+                .distinct()
+                .toList();
+
+        if (ids.isEmpty()) {
+            return Map.of();
+        }
+
+        StringJoiner parametros = new StringJoiner(", ");
+        ids.forEach(id -> parametros.add("?"));
+
+        String sql = """
+                SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
+                FROM estudiantes
+                WHERE id IN (%s)
+                """.formatted(parametros);
+
+        List<EstudianteUniversidad> estudiantes = new ArrayList<>();
+
+        try (Connection conexion = ConexionUniversidadBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            for (int indice = 0; indice < ids.size(); indice++) {
+                ps.setInt(indice + 1, ids.get(indice));
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    estudiantes.add(crearObjetoEstudianteUniversidad(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("No fue posible consultar estudiantes por ids.", e);
+        }
+
+        return estudiantes.stream()
+                .collect(Collectors.toMap(
+                        EstudianteUniversidad::getIdEstudianteUniversidad,
+                        Function.identity()
+                ));
+    }
+
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param matricula matricula del estudiante.
+     *
+     * @return contenedor Optional con el registro encontrado, o vacio si no existe.
+     */
     public Optional<EstudianteUniversidad> buscarPorMatricula(String matricula) {
         String sql = """
                 SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
@@ -85,6 +157,13 @@ public class EstudianteRepository {
         return Optional.empty();
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param texto texto usado como criterio de busqueda.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<EstudianteUniversidad> buscarPorNombre(String texto) {
         String sql = """
                 SELECT id, matricula, nombre, apellido_paterno, apellido_materno, plantel, materias_inscritas, correo
@@ -115,6 +194,15 @@ public class EstudianteRepository {
         return estudiantes;
     }
 
+    /**
+     * Construye un objeto a partir de los datos recibidos.
+     *
+     * @param rs resultado JDBC que contiene los datos a mapear.
+     *
+     * @return resultado de la operacion.
+     *
+     * @throws SQLException si ocurre una condicion invalida durante la operacion.
+     */
     private EstudianteUniversidad crearObjetoEstudianteUniversidad(ResultSet rs) throws SQLException {
         return new EstudianteUniversidad(
                 rs.getInt("id"),

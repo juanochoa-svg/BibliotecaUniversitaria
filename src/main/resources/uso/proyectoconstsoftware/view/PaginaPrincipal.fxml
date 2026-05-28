@@ -36,9 +36,9 @@
                   <FlowPane alignment="CENTER" columnHalignment="CENTER" hgap="10.0" vgap="8.0">
                      <children>
                         <Pane prefHeight="34.0" prefWidth="147.0" />
-                        <TextField fx:id="barraTexto" prefHeight="30.0" prefWidth="255.0" promptText="Buscar Libro" />
-                        <ComboBox fx:id="menu1" prefHeight="30.0" prefWidth="130.0" promptText="Categoría" />
-                        <ComboBox fx:id="menu2" prefHeight="30.0" prefWidth="165.0" promptText="Biblioteca" />
+                        <TextField fx:id="barraTextoBuscarLibro" prefHeight="30.0" prefWidth="255.0" promptText="Buscar Libro" />
+                        <ComboBox fx:id="menuBuscarPorCategoria" prefHeight="30.0" prefWidth="130.0" promptText="Categoría" />
+                        <ComboBox fx:id="menuBuscarPorBiblioteca" prefHeight="30.0" prefWidth="165.0" promptText="Biblioteca" />
                         <Button mnemonicParsing="false" onAction="#buscar" prefHeight="34.0" prefWidth="88.0" style="-fx-background-color: #c1121f;" text="Buscar" textFill="WHITE" />
                      </children>
                   </FlowPane>
@@ -53,7 +53,7 @@
    <left>
       <VBox alignment="TOP_CENTER" minWidth="178.0" prefWidth="198.0" spacing="12.0" styleClass="side-menu">
          <children>
-            <ImageView fx:id="imagen" fitHeight="120.0" fitWidth="148.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="imagenAjoloteLadoIzquierdo" fitHeight="120.0" fitWidth="148.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/img.Axolotl.png" />
                </image>
@@ -92,16 +92,16 @@
                                     <Font name="System Bold" size="14.0" />
                                  </font>
                               </Label>
-                              <ComboBox fx:id="comboAutor" editable="true" prefHeight="26.0" prefWidth="255.0" promptText="Todos" />
+                              <ComboBox fx:id="comboListaDeAutores" editable="true" prefHeight="26.0" prefWidth="255.0" promptText="Todos" />
                               <Label text="Estado:">
                                  <font>
                                     <Font name="System Bold" size="14.0" />
                                  </font>
                               </Label>
-                              <ComboBox fx:id="comboEstado" editable="true" prefHeight="26.0" prefWidth="210.0" promptText="Disponible" />
+                              <ComboBox fx:id="comboListaDeEstados" editable="true" prefHeight="26.0" prefWidth="210.0" promptText="Disponible" />
                            </children>
                         </FlowPane>
-                        <GridPane fx:id="catalogoGrid" hgap="10.0" vgap="20.0" VBox.vgrow="ALWAYS" />
+                        <GridPane fx:id="matrizCatalogo" hgap="10.0" vgap="20.0" VBox.vgrow="ALWAYS" />
                         <FlowPane fx:id="paginacion" alignment="CENTER" columnHalignment="CENTER" hgap="10.0" minHeight="72.0" rowValignment="CENTER" vgap="10.0">
                            <padding>
                               <Insets top="20.0" />

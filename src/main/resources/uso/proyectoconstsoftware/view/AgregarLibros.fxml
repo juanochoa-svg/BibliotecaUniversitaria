@@ -33,6 +33,13 @@
                   <TextField fx:id="campoLugar" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                   <Label alignment="CENTER_RIGHT" text="Año:" textFill="#336683" GridPane.columnIndex="0" GridPane.rowIndex="4" />
                   <TextField fx:id="campoAnio" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label alignment="CENTER_RIGHT" text="Portada:" textFill="#336683" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                  <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#agregarPortada" text="Agregar portada" />
+                        <Label fx:id="etiquetaPortada" text="Sin portada" textFill="#336683" />
+                     </children>
+                  </HBox>
                </children>
                <columnConstraints>
                   <ColumnConstraints halignment="RIGHT" minWidth="80.0" />

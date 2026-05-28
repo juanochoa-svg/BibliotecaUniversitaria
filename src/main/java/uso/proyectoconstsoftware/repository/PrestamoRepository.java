@@ -20,7 +20,7 @@ import uso.proyectoconstsoftware.util.ConexionBibliotecaBD;
 public class PrestamoRepository {
     
     /**
-     * @param prestamo
+     * @param prestamo prestamo usado por la operacion.
      * @return valor booleano: true en caso de registrar el préstamo correctamente
      * y false en caso contrario.
      * 
@@ -62,6 +62,13 @@ public class PrestamoRepository {
         }
     }
     
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param id identificador del registro.
+     *
+     * @return resultado de la operacion.
+     */
     public Prestamo buscarPrestamoPorId(int id){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -87,8 +94,8 @@ public class PrestamoRepository {
     }
     
     /**
-     * @param nombre
-     * @return 
+     * @param nombre nombre usado para la busqueda.
+     * @return resultado de la operacion.
      * Se puede buscar por nombre o apellidos por solo un patrón o una parte del
      * nombre.
      */
@@ -123,6 +130,13 @@ public class PrestamoRepository {
         return prestamos;
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param matricula matricula del estudiante.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> buscarPrestamoPorMatricula(String matricula){
         String sql = """
                 SELECT p.id, p.usuario_id, p.libro_id, p.numero_ejemplar, p.fecha_prestamo,
@@ -151,6 +165,13 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Cambia el estado o la vista solicitada.
+     *
+     * @param prestamo prestamo usado por la operacion.
+     *
+     * @return true si la operacion se completo correctamente; false en caso contrario.
+     */
     public boolean cambiarEstadoDePrestamo(Prestamo prestamo){
         String sql = """
                 UPDATE prestamos
@@ -177,6 +198,13 @@ public class PrestamoRepository {
         }
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @param idUsuario valor de idUsuario usado por la operacion.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> listarPrestamosDeUnUsuario(int idUsuario){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -204,6 +232,13 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @param idUsuario valor de idUsuario usado por la operacion.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> listarPrestamosActivosDeUnUsuario(int idUsuario){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -232,6 +267,13 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @param idUsuario valor de idUsuario usado por la operacion.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> listarPrestamosDevueltosDeUnUsuario(int idUsuario){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -260,6 +302,13 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @param idUsuario valor de idUsuario usado por la operacion.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> listarPrestamosVencidosDeUnUsuario(int idUsuario){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -314,6 +363,11 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> listarPrestamosActivosBiblioteca(){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -338,6 +392,11 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> listarPrestamosDevueltosBiblioteca(){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -362,6 +421,11 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Prestamo> listarPrestamosVencidosBiblioteca(){
         String sql = """
                 SELECT id, usuario_id, libro_id, numero_ejemplar, fecha_prestamo,
@@ -386,6 +450,15 @@ public class PrestamoRepository {
         return prestamos;
     }
     
+    /**
+     * Construye un objeto a partir de los datos recibidos.
+     *
+     * @param rs resultado JDBC que contiene los datos a mapear.
+     *
+     * @return resultado de la operacion.
+     *
+     * @throws SQLException si ocurre una condicion invalida durante la operacion.
+     */
     private Prestamo crearObjetoPrestamo(ResultSet rs) throws SQLException {
         Date fechaDevolucion = rs.getDate("fecha_devolucion_real");
         return new Prestamo(

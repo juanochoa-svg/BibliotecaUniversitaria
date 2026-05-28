@@ -65,6 +65,9 @@ public class AgregarUsuariosController {
     @FXML
     private TableColumn<EstudianteUniversidad, String> columnaCorreo;
 
+    /**
+     * Inicializa los controles y datos de la vista despues de cargar el FXML.
+     */
     @FXML
     public void initialize() {
         comboCategoria.setItems(FXCollections.observableArrayList(CATEGORIA_MATRICULA, CATEGORIA_NOMBRE));
@@ -84,6 +87,9 @@ public class AgregarUsuariosController {
         cargarEstudiantes();
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     */
     @FXML
     private void buscar() {
         String categoria = comboCategoria.getValue();
@@ -110,6 +116,9 @@ public class AgregarUsuariosController {
         }
     }
 
+    /**
+     * Carga la informacion necesaria para continuar el flujo.
+     */
     private void cargarEstudiantes() {
         try {
             actualizarTabla(estudianteRepository.listarTodos());
@@ -118,6 +127,9 @@ public class AgregarUsuariosController {
         }
     }
 
+    /**
+     * Configura controles, listeners o dependencias de la vista.
+     */
     private void configurarOrdenamiento() {
         columnaId.setSortable(true);
         columnaApellidoPaterno.setSortable(true);
@@ -127,6 +139,9 @@ public class AgregarUsuariosController {
         columnaApellidoMaterno.setComparator(comparadorTexto());
     }
 
+    /**
+     * Configura controles, listeners o dependencias de la vista.
+     */
     private void configurarMenuContextual() {
         tablaEstudiantes.setRowFactory(tabla -> {
             TableRow<EstudianteUniversidad> fila = new TableRow<>();
@@ -144,6 +159,11 @@ public class AgregarUsuariosController {
         });
     }
 
+    /**
+     * Registra la operacion solicitada en el dominio.
+     *
+     * @param estudiante valor de estudiante usado por la operacion.
+     */
     private void registrarEstudiante(EstudianteUniversidad estudiante) {
         try {
             UsuarioBiblioteca usuario = registroUsuarioService.registrarDesdeEstudiante(estudiante);
@@ -157,15 +177,31 @@ public class AgregarUsuariosController {
         }
     }
 
+    /**
+     * Ejecuta la accion asociada a este metodo.
+     *
+     * @return resultado de la operacion.
+     */
     private Comparator<String> comparadorTexto() {
         return Comparator.nullsLast(ORDEN_TEXTO::compare);
     }
 
+    /**
+     * Actualiza la informacion indicada.
+     *
+     * @param estudiantes valor de estudiantes usado por la operacion.
+     */
     private void actualizarTabla(List<EstudianteUniversidad> estudiantes) {
         tablaEstudiantes.setItems(FXCollections.observableArrayList(estudiantes));
         tablaEstudiantes.sort();
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param titulo titulo del libro.
+     * @param mensaje mensaje mostrado al usuario.
+     */
     private void mostrarError(String titulo, String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
         alerta.setTitle(titulo);
@@ -174,6 +210,12 @@ public class AgregarUsuariosController {
         alerta.showAndWait();
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param titulo titulo del libro.
+     * @param mensaje mensaje mostrado al usuario.
+     */
     private void mostrarAdvertencia(String titulo, String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.WARNING);
         alerta.setTitle(titulo);
@@ -182,6 +224,12 @@ public class AgregarUsuariosController {
         alerta.showAndWait();
     }
 
+    /**
+     * Muestra informacion o una vista al usuario.
+     *
+     * @param titulo titulo del libro.
+     * @param mensaje mensaje mostrado al usuario.
+     */
     private void mostrarInformacion(String titulo, String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setTitle(titulo);

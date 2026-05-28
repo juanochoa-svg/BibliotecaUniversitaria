@@ -7,8 +7,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+/**
+ * Gestiona las operaciones de persistencia relacionadas con libro.
+ */
 public class LibroRepository {
     
+    /**
+     * Guarda el registro indicado en la base de datos.
+     *
+     * @param libro libro usado por la operacion.
+     *
+     * @return true si la operacion se completo correctamente; false en caso contrario.
+     */
     public boolean guardarLibro(Libro libro){
         String sql = """
                      INSERT INTO libros (titulo, autor, anio, edicion, lugar, ruta_portada)
@@ -41,6 +51,13 @@ public class LibroRepository {
         }
     }
     
+    /**
+     * Elimina el registro indicado.
+     *
+     * @param id identificador del registro.
+     *
+     * @return true si la operacion se completo correctamente; false en caso contrario.
+     */
     public boolean eliminarLibro(int id){
         String sql = """
                      DELETE FROM libros
@@ -59,9 +76,17 @@ public class LibroRepository {
         }   
     }
     
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param id identificador del registro.
+     *
+     * @return resultado de la operacion.
+     */
     public Libro buscarPorId(int id){
         String sql = """
-                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada
+                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada,
+                            ejemplares_totales, ejemplares_prestados, ejemplares_disponibles
                      FROM libros
                      WHERE id = ?
                      """;
@@ -85,9 +110,17 @@ public class LibroRepository {
         }
     }
 
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param titulo titulo del libro.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Libro> buscarPorTitulo(String titulo){
         String sql = """
-                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada
+                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada,
+                            ejemplares_totales, ejemplares_prestados, ejemplares_disponibles
                      FROM libros
                      WHERE titulo ILIKE ?
                      """;
@@ -113,9 +146,17 @@ public class LibroRepository {
         return librosTitulosParecidos;
     }
     
+    /**
+     * Busca registros que coincidan con el criterio indicado.
+     *
+     * @param autor autor del libro.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Libro> buscarPorAutor(String autor){
         String sql = """
-                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada
+                     SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada,
+                            ejemplares_totales, ejemplares_prestados, ejemplares_disponibles
                      FROM libros
                      WHERE autor ILIKE ?
                      """;
@@ -140,6 +181,14 @@ public class LibroRepository {
         return librosAutoresParecidos;
     }
     
+    /**
+     * Actualiza la informacion del registro indicado.
+     *
+     * @param libro libro usado por la operacion.
+     * @param id identificador del registro.
+     *
+     * @return true si la operacion se completo correctamente; false en caso contrario.
+     */
     public boolean editarLibro(Libro libro, int id){
         String sql = """
                      UPDATE libros
@@ -173,10 +222,16 @@ public class LibroRepository {
         
     }
     
+    /**
+     * Lista los registros disponibles para la consulta solicitada.
+     *
+     * @return lista de resultados encontrados; puede estar vacia.
+     */
     public List<Libro> listarTodos(){
         
         String sql = """
-                   SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada
+                   SELECT id, titulo, autor, anio, edicion, lugar, ruta_portada,
+                          ejemplares_totales, ejemplares_prestados, ejemplares_disponibles
                    FROM libros
                    ORDER BY id
                    """;
@@ -197,6 +252,15 @@ public class LibroRepository {
         return listaDeLibros;
     } 
     
+    /**
+     * Construye un objeto a partir de los datos recibidos.
+     *
+     * @param rs resultado JDBC que contiene los datos a mapear.
+     *
+     * @return resultado de la operacion.
+     *
+     * @throws SQLException si ocurre una condicion invalida durante la operacion.
+     */
     private Libro crearObjetoLibro(ResultSet rs) throws SQLException {
         Libro libro = new Libro(
                         rs.getInt("id"),
@@ -207,7 +271,11 @@ public class LibroRepository {
                         rs.getString("lugar")
                     );
         libro.setRutaPortada(rs.getString("ruta_portada"));
+        libro.setContadoresEjemplares(
+                rs.getInt("ejemplares_totales"),
+                rs.getInt("ejemplares_prestados"),
+                rs.getInt("ejemplares_disponibles")
+        );
         return libro;
     }
 }
-

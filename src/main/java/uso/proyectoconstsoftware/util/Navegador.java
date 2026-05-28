@@ -19,6 +19,9 @@ public class Navegador {
      */
     private static final String CSS = "/uso/proyectoconstsoftware/css/estilos.css";
 
+    /**
+     * Crea una instancia de Navegador con los datos proporcionados.
+     */
     private Navegador() {
         // Evita instanciar esta clase porque solo tendrá métodos estáticos.
     }
